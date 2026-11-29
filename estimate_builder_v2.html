@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#16261C"><title>Estimate builder | BSUK Sales Hub</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#f5f7f6;--card:#fff;--tx:#0e1512;--mute:#5d6a63;--dim:#9aa5a0;--edge:#e2e8e4;--edge2:#cfd8d3;--deep:#16261C;--green:#1F3D28;--sea:#2C7A78;--sea2:#5FA9A3;--sage:#8fae86;--honey:#C08B41}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Poppins,sans-serif;color:var(--tx);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:15px Poppins,sans-serif;color:var(--tx)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.cap{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.cap.mint{color:var(--sea2)}
+.gt{color:inherit}
+.glass{background:var(--card);border:1px solid var(--edge);border-radius:20px;box-shadow:0 1px 2px rgba(14,21,18,.04),0 10px 30px rgba(14,21,18,.05)}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:var(--deep);color:#fff}
+.back{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:9px 14px;font-size:13px;font-weight:600;color:#fff}
+.back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 11px;font-size:11px;font-family:"JetBrains Mono",monospace;color:rgba(255,255,255,.75)}
+.pill .d{width:7px;height:7px;border-radius:50%;background:var(--sea2)}
+.title{white-space:nowrap;font-size:15px;font-weight:700}.title span{font-weight:300}
+.fld{display:block;width:100%;background:#fff;border:1px solid var(--edge2);border-radius:12px;padding:12px 14px;outline:none;margin-top:6px;transition:.2s}
+.fld:focus{border-color:var(--sea);box-shadow:0 0 0 3px rgba(44,122,120,.14)}
+.fld::placeholder{color:var(--dim)}
+.lab{display:block;margin-top:12px}
+.btn{display:block;width:100%;border-radius:14px;padding:15px 18px;font-weight:700;font-size:14.5px;text-align:center;transition:.2s}
+.btn.pri{background:var(--deep);color:#fff}.btn.pri:hover{background:var(--green)}
+.btn.ghost{border:1px solid var(--edge2);background:#fff;color:var(--tx)}
+.btn:active{transform:scale(.985)}
+.warn{display:flex;gap:10px;align-items:flex-start;border:1px solid #e9d6b8;background:#fbf6ee;color:#6b4a1c;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-top:10px}
+.warn i{font-style:normal;font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--honey)}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,30px);opacity:0;background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;z-index:200;transition:.3s;max-width:90vw;text-align:center;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){#ref{display:none}}
+.split{display:flex;height:6px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.12);margin-top:14px}
+.split i{display:block;height:100%;transition:width .5s}
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.7)}.leg b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--edge);font-size:12.5px}
+.ln .a{color:var(--mute)}.ln .a em{display:block;font-style:normal;color:var(--tx);font-size:13px}
+.ln .v{font-family:"JetBrains Mono",monospace;white-space:nowrap}.ln .v.z{color:var(--dim)}
+.phone{width:270px;border-radius:38px;padding:10px;background:#0e1512;box-shadow:0 30px 70px rgba(14,21,18,.25)}
+.phone .scr{border-radius:30px;overflow:hidden;background:#fff;color:#16261C;height:520px;overflow-y:auto;position:relative}
+.phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:20px;background:#0e1512;z-index:2}
+.em-h{background:url(https://files.leadconnectorhq.com/file/6b0b8834927691569c8a938a/jarek-6m-globe-side-shot.jpg) center/cover;height:150px;position:relative}.em-h::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,38,28,.1),rgba(22,38,28,.9))}
+.em-h div{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:#fff;font-weight:700;font-size:17px;line-height:1.15}.em-h small{display:block;font-size:9px;letter-spacing:.2em;color:#D6A868;font-weight:700;margin-bottom:4px}
+.em-b{padding:12px 14px 18px;font-size:11px}.em-b p{color:#3c4a40;line-height:1.5}
+.em-l{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eef1ee;gap:8px}.em-l b{white-space:nowrap}
+.em-t{background:#1F3D28;color:#fff;border-radius:10px;padding:10px 12px;margin-top:10px;display:flex;justify-content:space-between;align-items:baseline}.em-t b{font-size:16px}
+.em-btn{display:block;text-align:center;background:#C08B41;color:#fff;border-radius:99px;padding:9px;font-weight:700;margin-top:10px;font-size:11px}
+
+.hero{position:relative;padding:30px 16px 26px;max-width:1240px;margin:0 auto}
+.hero .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.hero .huge{font-size:clamp(64px,12vw,128px);font-weight:800;letter-spacing:-.06em;line-height:.9}
+.hero .sub{color:var(--mute);font-size:14px;margin-top:10px}.hero .sub b{color:var(--tx)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips span{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 12px;font-size:12px;color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 140px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.pres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pr{text-align:left;padding:16px;border-radius:22px}.pr .cap{display:block}.pr b{display:block;font-size:17px;font-weight:600;margin-top:8px}.pr small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.pr .p{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:12px}
+.pr{transition:.2s}.pr:hover{border-color:var(--edge2)}.pr.on{border-color:var(--deep);box-shadow:0 0 0 1px var(--deep),0 10px 30px rgba(14,21,18,.08)}.pr .p{color:var(--deep)}.pr.on .cap{color:var(--sea)}
+.tbl{margin-top:14px;padding:6px 18px}
+.r{display:grid;grid-template-columns:150px minmax(0,1fr) auto 18px;gap:14px;align-items:center;width:100%;text-align:left;padding:13px 0;border-top:1px solid var(--edge)}
+.r:first-of-type{border-top:0}.r .k{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--mute)}.r .v{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r .p{font-family:"JetBrains Mono",monospace;font-size:12.5px}.r .p.z{color:var(--dim)}.r .c{color:var(--dim)}
+.r:hover .c{color:var(--tx)}
+.side{position:sticky;top:80px}
+.dock{display:none}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}.side .phone{display:none}.pres{grid-template-columns:1fr}.r{grid-template-columns:minmax(0,1fr) auto 14px}.r .k{grid-column:1/-1;margin-bottom:-10px}.hero .row{grid-template-columns:1fr}
+.dock{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;padding:12px 12px 12px 18px;border-radius:22px;align-items:center;gap:12px}.dock .t{flex:1}.dock .t b{font-size:24px;font-weight:800;letter-spacing:-.03em;display:block}.dock .t span{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mute)}.dock{background:var(--deep)!important;color:#fff;border:0!important}.dock .t span{color:rgba(255,255,255,.65)!important}.dock button{background:var(--sea);color:#fff;font-weight:700;border-radius:14px;padding:12px 16px}}
+.pick{position:fixed;inset:0;z-index:60;background:rgba(14,21,18,.45);display:none;align-items:flex-end;justify-content:center}.pick.on{display:flex}
+.pick .in{width:100%;max-width:620px;max-height:86vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 16px 28px;background:#fff;border:0}
+.po{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:14px;border:1px solid var(--edge);border-radius:14px;margin-top:8px;font-size:14px}.po span{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.po:hover{border-color:var(--edge2)}.po.on{background:var(--deep);border-color:var(--deep);color:#fff}.po.on span{color:var(--sea2)}
+
+.hero{max-width:none!important;background:var(--deep);color:#fff;padding:34px max(16px,calc((100vw - 1240px)/2 + 16px)) 30px!important;margin-bottom:22px}
+.hero .huge{color:#fff}.hero .sub{color:rgba(255,255,255,.7)}.hero .sub b{color:#fff}.hero .cap.mint{color:var(--sea2)}
+.r .p{color:var(--tx)}.r .c{color:var(--dim)}.r:hover{background:#fafbfa}
+.pr .p{font-family:Poppins,sans-serif}
+@media print{body{background:#fff}.noprint,.top,#toast,.dock,.side{display:none!important}.hero{background:#fff!important;color:#16261C!important}.hero .huge{color:#16261C!important}}</style></head><body>
+<div class="top"><button class="back" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="title">Estimate <span>builder</span></div><span style="flex:1"></span><span class="pill mono" id="ref"><span class="d"></span>draft</span></div>
+<div class="hero"><span class="cap mint">Build total · plus VAT</span><div class="row"><div><div class="huge gt" id="huge">£0</div><p class="sub" id="hsub"></p></div><div style="min-width:280px" id="hsplit"></div></div></div><div class="wrap"><div><span class="cap">Start from a favourite</span><div class="pres" id="pres" style="margin-top:10px"></div><div class="glass tbl"><div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0 4px"><span class="cap">Specification</span><span class="mono" style="font-size:11px;color:var(--dim)">tap a line to change it</span></div><div id="rows"></div></div><div class="glass" style="padding:6px 18px 20px;margin-top:14px"><div id="cust"></div></div><div id="w3"></div><div id="acts"></div></div><aside class="side"><div id="ph"></div><p class="cap" style="text-align:center;margin-top:12px">What the customer will see</p></aside></div><div class="dock glass noprint"><div class="t"><b class="gt" id="dt">£0</b><span>build · plus VAT</span></div><button onclick="document.getElementById('acts').scrollIntoView({behavior:'smooth'})">Send</button></div><div class="pick" id="pick"><div class="in" id="pin"></div></div>
+<script>/* ===== BSUK estimate builder core (shared by all designs) =====
+   Options and prices copied from Liam's Ecwid product 759321160.
+   Ecwid adds every option to a base product price of £435. */
+const BASE=435;
+const G=[
+ {k:"type",t:"Home or business",e:"🏡",one:1,req:1,o:[["Residential",0],["Commercial",0]]},
+ {k:"len",t:"Length",e:"📏",one:1,req:1,hint:"Prices shown are the build price",o:[["1.8m",5250],["2.5m",7995],["3.2m",8795],["3.6m",10250],["4.2m",10995],["4.6m",11795],["5m",12745],["6m",13495]]},
+ {k:"timber",t:"Timber",e:"🪵",one:1,req:1,o:[["Thermowood, heat treated",0],["Pinewood",0]]},
+ {k:"size",t:"Barrel size",e:"⭕",one:1,req:1,o:[["2m x 2m",0],["2.3m x 2.3m, wider seats",725],["Large 2.3m, wider seats",995],["Large 2.3m, wider bench design",1100]]},
+ {k:"rear",t:"Back window",e:"🪟",one:1,req:1,o:[["Full wood wall",0],["2 vertical double glazed windows",325],["Half glass, 2m",550],["Half glass, 2.3m",645],["Half glass cover, 2m",725],["Half glass cover, 2.3m",900],["Flat glass, 2m",995],["Flat glass, 2.3m",1200],["Panoramic globe, tinted",2795],["Panoramic globe, blackout",2995]]},
+ {k:"front",t:"Front windows",e:"✨",one:1,req:1,o:[["No windows",0],["1 centre window",70],["2 front side windows",325],["3 windows, door and both sides",395],["Full glass facade, 2m",1100],["Full glass facade, 2.3m",1300]]},
+ {k:"door",t:"Front door",e:"🚪",one:1,req:1,o:[["Classic, tinted window, lock and key",0],["Zenview Spa",195],["Zenview Secure",249]]},
+ {k:"porch",t:"Porch",e:"🪑",one:1,req:1,o:[["Flush, no porch",0],["0.6m porch",425],["0.6m porch with arm rests",495]]},
+ {k:"inside",t:"Inside layout",e:"🧖",one:1,req:1,o:[["All sauna space",0],["1m changing room and extra door",725],["1.5m changing room and extra door",725]]},
+ {k:"bench",t:"Benches",e:"🛋️",one:1,req:1,o:[["2 side benches, central heater",0],["U-shape, curved globe bench",0],["3-way straight benches, side heater",425]]},
+ {k:"heater",t:"Heater",e:"🔥",one:1,req:1,o:[["Harvia KIP90 4.5kW, stainless",0],["Harvia KIP90 4.5kW, black",0],["Narvi external feed wood burner",350],["WiFi IPX5 with control panel",795],["Harvia Cilindro PC90XE, WiFi",900],["Harvia 20 Pro SL, external feed",1100],["Harvia M3 16.5kW wood",1250],["Harvia M3 24kW wood",1450],["Harvia Legend wood (price TBC)",2189],["HUUM HIVE Mini (price TBC)",2206],["Harvia Green Flame (price TBC)",3995]]},
+ {k:"heatx",t:"Heater extras",e:"♨️",o:[["Auto run for WiFi heater",500],["Heated water tank for wood burner",375]]},
+ {k:"roof",t:"Roof",e:"🏠",one:1,req:1,o:[["Black hexagon shingles",0],["Grey shingles",0],["Red shingles",0],["Green shingles",0],["Wooden slates",375]]},
+ {k:"lip",t:"Roof edges",e:"📐",one:1,req:1,o:[["Rounded",0],["Straight premium",50]]},
+ {k:"finish",t:"Wood finish",e:"🎨",o:[["Wood stain",395],["Paraffin oil",275],["Black painted base feet",100]]},
+ {k:"base",t:"What it sits on",e:"🧱",one:1,req:1,o:[["Decide later",0],["Railway sleeper base and groundwork (TBC)",450],["Mobile trailer 3m",6995],["Mobile trailer 3.5m",7495],["Mobile trailer 4.2m",7995],["Mobile trailer 4.5m",8495],["Mobile trailer 5m",8995],["Mobile trailer 6m",10495]]},
+ {k:"light",t:"Lighting",e:"💡",o:[["Under seat, warm white",295],["Under seat, colour changing, sauna",325],["Under seat, colour changing, changing room",325],["Behind backrest LEDs, warm white",350],["Behind backrest LEDs, coloured",350],["Harvia wall light",150],["Changing room, colour changing",349],["Changing room wall light",149],["Porch light, modern",295],["Porch light, standard",195]]},
+ {k:"side",t:"Side door with split changing room",e:"🚪",one:1,o:[["None",0],["1m",1100],["1.5m",1100],["2m",1100]]},
+ {k:"mid",t:"High end middle section",e:"🧩",one:1,o:[["None",0],["2m",450],["2.3m",550]]},
+ {k:"acc",t:"Accessories",e:"🪣",o:[["Thermometer and hygrometer",30],["Bucket and ladle",30],["Headrest",25],["2 headrests",50],["Clothing hooks",20],["Sand timer",15],["Towel hanger",20],["2 towel hangers",35],["Fold up table",195],["Under seat storage",150]]},
+ {k:"more",t:"Add another build",e:"➕",o:[["Single ice bath",3995],["Double ice bath",5995],["Hot tub",5995],["2 hot tubs",11395],["Barrel shower",2495],["Eco glamping pod",7995]]},
+ {k:"solar",t:"Solar",e:"☀️",o:[["Rooftop solar, battery and wiring",1995],["Under seat charging sockets",200],["Full solar with ice bath chiller filter",4995]]},
+ {k:"extra",t:"Extras",e:"🪜",o:[["Extra decking or counterweight",595],["Double side steps for ice bath",295]]},
+ {k:"deliv",t:"Delivery and installation",e:"🚚",one:1,req:1,del:1,o:[["Collection",0],["Fully assembled delivery, England and Wales",495],["Full build on site",1250],["Large build on site",1500]]},
+ {k:"delx",t:"Delivery extras",e:"🏗️",del:1,o:[["Crane",1200],["Ireland, Scotland or Isle of Wight",700]]}
+];
+const GLOBE=/globe|flat glass/i;
+const S={pick:{},cust:{name:"",email:"",phone:"",postcode:"",notes:""}};
+G.forEach(g=>{S.pick[g.k]=g.one?(g.req?0:0):[]});
+const fmt=n=>"£"+Math.round(n).toLocaleString("en-GB");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function label(g,i){return g.o[i][0]}
+function price(g,i){return g.k==="len"?g.o[i][1]+BASE:g.o[i][1]}
+function ptxt(g,i){const p=price(g,i);return g.k==="len"?fmt(p):p?"+"+fmt(p):"Included"}
+function isOn(g,i){return g.one?S.pick[g.k]===i:S.pick[g.k].includes(i)}
+function setPick(k,i){const g=G.find(x=>x.k===k);
+  if(g.one)S.pick[k]=i;else{const a=S.pick[k];const j=a.indexOf(i);j>=0?a.splice(j,1):a.push(i)}
+  rules();}
+function rules(){const r=label(G[4],S.pick.rear);const out=[];
+  if(/facade/i.test(label(G[5],S.pick.front))&&S.pick.porch===0){S.pick.porch=1;out.push("A full glass facade comes with a porch, so we've added one.")}
+  if(S.pick.bench===1&&!GLOBE.test(r))out.push("The U-shape bench goes with a globe or flat glass back.");
+  if(S.pick.heater>=8)out.push("Some heater prices are still to be confirmed by James.");
+  if(S.pick.base>=2)out.push("A mobile trailer build. Check the length matches the sauna.");
+  S.warn=out;}
+function lines(){const b=[],d=[];
+  G.forEach(g=>{const idx=g.one?[S.pick[g.k]]:S.pick[g.k];
+    idx.forEach(i=>{const p=price(g,i);if(g.one&&!g.req&&i===0)return;const L={g:g.t,n:label(g,i),p};(g.del?d:b).push(L)})});
+  const bt=b.reduce((a,x)=>a+x.p,0),dt=d.reduce((a,x)=>a+x.p,0);return{b,d,bt,dt}}
+function summary(){const L=lines();return `${L.b.filter(x=>x.p).map(x=>x.n).length} upgrades`}
+/* GHL note text */
+function ghlText(){const L=lines(),c=S.cust;const o=["ESTIMATE FROM THE SALES HUB","Date: "+new Date().toLocaleDateString("en-GB"),"Customer: "+(c.name||"-"),"Postcode: "+(c.postcode||"-"),"","BUILD (plus VAT):"];
+  L.b.forEach(x=>o.push("  "+x.g+": "+x.n+(x.p?" | "+fmt(x.p):" | included")));o.push("Build total: "+fmt(L.bt)+" plus VAT","","DELIVERY AND INSTALLATION (plus VAT):");
+  L.d.forEach(x=>o.push("  "+x.n+" | "+fmt(x.p)));o.push("Delivery total: "+fmt(L.dt)+" plus VAT");if(c.notes)o.push("","NOTES: "+c.notes);return o.join("\n")}
+function copyText(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg)).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();toast(msg)})}
+function toast(m){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}t.textContent=m;t.className="on";clearTimeout(t._h);t._h=setTimeout(()=>t.className="",2600)}
+/* send: puts the same product and options into Liam's Ecwid */
+function sendEstimate(){const c=S.cust;if(!c.name||!c.email){toast("Add the customer's name and email first");return false}
+  toast("Preview: this would put "+(c.name.split(" ")[0])+"'s build into Liam's Ecwid and email the estimate.");return true}
+function goBack(){if(history.length>1&&document.referrer)history.back();else location.href="sales_hub_v4.html"}
+
+
+const $=id=>document.getElementById(id);
+const REF="BSUK-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,5).toUpperCase();
+
+function parts(){const L=lines();const base=L.b.filter(x=>x.g==="Length").reduce((a,x)=>a+x.p,0);return {L,base,up:L.bt-base,del:L.dt,all:L.bt+L.dt}}
+function splitHTML(){const p=parts(),t=p.all||1;return `<div class="split"><i style="width:${p.base/t*100}%;background:#ffffff"></i><i style="width:${p.up/t*100}%;background:var(--sea2)"></i><i style="width:${p.del/t*100}%;background:var(--sage)"></i></div><div class="leg"><span><b style="background:#ffffff"></b>Build ${fmt(p.base)}</span><span><b style="background:var(--sea2)"></b>Upgrades ${fmt(p.up)}</span><span><b style="background:var(--sage)"></b>Delivery ${fmt(p.del)}</span></div>`}
+let seen=new Set();
+function linesHTML(){const L=lines();let h="";const now=new Set();
+ L.b.forEach(x=>{const id=x.g+x.n;now.add(id);h+=`<div class="ln${seen.has(id)?"":" new"}"><span class="a mono">${esc(x.g.toLowerCase().replace(/ /g,"_"))}<em>${esc(x.n)}</em></span><span class="v${x.p?"":" z"}">${x.p?fmt(x.p):"incl."}</span></div>`});
+ h+=`<div class="ln" style="border-top:1px solid var(--edge2)"><span class="a">Build total <span class="mono" style="font-size:11px">plus VAT</span></span><span class="v">${fmt(L.bt)}</span></div>`;
+ L.d.forEach(x=>{const id="d"+x.n;now.add(id);h+=`<div class="ln${seen.has(id)?"":" new"}"><span class="a mono">delivery<em>${esc(x.n)}</em></span><span class="v${x.p?"":" z"}">${x.p?fmt(x.p):"free"}</span></div>`});
+ h+=`<div class="ln" style="border-top:1px solid var(--edge2)"><span class="a">Delivery and installation <span class="mono" style="font-size:11px">plus VAT</span></span><span class="v">${fmt(L.dt)}</span></div>`;
+ seen=now;return h}
+function warnHTML(){return (S.warn||[]).map(w=>`<div class="warn"><i>!</i><span>${esc(w)}</span></div>`).join("")}
+function custHTML(){const c=S.cust,f=(k,l,p,t)=>`<label class="lab"><span class="cap">${l}</span><input class="fld" data-c="${k}" ${t?`type="${t}"`:""} value="${esc(c[k])}" placeholder="${p}" autocomplete="off"></label>`;
+ return f("name","Customer","Sarah Bennett")+f("email","Email","sarah@example.com","email")+f("phone","Mobile","07700 900123","tel")+f("postcode","Delivery postcode","CF83 1AA")+`<label class="lab"><span class="cap">Notes on the estimate</span><textarea class="fld" data-c="notes" rows="2" placeholder="Anything agreed on the call">${esc(c.notes)}</textarea></label>`}
+function phoneHTML(){const L=lines(),c=S.cust,f=(c.name||"there").split(" ")[0];
+ return `<div class="phone"><div class="scr"><div class="notch"></div><div class="em-h"><div><small>YOUR BUILD ESTIMATE</small>Hi ${esc(f)}, here's your sauna</div></div><div class="em-b"><p>Lovely chatting to you. Here's everything we talked about, priced up.</p>
+ ${L.b.filter(x=>x.p).map(x=>`<div class="em-l"><span>${esc(x.n)}</span><b>${fmt(x.p)}</b></div>`).join("")}
+ <div class="em-t"><span>Your build<br><small style="opacity:.7">plus VAT</small></span><b>${fmt(L.bt)}</b></div>
+ <div class="em-l" style="margin-top:6px"><span>Delivery and installation, plus VAT</span><b>${fmt(L.dt)}</b></div>
+ <span class="em-btn">Secure your build</span></div></div></div>`}
+function actsHTML(){const f=(S.cust.name||"customer").split(" ")[0];return `<div class="noprint" style="display:grid;gap:8px;margin-top:16px"><button class="btn pri" onclick="sendEstimate()">Send estimate to ${esc(f)}</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" onclick="copyText(ghlText(),'Copied. Paste it into their GHL notes.')">Copy for GHL</button><button class="btn ghost" onclick="print()">Save as PDF</button></div></div>`}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.c;if(k){S.cust[k]=e.target.value;if(window.onCust)onCust()}});
+(function(){const q=new URLSearchParams(location.search);["name","email","phone","postcode"].forEach(k=>{if(q.get(k))S.cust[k]=q.get(k)})})();
+rules();
+let lastT=-1;function bump(el,v){el.textContent=fmt(v);if(v!==lastT){el.animate([{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:300});lastT=v}}
+
+$("ref").innerHTML='<span class="d"></span>'+REF;
+
+const PRE=[{t:"Classic",s:"2.5m · all sauna · electric",p:{len:1,rear:1,front:2,heater:0}},{t:"Family",s:"3.2m · changing room · wood fired",p:{len:2,inside:1,rear:1,front:2,porch:2,heater:6}},{t:"Globe",s:"3.6m · panoramic globe · U-shape",p:{len:3,rear:8,bench:1,front:2,porch:1,heater:3}}];
+let pre=-1;
+function totFor(p){const save=JSON.stringify(S.pick);G.forEach(g=>S.pick[g.k]=g.one?0:[]);Object.entries(p).forEach(([k,v])=>S.pick[k]=v);const t=lines().bt;S.pick=JSON.parse(save);return t}
+function cur(g){if(g.one)return label(g,S.pick[g.k]);const a=S.pick[g.k];return a.length?a.map(i=>label(g,i)).join(", "):"None"}
+function cpv(g){return g.one?price(g,S.pick[g.k]):S.pick[g.k].reduce((a,i)=>a+price(g,i),0)}
+function draw(){const p=parts();bump($("huge"),p.L.bt);$("dt").textContent=fmt(p.L.bt);
+ $("hsub").innerHTML=`Delivery and installation <b>${fmt(p.del)}</b> plus VAT · <span class="mono">${REF}</span>`;$("hsplit").innerHTML=splitHTML();
+ $("pres").innerHTML=PRE.map((x,i)=>`<button class="glass pr${pre===i?" on":""}" data-p="${i}"><span class="cap">${["01","02","03"][i]}</span><b>${x.t}</b><small>${x.s}</small><div class="p gt">${fmt(totFor(x.p))}</div></button>`).join("");
+ $("rows").innerHTML=G.map(g=>{const v=cpv(g);return `<button class="r" data-g="${g.k}"><span class="k">${esc(g.t.toLowerCase().replace(/ /g,"_"))}</span><span class="v">${esc(cur(g))}</span><span class="p${v?"":" z"}">${v?fmt(v):"incl."}</span><span class="c">›</span></button>`}).join("");
+ $("ph").innerHTML=phoneHTML();$("w3").innerHTML=warnHTML();$("acts").innerHTML=actsHTML()}
+$("cust").innerHTML=custHTML();
+$("pres").addEventListener("click",e=>{const b=e.target.closest(".pr");if(!b)return;const i=+b.dataset.p;G.forEach(g=>S.pick[g.k]=g.one?0:[]);Object.entries(PRE[i].p).forEach(([k,v])=>S.pick[k]=v);pre=i;rules();draw()});
+function openPick(k){const g=G.find(x=>x.k===k);$("pin").innerHTML=`<span class="cap">${g.one?"Pick one":"Pick any"} · plus VAT</span><h3 style="font-size:22px;font-weight:600;margin-top:6px">${g.t}</h3>`+g.o.map((o,i)=>`<button class="po${isOn(g,i)?" on":""}" data-k="${k}" data-i="${i}"><b style="font-weight:500">${esc(o[0])}</b><span>${ptxt(g,i)}</span></button>`).join("")+(g.one?"":`<button class="btn pri" style="margin-top:14px" data-done="1">Done</button>`)+warnHTML();$("pick").classList.add("on")}
+$("rows").addEventListener("click",e=>{const r=e.target.closest(".r");if(r)openPick(r.dataset.g)});
+$("pick").addEventListener("click",e=>{if(e.target.id==="pick"||e.target.dataset.done){$("pick").classList.remove("on");return}const o=e.target.closest(".po");if(o){const g=G.find(x=>x.k===o.dataset.k);setPick(g.k,+o.dataset.i);pre=-1;draw();if(g.one)$("pick").classList.remove("on");else openPick(g.k)}});
+window.onCust=()=>{$("ph").innerHTML=phoneHTML();$("acts").innerHTML=actsHTML()};draw();
+</script></body></html>
