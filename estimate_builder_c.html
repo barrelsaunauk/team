@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Estimate builder C | BSUK Sales Hub</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--ground:#16261C;--deep:#1F3D28;--forest:#2B5336;--mid:#417C51;--sage:#50795F;--pale:#8fae86;--honey:#C08B41;--honeyl:#D6A868;--tint:#dbe7dd;--tint2:#eef4ef;--ink:#16261C;--soft:#5f6e64;--hair:#e3e9e4;--red:#E5484D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Poppins,sans-serif;font-weight:400;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:16px Poppins,sans-serif;color:var(--ink)}
+.k{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--honey)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+.b{color:var(--honey)}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ground);color:#fff;padding-top:max(10px,env(safe-area-inset-top))}
+.back{background:var(--honey);color:#fff;border-radius:99px;padding:9px 15px;font-weight:700;font-size:13.5px;flex:none}
+.topbar .tt{flex:1;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .tt span{color:var(--honeyl)}
+.field{display:block;width:100%;border:1.5px solid var(--hair);border-radius:14px;padding:13px 14px;background:#fff;outline:none;margin-top:8px}
+.field:focus{border-color:var(--mid);box-shadow:0 0 0 3px rgba(65,124,81,.15)}
+.lbl{font-size:12px;font-weight:600;color:var(--soft);margin-top:12px;display:block}
+.vat{font-size:11.5px;color:var(--soft)}
+.warn{background:#FDF3E6;color:#7a4a12;border-radius:14px;padding:11px 13px;font-size:13px;margin-top:10px;display:flex;gap:8px}
+.btn{border-radius:99px;padding:15px 18px;font-weight:700;font-size:15px;text-align:center}
+.btn.pri{background:var(--deep);color:#fff}.btn.hon{background:var(--honey);color:#fff}.btn.line{border:1.5px solid var(--hair);background:#fff}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,30px);opacity:0;background:var(--ground);color:#fff;padding:12px 18px;border-radius:16px;font-size:13.5px;font-weight:500;z-index:200;transition:.3s;max-width:90vw;text-align:center;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.rcpt{background:#fff;border-radius:24px;box-shadow:0 10px 40px rgba(22,38,28,.12);overflow:hidden}
+.rcpt .rh{background:var(--deep);color:#fff;padding:18px 20px;border-bottom:3px solid var(--honey)}
+.rcpt .rh b{font-size:18px}.rcpt .rh div{font-size:12px;opacity:.8;margin-top:2px}
+.rcpt .rb{padding:8px 20px 18px}
+.rl{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0f3f0;font-size:13.5px}
+.rl span:first-child{color:var(--soft)}.rl b{white-space:nowrap;font-weight:600}
+.rsec{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--mid);margin:16px 0 2px}
+.rtot{display:flex;justify-content:space-between;align-items:baseline;background:var(--tint2);border-radius:14px;padding:13px 14px;margin-top:12px}
+.rtot b{font-size:22px}.rtot.d{background:#f6f4ef}.rtot.d b{font-size:17px}
+.acts{display:grid;gap:8px;margin-top:16px}
+@media print{.topbar,.noprint,#toast{display:none!important}body{background:#fff}.rcpt{box-shadow:none}}
+
+.hero{position:relative;height:330px;background:url(https://files.leadconnectorhq.com/file/6b0b8834927691569c8a938a/jarek-6m-globe-side-shot.jpg) center 60%/cover;color:#fff;display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,38,28,.15),rgba(22,38,28,.92))}
+.hero .in{position:relative;padding:0 18px 22px;max-width:700px;width:100%;margin:0 auto}.hero h1{font-size:30px;line-height:1.1;margin-top:6px}.hero p{font-size:14px;opacity:.85;margin-top:6px}
+.wrap{max-width:700px;margin:0 auto;padding:0 14px 150px}
+.band{background:var(--ground);color:#fff;padding:18px 14px 22px;margin:0 -14px}
+.presets{display:grid;gap:10px;margin-top:12px}
+.pre{display:flex;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);border-radius:20px;padding:14px;color:#fff;width:100%}
+.pre .e{font-size:30px}.pre b{display:block;font-size:15.5px}.pre span{font-size:12.5px;opacity:.8}.pre .pp{margin-left:auto;font-weight:700;color:var(--honeyl);white-space:nowrap}
+.pre.on{background:var(--honey);border-color:var(--honey)}.pre.on .pp{color:#fff}
+.card{background:#fff;border:1.5px solid var(--hair);border-radius:22px;padding:6px 16px;margin-top:14px}
+.card h3{font-size:16px;padding:12px 0 4px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 0;border-top:1px solid #eef1ee}
+.row .e{width:38px;height:38px;border-radius:12px;background:var(--tint2);display:grid;place-items:center;font-size:19px;flex:none}
+.row .t{flex:1;min-width:0}.row .t span{display:block;font-size:11.5px;color:var(--soft);font-weight:600;letter-spacing:.02em}.row .t b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .p{font-size:13px;font-weight:600;color:var(--mid);white-space:nowrap}.row .ch{color:#b5c0b8;font-size:18px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;box-shadow:0 -8px 30px rgba(22,38,28,.12);padding:12px 14px;padding-bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+.dock .t{flex:1}.dock .t b{display:block;font-size:20px}.dock .t span{font-size:11.5px;color:var(--soft)}
+.pick{position:fixed;inset:0;z-index:60;background:rgba(22,38,28,.5);display:none;align-items:flex-end}.pick.on{display:flex}
+.pick .in{background:#fff;width:100%;max-height:85vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 16px 24px}
+.pick .grab{width:44px;height:5px;border-radius:9px;background:#d6ddd8;margin:4px auto 10px}
+.pick h3{font-size:20px;display:flex;gap:8px;align-items:center}
+.po{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--hair);border-radius:16px;padding:13px 14px;margin-top:8px}
+.po .n{flex:1;font-size:14.5px;font-weight:500}.po .p{font-size:13px;font-weight:600;color:var(--mid)}
+.po.on{border-color:var(--deep);background:var(--deep);color:#fff}.po.on .p{color:var(--honeyl)}
+</style></head><body>
+<div class="topbar"><button class="back" onclick="goBack()">&#8592; Back</button><div class="tt">Estimate <span>builder</span></div></div>
+<div class="hero"><div class="in"><div class="k" style="color:var(--honeyl)">On the call</div><h1>Build their <span style="color:var(--honeyl)">estimate</span></h1><p>Start from a favourite, then change anything they ask for.</p></div></div><div class="wrap"><div class="band"><div class="k" style="color:var(--pale)">Start from a favourite</div><div class="presets" id="pre"></div></div><div class="card"><h3>👋 Customer</h3><div style="padding-bottom:14px" id="cust"></div></div><div class="card" id="rows"></div><div style="margin-top:16px" id="rc"></div></div><div class="dock noprint"><div class="t"><b id="tot">£0</b><span>Build, plus VAT · delivery separate</span></div><button class="btn hon" id="toSend" style="padding:13px 18px">Review</button></div><div class="pick" id="pick"><div class="in" id="pin"></div></div>
+<script>/* ===== BSUK estimate builder core (shared by all designs) =====
+   Options and prices copied from Liam's Ecwid product 759321160.
+   Ecwid adds every option to a base product price of £435. */
+const BASE=435;
+const G=[
+ {k:"type",t:"Home or business",e:"🏡",one:1,req:1,o:[["Residential",0],["Commercial",0]]},
+ {k:"len",t:"Length",e:"📏",one:1,req:1,hint:"Prices shown are the build price",o:[["1.8m",5250],["2.5m",7995],["3.2m",8795],["3.6m",10250],["4.2m",10995],["4.6m",11795],["5m",12745],["6m",13495]]},
+ {k:"timber",t:"Timber",e:"🪵",one:1,req:1,o:[["Thermowood, heat treated",0],["Pinewood",0]]},
+ {k:"size",t:"Barrel size",e:"⭕",one:1,req:1,o:[["2m x 2m",0],["2.3m x 2.3m, wider seats",725],["Large 2.3m, wider seats",995],["Large 2.3m, wider bench design",1100]]},
+ {k:"rear",t:"Back window",e:"🪟",one:1,req:1,o:[["Full wood wall",0],["2 vertical double glazed windows",325],["Half glass, 2m",550],["Half glass, 2.3m",645],["Half glass cover, 2m",725],["Half glass cover, 2.3m",900],["Flat glass, 2m",995],["Flat glass, 2.3m",1200],["Panoramic globe, tinted",2795],["Panoramic globe, blackout",2995]]},
+ {k:"front",t:"Front windows",e:"✨",one:1,req:1,o:[["No windows",0],["1 centre window",70],["2 front side windows",325],["3 windows, door and both sides",395],["Full glass facade, 2m",1100],["Full glass facade, 2.3m",1300]]},
+ {k:"door",t:"Front door",e:"🚪",one:1,req:1,o:[["Classic, tinted window, lock and key",0],["Zenview Spa",195],["Zenview Secure",249]]},
+ {k:"porch",t:"Porch",e:"🪑",one:1,req:1,o:[["Flush, no porch",0],["0.6m porch",425],["0.6m porch with arm rests",495]]},
+ {k:"inside",t:"Inside layout",e:"🧖",one:1,req:1,o:[["All sauna space",0],["1m changing room and extra door",725],["1.5m changing room and extra door",725]]},
+ {k:"bench",t:"Benches",e:"🛋️",one:1,req:1,o:[["2 side benches, central heater",0],["U-shape, curved globe bench",0],["3-way straight benches, side heater",425]]},
+ {k:"heater",t:"Heater",e:"🔥",one:1,req:1,o:[["Harvia KIP90 4.5kW, stainless",0],["Harvia KIP90 4.5kW, black",0],["Narvi external feed wood burner",350],["WiFi IPX5 with control panel",795],["Harvia Cilindro PC90XE, WiFi",900],["Harvia 20 Pro SL, external feed",1100],["Harvia M3 16.5kW wood",1250],["Harvia M3 24kW wood",1450],["Harvia Legend wood (price TBC)",2189],["HUUM HIVE Mini (price TBC)",2206],["Harvia Green Flame (price TBC)",3995]]},
+ {k:"heatx",t:"Heater extras",e:"♨️",o:[["Auto run for WiFi heater",500],["Heated water tank for wood burner",375]]},
+ {k:"roof",t:"Roof",e:"🏠",one:1,req:1,o:[["Black hexagon shingles",0],["Grey shingles",0],["Red shingles",0],["Green shingles",0],["Wooden slates",375]]},
+ {k:"lip",t:"Roof edges",e:"📐",one:1,req:1,o:[["Rounded",0],["Straight premium",50]]},
+ {k:"finish",t:"Wood finish",e:"🎨",o:[["Wood stain",395],["Paraffin oil",275],["Black painted base feet",100]]},
+ {k:"base",t:"What it sits on",e:"🧱",one:1,req:1,o:[["Decide later",0],["Railway sleeper base and groundwork (TBC)",450],["Mobile trailer 3m",6995],["Mobile trailer 3.5m",7495],["Mobile trailer 4.2m",7995],["Mobile trailer 4.5m",8495],["Mobile trailer 5m",8995],["Mobile trailer 6m",10495]]},
+ {k:"light",t:"Lighting",e:"💡",o:[["Under seat, warm white",295],["Under seat, colour changing, sauna",325],["Under seat, colour changing, changing room",325],["Behind backrest LEDs, warm white",350],["Behind backrest LEDs, coloured",350],["Harvia wall light",150],["Changing room, colour changing",349],["Changing room wall light",149],["Porch light, modern",295],["Porch light, standard",195]]},
+ {k:"side",t:"Side door with split changing room",e:"🚪",one:1,o:[["None",0],["1m",1100],["1.5m",1100],["2m",1100]]},
+ {k:"mid",t:"High end middle section",e:"🧩",one:1,o:[["None",0],["2m",450],["2.3m",550]]},
+ {k:"acc",t:"Accessories",e:"🪣",o:[["Thermometer and hygrometer",30],["Bucket and ladle",30],["Headrest",25],["2 headrests",50],["Clothing hooks",20],["Sand timer",15],["Towel hanger",20],["2 towel hangers",35],["Fold up table",195],["Under seat storage",150]]},
+ {k:"more",t:"Add another build",e:"➕",o:[["Single ice bath",3995],["Double ice bath",5995],["Hot tub",5995],["2 hot tubs",11395],["Barrel shower",2495],["Eco glamping pod",7995]]},
+ {k:"solar",t:"Solar",e:"☀️",o:[["Rooftop solar, battery and wiring",1995],["Under seat charging sockets",200],["Full solar with ice bath chiller filter",4995]]},
+ {k:"extra",t:"Extras",e:"🪜",o:[["Extra decking or counterweight",595],["Double side steps for ice bath",295]]},
+ {k:"deliv",t:"Delivery and installation",e:"🚚",one:1,req:1,del:1,o:[["Collection",0],["Fully assembled delivery, England and Wales",495],["Full build on site",1250],["Large build on site",1500]]},
+ {k:"delx",t:"Delivery extras",e:"🏗️",del:1,o:[["Crane",1200],["Ireland, Scotland or Isle of Wight",700]]}
+];
+const GLOBE=/globe|flat glass/i;
+const S={pick:{},cust:{name:"",email:"",phone:"",postcode:"",notes:""}};
+G.forEach(g=>{S.pick[g.k]=g.one?(g.req?0:0):[]});
+const fmt=n=>"£"+Math.round(n).toLocaleString("en-GB");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function label(g,i){return g.o[i][0]}
+function price(g,i){return g.k==="len"?g.o[i][1]+BASE:g.o[i][1]}
+function ptxt(g,i){const p=price(g,i);return g.k==="len"?fmt(p):p?"+"+fmt(p):"Included"}
+function isOn(g,i){return g.one?S.pick[g.k]===i:S.pick[g.k].includes(i)}
+function setPick(k,i){const g=G.find(x=>x.k===k);
+  if(g.one)S.pick[k]=i;else{const a=S.pick[k];const j=a.indexOf(i);j>=0?a.splice(j,1):a.push(i)}
+  rules();}
+function rules(){const r=label(G[4],S.pick.rear);const out=[];
+  if(/facade/i.test(label(G[5],S.pick.front))&&S.pick.porch===0){S.pick.porch=1;out.push("A full glass facade comes with a porch, so we've added one.")}
+  if(S.pick.bench===1&&!GLOBE.test(r))out.push("The U-shape bench goes with a globe or flat glass back.");
+  if(S.pick.heater>=8)out.push("Some heater prices are still to be confirmed by James.");
+  if(S.pick.base>=2)out.push("A mobile trailer build. Check the length matches the sauna.");
+  S.warn=out;}
+function lines(){const b=[],d=[];
+  G.forEach(g=>{const idx=g.one?[S.pick[g.k]]:S.pick[g.k];
+    idx.forEach(i=>{const p=price(g,i);if(g.one&&!g.req&&i===0)return;const L={g:g.t,n:label(g,i),p};(g.del?d:b).push(L)})});
+  const bt=b.reduce((a,x)=>a+x.p,0),dt=d.reduce((a,x)=>a+x.p,0);return{b,d,bt,dt}}
+function summary(){const L=lines();return `${L.b.filter(x=>x.p).map(x=>x.n).length} upgrades`}
+/* GHL note text */
+function ghlText(){const L=lines(),c=S.cust;const o=["ESTIMATE FROM THE SALES HUB","Date: "+new Date().toLocaleDateString("en-GB"),"Customer: "+(c.name||"-"),"Postcode: "+(c.postcode||"-"),"","BUILD (plus VAT):"];
+  L.b.forEach(x=>o.push("  "+x.g+": "+x.n+(x.p?" | "+fmt(x.p):" | included")));o.push("Build total: "+fmt(L.bt)+" plus VAT","","DELIVERY AND INSTALLATION (plus VAT):");
+  L.d.forEach(x=>o.push("  "+x.n+" | "+fmt(x.p)));o.push("Delivery total: "+fmt(L.dt)+" plus VAT");if(c.notes)o.push("","NOTES: "+c.notes);return o.join("\n")}
+function copyText(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg)).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();toast(msg)})}
+function toast(m){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}t.textContent=m;t.className="on";clearTimeout(t._h);t._h=setTimeout(()=>t.className="",2600)}
+/* send: puts the same product and options into Liam's Ecwid */
+function sendEstimate(){const c=S.cust;if(!c.name||!c.email){toast("Add the customer's name and email first");return false}
+  toast("Preview: this would put "+(c.name.split(" ")[0])+"'s build into Liam's Ecwid and email the estimate.");return true}
+function goBack(){if(history.length>1&&document.referrer)history.back();else location.href="sales_hub_v4.html"}
+
+
+function receiptHTML(){const L=lines(),c=S.cust;
+ return `<div class="rcpt"><div class="rh"><b>${esc(c.name||"Customer name")}</b><div>Barrel Sauna UK estimate · ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</div></div><div class="rb">
+ <div class="rsec">The build</div>${L.b.map(x=>`<div class="rl"><span>${esc(x.g)}<br><b style="color:var(--ink);font-weight:500">${esc(x.n)}</b></span><b>${x.p?fmt(x.p):"Included"}</b></div>`).join("")}
+ <div class="rtot"><span>Build<br><span class="vat">plus VAT</span></span><b>${fmt(L.bt)}</b></div>
+ <div class="rsec">Delivery and installation</div>${L.d.map(x=>`<div class="rl"><span>${esc(x.n)}</span><b>${x.p?fmt(x.p):"Free"}</b></div>`).join("")}
+ <div class="rtot d"><span>Delivery and installation<br><span class="vat">plus VAT</span></span><b>${fmt(L.dt)}</b></div>
+ ${(S.warn||[]).map(w=>`<div class="warn">⚠️<span>${esc(w)}</span></div>`).join("")}
+ <div class="acts noprint"><button class="btn hon" onclick="sendEstimate()">✉️ Send estimate to ${esc((c.name||"customer").split(" ")[0])}</button><button class="btn line" onclick="copyText(ghlText(),'Copied. Paste it into their GHL notes.')">📋 Copy for GHL</button><button class="btn line" onclick="print()">📄 Save as PDF</button></div></div></div>`}
+function custHTML(){const c=S.cust;return `<label class="lbl">Customer name</label><input class="field" data-c="name" value="${esc(c.name)}" placeholder="Sarah Bennett" autocomplete="off">
+ <label class="lbl">Email</label><input class="field" data-c="email" type="email" value="${esc(c.email)}" placeholder="sarah@example.com" autocomplete="off">
+ <label class="lbl">Mobile</label><input class="field" data-c="phone" type="tel" value="${esc(c.phone)}" placeholder="07700 900123" autocomplete="off">
+ <label class="lbl">Delivery postcode</label><input class="field" data-c="postcode" value="${esc(c.postcode)}" placeholder="CF83 1AA" autocomplete="off">
+ <label class="lbl">Notes for the estimate</label><textarea class="field" data-c="notes" rows="3" placeholder="Anything agreed on the call">${esc(c.notes)}</textarea>`}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.c;if(k){S.cust[k]=e.target.value;if(window.onCust)onCust()}});
+/* prefill from the hub: ?name=&email=&phone=&postcode= */
+(function(){const q=new URLSearchParams(location.search);["name","email","phone","postcode"].forEach(k=>{if(q.get(k))S.cust[k]=q.get(k)})})();
+rules();
+
+
+const PRE=[{e:"🌿",t:"Classic",s:"2.5m, all sauna, electric",p:{len:1,rear:1,front:2,heater:0}},
+ {e:"👨‍👩‍👧",t:"Family",s:"3.2m, changing room, wood burner",p:{len:2,inside:1,rear:1,front:2,porch:2,heater:6}},
+ {e:"🌍",t:"Globe",s:"3.6m, panoramic globe, U-shape bench",p:{len:3,rear:8,bench:1,front:2,porch:1,heater:3}}];
+let pre=-1;const $=id=>document.getElementById(id);
+function applyPre(i){G.forEach(g=>S.pick[g.k]=g.one?0:[]);Object.entries(PRE[i].p).forEach(([k,v])=>S.pick[k]=v);pre=i;rules();draw()}
+function cur(g){if(g.one)return label(g,S.pick[g.k]);const a=S.pick[g.k];return a.length?a.map(i=>label(g,i)).join(", "):"None"}
+function cp(g){const v=g.one?price(g,S.pick[g.k]):S.pick[g.k].reduce((a,i)=>a+price(g,i),0);return v?fmt(v):"Included"}
+function draw(){const L=lines();
+ $("pre").innerHTML=PRE.map((p,i)=>{let s=0;const save=JSON.stringify(S.pick);G.forEach(g=>S.pick[g.k]=g.one?0:[]);Object.entries(p.p).forEach(([k,v])=>S.pick[k]=v);s=lines().bt;S.pick=JSON.parse(save);return `<button class="pre${pre===i?" on":""}" data-p="${i}"><span class="e">${p.e}</span><span><b>${p.t}</b><span>${p.s}</span></span><span class="pp">${fmt(s)}</span></button>`}).join("");
+ $("rows").innerHTML=`<h3>🛠️ Fine tune the build</h3>`+G.map(g=>`<button class="row" data-g="${g.k}"><span class="e">${g.e}</span><span class="t"><span>${g.t}</span><b>${esc(cur(g))}</b></span><span class="p">${cp(g)}</span><span class="ch">›</span></button>`).join("");
+ $("tot").textContent=fmt(L.bt)}
+$("cust").innerHTML=custHTML();
+$("pre").addEventListener("click",e=>{const b=e.target.closest(".pre");if(b)applyPre(+b.dataset.p)});
+function openPick(k){const g=G.find(x=>x.k===k);$("pin").innerHTML=`<div class="grab"></div><h3>${g.e} ${g.t}</h3><p class="vat" style="margin-top:2px">${g.one?"Pick one":"Pick any"}. Prices are plus VAT.</p>`+g.o.map((o,i)=>{const p=price(g,i);return `<button class="po${isOn(g,i)?" on":""}" data-k="${k}" data-i="${i}"><span class="n">${esc(o[0])}</span><span class="p">${ptxt(g,i)}</span></button>`}).join("")+(g.one?"":`<button class="btn pri" style="width:100%;margin-top:14px" data-done="1">Done</button>`)+(S.warn||[]).map(w=>`<div class="warn">⚠️<span>${esc(w)}</span></div>`).join("");$("pick").classList.add("on")}
+$("rows").addEventListener("click",e=>{const r=e.target.closest(".row");if(r)openPick(r.dataset.g)});
+$("pick").addEventListener("click",e=>{if(e.target.id==="pick"||e.target.dataset.done){$("pick").classList.remove("on");return}
+ const o=e.target.closest(".po");if(o){const g=G.find(x=>x.k===o.dataset.k);setPick(o.dataset.k,+o.dataset.i);pre=-1;draw();if(g.one)$("pick").classList.remove("on");else openPick(g.k)}});
+$("toSend").onclick=()=>{$("rc").innerHTML=receiptHTML();$("rc").scrollIntoView({behavior:"smooth"})};
+draw();
+</script></body></html>
