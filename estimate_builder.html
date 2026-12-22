@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E4722">
+<title>Estimate builder | BSUK Sales Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens, BSUK design system v12. Change a colour here and it changes everywhere. ===== */
+:root{
+  --ground:#0B2E27; --ground-deep:#0A2A24; --header:#0E4722;
+  --gold:#C9A23F; --gold-pale:#F3DFA0; --gold-dark:#8A6A1C; --gold-wash:rgba(201,162,63,.14);
+  --white:#FFFFFF; --cream:#F2EEE4; --cream-light:#FAF8F3; --cream-deep:#EDE6D3;
+  --ink:#2E2E29; --ink-muted:#5A554B; --mist:#D5E0DA; --mist-muted:#C9D6CF;
+  --rule:rgba(201,162,63,.34); --rule-soft:rgba(201,162,63,.18);
+  --serif:"Crimson Pro",Georgia,serif; --sans:Lato,Arial,sans-serif;
+  --photo:url(https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aa5a59b9f8b31b6abd27b54.jpg);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 var(--sans);color:var(--mist);background:var(--ground);min-height:100vh;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;color:var(--white)}
+h2{font-size:36px}
+.acc{color:var(--gold-pale)}
+.kick{display:block;font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.fig{font-family:var(--serif);font-weight:500}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:6px 24px;padding-top:max(6px,env(safe-area-inset-top));background:var(--header);border-bottom:1px solid var(--rule)}
+.back{justify-self:start;display:flex;align-items:center;gap:8px;min-height:44px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
+.back svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:2.4}
+.logo{width:100px;height:72px;overflow:hidden}
+.logo img{display:block;width:100px;height:100px;margin-top:-9px}
+.title{justify-self:end;text-align:right;font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.15;color:var(--white)}
+.title span{display:block;font:400 12px/1.5 var(--sans);color:var(--mist-muted)}
+
+/* hero */
+.hero{background:linear-gradient(90deg,rgba(11,46,39,.88) 0%,rgba(11,46,39,.72) 55%,rgba(11,46,39,.66) 100%),var(--photo) center 42%/cover;border-bottom:1px solid var(--rule)}
+.hero .in{max-width:1240px;margin:0 auto;padding:72px 24px 56px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:end}
+.huge{font-family:var(--serif);font-weight:500;font-size:clamp(76px,11vw,132px);line-height:1;color:var(--white);transform-origin:left bottom}
+.hero .sub{margin-top:10px;font-size:17px}.hero .sub b{color:var(--gold-pale)}
+.split{display:flex;height:6px;overflow:hidden;background:rgba(255,255,255,.12)}
+.split i{display:block;height:100%;transition:width .5s}
+.leg{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin-top:14px;font-size:14px;line-height:1.4}
+.leg b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;color:var(--white)}
+.leg span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;background:var(--c)}
+
+/* body layout */
+.wrap{max-width:1240px;margin:0 auto;padding:56px 24px 72px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+.pres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 60px}
+.pr{text-align:left;padding:20px;border:1px solid var(--rule);border-radius:1px;transition:background .2s,border-color .2s}
+.pr:hover{border-color:var(--gold)}
+.pr b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.15;color:var(--gold-pale)}
+.pr small{display:block;font-size:14px;line-height:1.45;margin-top:6px}
+.pr .p{font-size:32px;line-height:1;color:var(--white);margin-top:18px}
+.pr.on{background:var(--gold-wash);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--gold)}
+.sh .tip{font-size:14px;color:var(--mist-muted)}
+.r{display:grid;grid-template-columns:210px minmax(0,1fr) auto 14px;gap:16px;align-items:center;width:100%;min-height:52px;text-align:left;padding:12px 8px;border-bottom:1px solid var(--rule-soft);transition:background .2s}
+.r .k{font-size:15px;color:var(--mist-muted)}
+.r .v{font-size:17px;line-height:1.4;color:var(--white)}
+.r .p{font-family:var(--serif);font-size:21px;color:var(--gold-pale);white-space:nowrap}
+.r .p.z{font:400 14px var(--sans);color:var(--mist-muted)}
+.r .c{color:var(--gold);font-size:20px;line-height:1}
+.r:hover{background:var(--gold-wash)}
+.warn{border-left:2px solid var(--gold);background:var(--gold-wash);color:var(--cream-deep);padding:12px 16px;font-size:15px;line-height:1.5;margin-top:12px}
+
+/* customer details, cream */
+.cust{background:var(--cream);color:var(--ink);padding:36px;margin-top:48px}
+.cust h2{color:var(--ground)}.cust .acc{color:var(--gold-dark)}
+.cust .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.cust .kick{color:var(--gold-dark)}
+.cust .wide{grid-column:1/-1}
+.fld{display:block;width:100%;font:400 17px/1.4 var(--sans);color:var(--ink);background:var(--white);border:1px solid rgba(138,106,28,.45);border-radius:1px;padding:13px 14px;margin-top:7px}
+.fld:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+.fld::placeholder{color:#6F6A5F}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.btn{display:block;width:100%;min-height:50px;border-radius:1px;padding:16px 22px;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-align:center;transition:background .2s}
+.btn.pri{background:var(--gold);color:var(--ground)}.btn.pri:hover{background:#D6B24F}
+.btn.ghost{border:1px solid var(--gold-dark);color:var(--ground)}.btn.ghost:hover{background:var(--gold-wash)}
+.acts .pri{grid-column:1/-1}
+
+/* phone preview */
+.side{position:sticky;top:108px}
+.side .kick{text-align:center;margin-bottom:16px}
+.phone{width:280px;margin:0 auto;border-radius:38px;padding:10px;background:#061B17;border:1px solid var(--rule)}
+.phone .scr{border-radius:29px;overflow:hidden auto;background:var(--white);color:var(--ink);height:min(540px,calc(100vh - 190px));min-height:360px;position:relative}
+.em-h{height:176px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:linear-gradient(rgba(11,46,39,.66),rgba(11,46,39,.88)),var(--photo) center/cover}
+.em-h small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:6px}
+.em-h div{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.1;color:var(--white);overflow-wrap:anywhere}
+.em-b{padding:16px;font-size:13px;line-height:1.5}
+.em-l{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--cream-deep)}
+.em-l b{white-space:nowrap;color:var(--ground)}
+.em-t{background:var(--ground);color:var(--mist);padding:12px 14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.em-t b{font-family:var(--serif);font-weight:500;font-size:25px;color:var(--gold-pale)}
+.em-btn{display:block;text-align:center;background:var(--gold);color:var(--ground);border-radius:1px;padding:13px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-top:16px}
+
+/* option picker */
+.pick{position:fixed;inset:0;z-index:60;background:rgba(5,22,18,.72);display:none;align-items:flex-end;justify-content:center}.pick.on{display:flex}
+.pick .in{width:100%;max-width:640px;max-height:86vh;overflow:auto;padding:26px 24px 32px;background:var(--ground-deep);border:1px solid var(--gold);border-bottom:0}
+.pick .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.pick h3{font-size:32px;margin-top:6px}
+.x{min-width:44px;min-height:44px;font-size:28px;line-height:1;color:var(--gold)}
+.po{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:52px;text-align:left;padding:13px 16px;border:1px solid var(--rule);border-radius:1px;margin-top:8px;font-size:16px;line-height:1.4;color:var(--white)}
+.po span{font-size:15px;color:var(--gold-pale);white-space:nowrap}
+.po:hover:not(:disabled){border-color:var(--gold)}
+.po.on{background:var(--gold-wash);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.po:disabled{cursor:not-allowed;border-style:dashed;color:#9DB0A7}.po:disabled span{color:#9DB0A7}
+
+.dock{display:none}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,30px);opacity:0;width:max-content;max-width:min(90vw,460px);background:var(--cream);color:var(--ink);border-left:3px solid var(--gold);padding:14px 18px;font-size:15px;line-height:1.45;z-index:200;transition:.3s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:980px){
+  .hero .in{grid-template-columns:1fr;gap:30px;padding:56px 20px 36px}
+  .wrap{grid-template-columns:1fr;padding:44px 20px 120px}
+  .side{display:none}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:16px;padding:10px 20px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--ground-deep);border-top:1px solid var(--gold)}
+  .dock .t{flex:1;font-size:13px;line-height:1.3}.dock .t b{display:block;font-size:30px;line-height:1;color:var(--white)}
+  .dock .btn{width:auto}
+}
+@media(max-width:640px){
+  h2{font-size:32px}
+  .top{padding-left:14px;padding-right:14px}.title{font-size:18px}.title span{display:none}
+  .pres{grid-template-columns:1fr;margin-bottom:48px}
+  .sh{display:block}.sh .tip{display:block;margin-top:6px}
+  .r{grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 12px}
+  .r .k{grid-column:1/-1;font-size:14px}
+  .cust{margin-left:-20px;margin-right:-20px;padding:36px 20px}
+  .cust .grid,.acts{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  body,.hero,.wrap,.cust,.pr{background:#fff!important;color:var(--ink)!important}
+  .top,.dock,.pick,#toast,.acts,.noprint{display:none!important}
+  .hero .in,.wrap{padding:16px 0;gap:24px}
+  .huge,h2,.r .v,.pr .p,.leg b{color:var(--ground)!important}
+  .acc,.kick,.r .p,.pr b,.hero .sub b{color:var(--gold-dark)!important}
+  .r .k,.r .p.z,.sh .tip,.warn{color:var(--ink-muted)!important}
+  .r,.pr,.warn{break-inside:avoid}
+  .split,.split i,.leg span::before,.phone *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .r{min-height:0;padding:5px 8px}.r .v,.r .k{font-size:13px}.r .p{font-size:16px}
+  .hero .in,.wrap{padding:8px 0}.huge{font-size:64px}.pres{margin:12px 0 24px}
+  .cust{padding:0;margin:24px 0 0;break-inside:avoid}.cust .grid{gap:12px;margin-top:12px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="back" onclick="goBack()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+  <div class="logo"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a159cbca7ceea4e5718f77f.png" alt="Barrel Sauna UK"></div>
+  <h1 class="title">Estimate builder<span id="ref"></span></h1>
+</header>
+
+<section class="hero"><div class="in">
+  <div><span class="kick">Build total, plus VAT</span><div class="huge" id="huge">£0</div><p class="sub" id="hsub"></p></div>
+  <div id="hsplit"></div>
+</div></section>
+
+<main class="wrap">
+  <div>
+    <h2>Start from a <span class="acc">favourite</span></h2>
+    <div class="pres" id="pres"></div>
+
+    <div class="sh"><h2>The <span class="acc">specification</span></h2><span class="tip noprint">Tap a line to change it</span></div>
+    <div id="rows"></div>
+    <div id="w3" aria-live="polite"></div>
+
+    <section class="cust" id="details">
+      <h2>Customer <span class="acc">details</span></h2>
+      <div class="grid" id="cust"></div>
+      <div id="acts"></div>
+    </section>
+  </div>
+  <aside class="side"><span class="kick">What the customer will see</span><div id="ph"></div></aside>
+</main>
+
+<div class="dock"><div class="t"><b class="fig" id="dt">£0</b>Build, plus VAT</div><button class="btn pri" onclick="document.getElementById('details').scrollIntoView({behavior:'smooth'})">Send</button></div>
+<div class="pick" id="pick" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="in" id="pin"></div></div>
+
+<script>
+/* ===== Options and prices, copied from Liam's Ecwid product 759321160 =====
+   Ecwid adds every option to a base product price of £435. */
+const BASE=435;
+const G=[
+ {k:"type",t:"Home or business",e:"🏡",one:1,req:1,o:[["Residential",0],["Commercial",0]]},
+ {k:"len",t:"Length",e:"📏",one:1,req:1,hint:"Prices shown are the build price",o:[["1.8m",5250],["2.5m",7995],["3.2m",8795],["3.6m",10250],["4.2m",10995],["4.6m",11795],["5m",12745],["6m",13495]]},
+ {k:"timber",t:"Timber",e:"🪵",one:1,req:1,o:[["Thermowood, heat treated",0],["Pinewood",0]]},
+ {k:"size",t:"Barrel size",e:"⭕",one:1,req:1,o:[["2m x 2m",0],["2.3m x 2.3m, wider seats",725],["Large 2.3m, wider seats",995],["Large 2.3m, wider bench design",1100]]},
+ {k:"rear",t:"Back window",e:"🪟",one:1,req:1,o:[["Full wood wall",0],["2 vertical double glazed windows",325],["Half glass, 2m",550],["Half glass, 2.3m",645],["Half glass cover, 2m",725],["Half glass cover, 2.3m",900],["Flat glass, 2m",995],["Flat glass, 2.3m",1200],["Panoramic globe, tinted",2795],["Panoramic globe, blackout",2995]]},
+ {k:"front",t:"Front windows",e:"✨",one:1,req:1,o:[["No windows",0],["1 centre window",70],["2 front side windows",325],["3 windows, door and both sides",395],["Full glass facade, 2m",1100],["Full glass facade, 2.3m",1300]]},
+ {k:"door",t:"Front door",e:"🚪",one:1,req:1,o:[["Classic, tinted window, lock and key",0],["Zenview Spa",195],["Zenview Secure",249]]},
+ {k:"porch",t:"Porch",e:"🪑",one:1,req:1,o:[["Flush, no porch",0],["0.6m porch",425],["0.6m porch with arm rests",495]]},
+ {k:"inside",t:"Inside layout",e:"🧖",one:1,req:1,o:[["All sauna space",0],["1m changing room and extra door",725],["1.5m changing room and extra door",725]]},
+ {k:"bench",t:"Benches",e:"🛋️",one:1,req:1,o:[["2 side benches, central heater",0],["U-shape, curved globe bench",0],["3-way straight benches, side heater",425]]},
+ {k:"heater",t:"Heater",e:"🔥",one:1,req:1,o:[["Harvia KIP90 4.5kW, stainless",0],["Harvia KIP90 4.5kW, black",0],["Narvi external feed wood burner",350],["WiFi IPX5 with control panel",795],["Harvia Cilindro PC90XE, WiFi",900],["Harvia 20 Pro SL, external feed",1100],["Harvia M3 16.5kW wood",1250],["Harvia M3 24kW wood",1450],["Harvia Legend wood (price TBC)",2189],["HUUM HIVE Mini (price TBC)",2206],["Harvia Green Flame (price TBC)",3995]]},
+ {k:"heatx",t:"Heater extras",e:"♨️",o:[["Auto run for WiFi heater",500],["Heated water tank for wood burner",375]]},
+ {k:"roof",t:"Roof",e:"🏠",one:1,req:1,o:[["Black hexagon shingles",0],["Grey shingles",0],["Red shingles",0],["Green shingles",0],["Wooden slates",375]]},
+ {k:"lip",t:"Roof edges",e:"📐",one:1,req:1,o:[["Rounded",0],["Straight premium",50]]},
+ {k:"finish",t:"Wood finish",e:"🎨",o:[["Wood stain",395],["Paraffin oil",275],["Black painted base feet",100]]},
+ {k:"base",t:"What it sits on",e:"🧱",one:1,req:1,o:[["Decide later",0],["Railway sleeper base and groundwork (TBC)",450],["Mobile trailer 3m",6995],["Mobile trailer 3.5m",7495],["Mobile trailer 4.2m",7995],["Mobile trailer 4.5m",8495],["Mobile trailer 5m",8995],["Mobile trailer 6m",10495]]},
+ {k:"light",t:"Lighting",e:"💡",o:[["Under seat, warm white",295],["Under seat, colour changing, sauna",325],["Under seat, colour changing, changing room",325],["Behind backrest LEDs, warm white",350],["Behind backrest LEDs, coloured",350],["Harvia wall light",150],["Changing room, colour changing",349],["Changing room wall light",149],["Porch light, modern",295],["Porch light, standard",195]]},
+ {k:"side",t:"Side door with split changing room",e:"🚪",one:1,o:[["None",0],["1m",1100],["1.5m",1100],["2m",1100]]},
+ {k:"mid",t:"High end middle section",e:"🧩",one:1,o:[["None",0],["2m",450],["2.3m",550]]},
+ {k:"acc",t:"Accessories",e:"🪣",o:[["Thermometer and hygrometer",30],["Bucket and ladle",30],["Headrest",25],["2 headrests",50],["Clothing hooks",20],["Sand timer",15],["Towel hanger",20],["2 towel hangers",35],["Fold up table",195],["Under seat storage",150]]},
+ {k:"more",t:"Add another build",e:"➕",o:[["Single ice bath",3995],["Double ice bath",5995],["Hot tub",5995],["2 hot tubs",11395],["Barrel shower",2495],["Eco glamping pod",7995]]},
+ {k:"solar",t:"Solar",e:"☀️",o:[["Rooftop solar, battery and wiring",1995],["Under seat charging sockets",200],["Full solar with ice bath chiller filter",4995]]},
+ {k:"extra",t:"Extras",e:"🪜",o:[["Extra decking or counterweight",595],["Double side steps for ice bath",295]]},
+ {k:"deliv",t:"Delivery and installation",e:"🚚",one:1,req:1,del:1,o:[["Collection",0],["Fully assembled delivery, England and Wales",495],["Full build on site",1250],["Large build on site",1500]]},
+ {k:"delx",t:"Delivery extras",e:"🏗️",del:1,o:[["Crane",1200],["Ireland, Scotland or Isle of Wight",700]]}
+];
+const GLOBE=/globe|flat glass/i;
+const WIFI_HEATERS=[3,4];            /* WiFi IPX5, Cilindro PC90XE */
+const WOOD_HEATERS=[2,5,6,7,8,10];   /* Narvi, 20 Pro, M3 x2, Legend, Green Flame */
+const S={pick:{},cust:{name:"",email:"",phone:"",postcode:"",notes:""},warn:[],changed:[]};
+const $=id=>document.getElementById(id);
+const by=k=>G.find(g=>g.k===k);
+function clearPicks(){G.forEach(g=>{S.pick[g.k]=g.one?0:[]})}
+clearPicks();
+const fmt=n=>"£"+Math.round(n).toLocaleString("en-GB");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function label(g,i){return g.o[i][0]}
+function price(g,i){return g.k==="len"?g.o[i][1]+BASE:g.o[i][1]}
+function ptxt(g,i){const p=price(g,i);return g.k==="len"?fmt(p):p?"+"+fmt(p):"Included"}
+function isOn(g,i){return g.one?S.pick[g.k]===i:S.pick[g.k].includes(i)}
+
+/* ===== Rules: which options can go together ===== */
+function barrel(){return S.pick.size===0?"2m":"2.3m"}
+function glassSize(g,i){const m=label(g,i).match(/, (2m|2\.3m)$/);return m?m[1]:""}
+/* Returns the reason an option is blocked, or an empty string if it is fine */
+function blocked(g,i){
+  if(g.k==="rear"||g.k==="front"){const s=glassSize(g,i);if(s&&s!==barrel())return "Needs the "+s+" barrel"}
+  if(g.k==="heatx"){
+    if(i===0&&!WIFI_HEATERS.includes(S.pick.heater))return "Needs a WiFi heater";
+    if(i===1&&!WOOD_HEATERS.includes(S.pick.heater))return "Needs a wood burner";
+  }
+  return "";
+}
+function rules(){
+  const ch=[],out=[];
+  /* barrel size changed: move the glass to the matching size */
+  ["rear","front"].forEach(k=>{const g=by(k),i=S.pick[k];
+    if(blocked(g,i)){const stem=label(g,i).replace(/, (2m|2\.3m)$/,"");
+      S.pick[k]=g.o.findIndex(o=>o[0]===stem+", "+barrel());
+      ch.push(g.t+" changed to the "+barrel()+" version to fit the barrel.")}});
+  /* heater changed: drop extras that no longer fit */
+  const hx=by("heatx");
+  S.pick.heatx=S.pick.heatx.filter(i=>{const why=blocked(hx,i);if(why)ch.push(label(hx,i)+" removed. "+why+".");return !why});
+  if(/facade/i.test(label(by("front"),S.pick.front))&&S.pick.porch===0){S.pick.porch=1;ch.push("A full glass facade comes with a porch, so we've added one.")}
+  if(S.pick.bench===1&&!GLOBE.test(label(by("rear"),S.pick.rear)))out.push("The U-shape bench goes with a globe or flat glass back.");
+  if(S.pick.heater>=8)out.push("Some heater prices are still to be confirmed by James.");
+  if(S.pick.base>=2)out.push("A mobile trailer build. Check the length matches the sauna.");
+  S.changed=ch;S.warn=ch.concat(out);
+}
+function setPick(k,i){
+  const g=by(k);if(blocked(g,i))return;
+  if(g.one)S.pick[k]=i;else{const a=S.pick[k],j=a.indexOf(i);j>=0?a.splice(j,1):a.push(i)}
+  rules();if(S.changed.length)toast(S.changed.join(" "));
+}
+
+/* ===== Totals and text ===== */
+function lines(){const b=[],d=[];
+  G.forEach(g=>{const idx=g.one?[S.pick[g.k]]:S.pick[g.k];
+    idx.forEach(i=>{if(g.one&&!g.req&&i===0)return;(g.del?d:b).push({g:g.t,n:label(g,i),p:price(g,i)})})});
+  return{b,d,bt:b.reduce((a,x)=>a+x.p,0),dt:d.reduce((a,x)=>a+x.p,0)}}
+/* GHL note text */
+function ghlText(){const L=lines(),c=S.cust;const o=["ESTIMATE FROM THE SALES HUB","Date: "+new Date().toLocaleDateString("en-GB"),"Customer: "+(c.name||"-"),"Postcode: "+(c.postcode||"-"),"","BUILD (plus VAT):"];
+  L.b.forEach(x=>o.push("  "+x.g+": "+x.n+(x.p?" | "+fmt(x.p):" | included")));o.push("Build total: "+fmt(L.bt)+" plus VAT","","DELIVERY AND INSTALLATION (plus VAT):");
+  L.d.forEach(x=>o.push("  "+x.n+" | "+fmt(x.p)));o.push("Delivery total: "+fmt(L.dt)+" plus VAT");if(c.notes)o.push("","NOTES: "+c.notes);return o.join("\n")}
+function copyText(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg)).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();toast(msg)})}
+function toast(m){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.className="on";clearTimeout(t._h);t._h=setTimeout(()=>t.className="",4200)}
+/* PREVIEW ONLY: nothing is sent yet. This is where the Ecwid connection goes. */
+function sendEstimate(){const c=S.cust;if(!c.name||!c.email){toast("Add the customer's name and email first");return false}
+  toast("Preview: this would put "+(c.name.split(" ")[0])+"'s build into Liam's Ecwid and email the estimate.");return true}
+function goBack(){if(history.length>1&&document.referrer)history.back();else location.href="sales_hub_v4.html"}
+
+/* ===== Screen ===== */
+const REF="BSUK-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,5).toUpperCase();
+$("ref").textContent=REF;
+function splitHTML(L){const base=price(by("len"),S.pick.len),t=L.bt+L.dt||1;
+  const p=[["Build",base,"var(--gold)"],["Upgrades",L.bt-base,"var(--gold-pale)"],["Delivery",L.dt,"var(--mist)"]];
+  return `<div class="split">${p.map(x=>`<i style="width:${x[1]/t*100}%;background:${x[2]}"></i>`).join("")}</div><div class="leg">${p.map(x=>`<span style="--c:${x[2]}">${x[0]}<b>${fmt(x[1])}</b></span>`).join("")}</div>`}
+function warnHTML(){return S.warn.map(w=>`<div class="warn">${esc(w)}</div>`).join("")}
+function custHTML(){const c=S.cust,f=(k,l,p,t)=>`<label><span class="kick">${l}</span><input class="fld" data-c="${k}" type="${t||"text"}" value="${esc(c[k])}" placeholder="${p}" autocomplete="off"></label>`;
+  return f("name","Customer","Sarah Bennett")+f("email","Email","sarah@example.com","email")+f("phone","Mobile","07700 900123","tel")+f("postcode","Delivery postcode","CF83 1AA")+`<label class="wide"><span class="kick">Notes on the estimate</span><textarea class="fld" data-c="notes" rows="3" placeholder="Anything agreed on the call">${esc(c.notes)}</textarea></label>`}
+function phoneHTML(){const L=lines(),f=(S.cust.name||"there").split(" ")[0];
+  return `<div class="phone"><div class="scr"><div class="em-h"><small>Your build estimate</small><div>Hi ${esc(f)}, here's <span class="acc">your sauna</span></div></div><div class="em-b"><p>Lovely chatting to you. Here's everything we talked about, priced up.</p>
+  ${L.b.filter(x=>x.p).map(x=>`<div class="em-l"><span>${esc(x.n)}</span><b>${fmt(x.p)}</b></div>`).join("")}
+  <div class="em-t"><span>Your build<br>plus VAT</span><b>${fmt(L.bt)}</b></div>
+  <div class="em-l"><span>Delivery and installation, plus VAT</span><b>${fmt(L.dt)}</b></div>
+  <span class="em-btn">Secure your build</span></div></div></div>`}
+function actsHTML(){const f=(S.cust.name||"customer").split(" ")[0];return `<div class="acts"><button class="btn pri" onclick="sendEstimate()">Send estimate to ${esc(f)}</button><button class="btn ghost" onclick="copyText(ghlText(),'Copied. Paste it into their GHL notes.')">Copy for GHL</button><button class="btn ghost" onclick="print()">Save as PDF</button></div>`}
+let lastT=-1;
+function bump(el,v){el.textContent=fmt(v);if(v!==lastT){if(!matchMedia("(prefers-reduced-motion:reduce)").matches)el.animate([{transform:"scale(1.03)"},{transform:"scale(1)"}],{duration:300});lastT=v}}
+
+const PRE=[{t:"Classic",s:"2.5m, all sauna, electric",p:{len:1,rear:1,front:2,heater:0}},{t:"Family",s:"3.2m, changing room, wood fired",p:{len:2,inside:1,rear:1,front:2,porch:2,heater:6}},{t:"Globe",s:"3.6m, panoramic globe, U-shape",p:{len:3,rear:8,bench:1,front:2,porch:1,heater:3}}];
+let pre=-1;
+function totFor(p){const save=JSON.stringify(S.pick);clearPicks();Object.assign(S.pick,p);const t=lines().bt;S.pick=JSON.parse(save);return t}
+function cur(g){if(g.one)return label(g,S.pick[g.k]);const a=S.pick[g.k];return a.length?a.map(i=>label(g,i)).join(", "):"None"}
+function cpv(g){return g.one?price(g,S.pick[g.k]):S.pick[g.k].reduce((a,i)=>a+price(g,i),0)}
+function zero(g){return g.one?(!g.req&&S.pick[g.k]===0?"":"Included"):""}
+function draw(){const L=lines();bump($("huge"),L.bt);$("dt").textContent=fmt(L.bt);
+  $("hsub").innerHTML=`Delivery and installation <b>${fmt(L.dt)}</b>, plus VAT`;$("hsplit").innerHTML=splitHTML(L);
+  $("pres").innerHTML=PRE.map((x,i)=>`<button class="pr${pre===i?" on":""}" aria-pressed="${pre===i}" data-p="${i}"><b>${x.t}</b><small>${x.s}</small><div class="p fig">${fmt(totFor(x.p))}</div></button>`).join("");
+  $("rows").innerHTML=G.map(g=>{const v=cpv(g);return `<button class="r" data-g="${g.k}"><span class="k">${esc(g.t)}</span><span class="v">${esc(cur(g))}</span><span class="p${v?"":" z"}">${v?fmt(v):zero(g)}</span><span class="c" aria-hidden="true">›</span></button>`}).join("");
+  $("ph").innerHTML=phoneHTML();$("w3").innerHTML=warnHTML();$("acts").innerHTML=actsHTML()}
+
+function openPick(k){const g=by(k),box=$("pin"),y=$("pick").classList.contains("on")?box.scrollTop:0;
+  box.innerHTML=`<div class="hd"><div><span class="kick">${g.one?"Pick one":"Pick any"}, plus VAT</span><h3 id="pt">${esc(g.t)}</h3></div><button class="x" data-done="1" aria-label="Close">×</button></div>`
+  +g.o.map((o,i)=>{const why=blocked(g,i);return `<button class="po${isOn(g,i)?" on":""}" aria-pressed="${isOn(g,i)}" data-k="${k}" data-i="${i}"${why?" disabled":""}>${esc(o[0])}<span>${why||ptxt(g,i)}</span></button>`}).join("")
+  +(g.one?"":`<button class="btn pri" style="margin-top:18px" data-done="1">Done</button>`);
+  $("pick").classList.add("on");document.body.style.overflow="hidden";box.scrollTop=y}
+function closePick(){$("pick").classList.remove("on");document.body.style.overflow=""}
+
+$("pres").addEventListener("click",e=>{const b=e.target.closest(".pr");if(!b)return;pre=+b.dataset.p;clearPicks();Object.assign(S.pick,PRE[pre].p);rules();draw()});
+$("rows").addEventListener("click",e=>{const r=e.target.closest(".r");if(r)openPick(r.dataset.g)});
+$("pick").addEventListener("click",e=>{
+  if(e.target.id==="pick"||e.target.dataset.done){closePick();return}
+  const o=e.target.closest(".po");if(!o||o.disabled)return;
+  const g=by(o.dataset.k);setPick(g.k,+o.dataset.i);pre=-1;draw();g.one?closePick():openPick(g.k)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePick()});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.c;if(k){S.cust[k]=e.target.value;$("ph").innerHTML=phoneHTML();$("acts").innerHTML=actsHTML()}});
+
+/* Customer details can arrive in the link from the Sales Hub */
+(function(){const q=new URLSearchParams(location.search);["name","email","phone","postcode"].forEach(k=>{if(q.get(k))S.cust[k]=q.get(k)})})();
+$("cust").innerHTML=custHTML();
+rules();draw();
+</script>
+</body>
+</html>
