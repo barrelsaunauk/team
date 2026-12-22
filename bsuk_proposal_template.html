@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[Client name] | Your build | Barrel Sauna UK</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<!--
+  BSUK PROPOSAL TEMPLATE v1
+  How to use:
+  1. Save a copy as firstname_lastname.html in the bsukcustomproject repo.
+  2. Replace every [square bracket] placeholder.
+  3. Swap each .ph placeholder box for an <img> with a CDN link.
+  4. Delete any section the client does not need.
+  Prices are always plus VAT. Delivery and installation always sit on their own line.
+-->
+<style>
+:root{
+  --ground:#0B2E27;--ground-deep:#0A2A24;--header:#0E4722;
+  --gold:#C9A23F;--gold-pale:#F3DFA0;--gold-dark:#8A6A1C;
+  --cream-light:#FAF8F3;--cream:#F2EEE4;--cream-deep:#EDE6D3;
+  --ink:#2E2E29;--ink-muted:#5A554B;--mist:#D5E0DA;--mist-muted:#C9D6CF;
+  --hair:#E6E0D2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Lato,Arial,sans-serif;font-weight:400;font-size:17px;line-height:1.7;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Crimson Pro",Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.005em}
+h1{font-size:clamp(40px,9vw,64px)}
+h2{font-size:clamp(30px,6vw,44px);color:var(--ground)}
+h3{font-size:24px;color:var(--ground)}
+em{font-style:italic;color:var(--gold-dark)}
+.dark em,.hero em{color:var(--gold-pale)}
+.kicker{font-weight:700;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:14px}
+.dark .kicker,.hero .kicker{color:var(--gold)}
+.lead{font-size:19px;color:var(--ink-muted);margin-top:16px}
+section{padding:72px 0}
+.light2{background:var(--cream-light)}
+.dark{background:var(--ground);color:var(--mist)}
+.dark h2,.dark h3{color:#fff}
+.dark .lead{color:var(--mist)}
+
+/* placeholder boxes: replace with <img> */
+.ph{background:repeating-linear-gradient(45deg,#ece7dc 0 12px,#f4f0e7 12px 24px);color:var(--ink-muted);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:16px}
+.dark .ph{background:repeating-linear-gradient(45deg,#123a32 0 12px,#0f332c 12px 24px);color:var(--mist-muted)}
+
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img,.hero .bg .ph{width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,46,39,.55) 0%,rgba(11,46,39,.72) 55%,rgba(11,46,39,.9) 100%)}
+.hero .inner{position:relative;z-index:2;padding:0 0 64px}
+.hero .logo{position:absolute;top:22px;left:22px;z-index:3;width:64px;height:64px;border-radius:50%;background:var(--header);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;letter-spacing:.12em;color:#fff;text-align:center}
+.hero p{color:var(--mist);font-size:19px;margin-top:16px;max-width:520px}
+
+/* image cards */
+.cards{display:grid;gap:18px;margin-top:32px}
+.card{background:#fff;border:1px solid var(--hair);overflow:hidden}
+.card .ph{aspect-ratio:4/3}
+.tab{background:var(--ground);border-top:3px solid var(--gold);color:#fff;font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;padding:10px 16px}
+.card p{font-size:15px;color:var(--ink-muted);padding:12px 16px 16px}
+@media(min-width:640px){.cards.two{grid-template-columns:1fr 1fr}}
+
+/* spec table */
+.spec{margin-top:30px;border-top:1px solid var(--hair)}
+.row{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.row span:first-child{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted);padding-top:4px}
+.row span:last-child{text-align:right}
+.drawings{margin-top:34px;padding:22px;background:#fff;border:1px solid var(--hair)}
+
+/* circle inserts */
+.circles{display:grid;gap:22px;margin-top:32px}
+.circ{display:flex;align-items:center;gap:18px}
+.circ .ph{width:120px;height:120px;border-radius:50%;flex:none;font-size:9px}
+.circ b{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.circ span{font-size:15px;color:var(--mist)}
+@media(min-width:640px){.circles{grid-template-columns:1fr 1fr}}
+
+/* details band */
+.band{position:relative;min-height:420px;display:flex;align-items:center;color:#fff;overflow:hidden}
+.band .ph{position:absolute;inset:0;width:100%;height:100%}
+.band:after{content:"";position:absolute;inset:0;background:rgba(11,46,39,.72)}
+.band .wrap{position:relative;z-index:2}
+.band h2{color:#fff}
+
+/* price */
+.price{margin-top:30px;background:#fff;border:1px solid var(--hair)}
+.price .line{display:flex;justify-content:space-between;gap:18px;padding:20px 22px;border-bottom:1px solid var(--hair)}
+.price .line:last-child{border-bottom:none}
+.price .label{font-weight:700}
+.price .label small{display:block;font-weight:400;font-size:14px;color:var(--ink-muted)}
+.price .amt{font-family:"Crimson Pro",Georgia,serif;font-size:28px;font-weight:500;color:var(--ground);white-space:nowrap}
+.price .amt small{display:block;font-family:Lato,Arial,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);text-align:right}
+
+/* steps */
+.steps{margin-top:30px;display:grid;gap:14px}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step .n{flex:none;width:38px;height:38px;border:1px solid var(--gold);color:var(--gold-pale);display:flex;align-items:center;justify-content:center;font-family:"Crimson Pro",Georgia,serif;font-size:20px}
+.step b{color:#fff}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-block;padding:15px 24px;border-radius:1px;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--ground)}
+.btn.cream{background:var(--cream);color:var(--ground)}
+.btn.line{border:1px solid var(--cream-deep);color:#fff}
+
+/* signature */
+.sig img{width:100%}
+footer{background:var(--ground-deep);color:var(--mist-muted);font-size:12px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+
+<!-- 1. HERO: full bleed render of their build in their space -->
+<header class="hero">
+  <div class="logo">BARREL<br>SAUNA UK</div>
+  <div class="bg"><div class="ph">Hero render: their build in their space</div></div>
+  <div class="wrap inner">
+    <div class="kicker">Prepared for [Client name]</div>
+    <h1>Your [build name], <em>made for your space</em></h1>
+    <p>[One sentence on what they asked for and where it will sit.]</p>
+  </div>
+</header>
+
+<!-- 2. THEIR SPACE -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Your space</div>
+    <h2>Where it <em>will sit</em></h2>
+    <p class="lead">[Short line on the space: size, view, ground, access.]</p>
+    <div class="cards two">
+      <div class="card"><div class="ph">Their photo 1</div><div class="tab">Your garden</div></div>
+      <div class="card"><div class="ph">Their photo 2</div><div class="tab">The spot</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. THE BUILD: renders from several angles -->
+<section class="light2">
+  <div class="wrap">
+    <div class="kicker">The build</div>
+    <h2>Your [build name], <em>in place</em></h2>
+    <p class="lead">[Two sentences on the design choices that matter to them.]</p>
+    <div class="cards">
+      <div class="card"><div class="ph" style="aspect-ratio:16/10">Render: front view</div><div class="tab">Front</div><p>[One line on what this view shows.]</p></div>
+    </div>
+    <div class="cards two">
+      <div class="card"><div class="ph">Render: side or evening view</div><div class="tab">Evening</div></div>
+      <div class="card"><div class="ph">Render: interior</div><div class="tab">Inside</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SPECIFICATION -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Specification</div>
+    <h2>Every choice, <em>in one place</em></h2>
+    <div class="spec">
+      <div class="row"><span>Model</span><span>[Barrel sauna, 2.3m diameter]</span></div>
+      <div class="row"><span>Length</span><span>[2.4m]</span></div>
+      <div class="row"><span>Benches</span><span>[2 straight benches]</span></div>
+      <div class="row"><span>Front</span><span>[Classic door with window]</span></div>
+      <div class="row"><span>Back</span><span>[Globe window]</span></div>
+      <div class="row"><span>Heating</span><span>[Wood burner, corner]</span></div>
+      <div class="row"><span>Porch</span><span>[Yes or no]</span></div>
+      <div class="row"><span>Roof</span><span>[Black hexagon shingles]</span></div>
+      <div class="row"><span>Extras</span><span>[Changing room, lighting]</span></div>
+    </div>
+    <div class="drawings">
+      <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9c52d9e29b3baf97d3415c.png" alt="Barrel Sauna UK product line drawings">
+    </div>
+  </div>
+</section>
+
+<!-- 5. DETAILS: circle inserts on dark -->
+<section class="dark">
+  <div class="wrap">
+    <div class="kicker">The details</div>
+    <h2>Built to last, <em>down to the fittings</em></h2>
+    <div class="circles">
+      <div class="circ"><div class="ph">Detail photo</div><div><b>[Timber]</b><span>[One line about it.]</span></div></div>
+      <div class="circ"><div class="ph">Detail photo</div><div><b>[Heater]</b><span>[One line about it.]</span></div></div>
+      <div class="circ"><div class="ph">Detail photo</div><div><b>[Window]</b><span>[One line about it.]</span></div></div>
+      <div class="circ"><div class="ph">Detail photo</div><div><b>[Bands]</b><span>[One line about it.]</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Close up details band -->
+<div class="band">
+  <div class="ph">Close up macro: material or fitting</div>
+  <div class="wrap">
+    <div class="kicker" style="color:var(--gold)">Handcrafted in South Wales</div>
+    <h2>Made in our workshop, <em>built for British weather</em></h2>
+  </div>
+</div>
+
+<!-- 6. PRICE -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Your investment</div>
+    <h2>The price, <em>plainly set out</em></h2>
+    <div class="price">
+      <div class="line">
+        <div class="label">[Build name]<small>[Short summary of the spec]</small></div>
+        <div class="amt">£[00,000]<small>plus VAT</small></div>
+      </div>
+      <div class="line">
+        <div class="label">Delivery and installation<small>[Built on site in one day, or delivered complete]</small></div>
+        <div class="amt">£[0,000]<small>plus VAT</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. NEXT STEPS -->
+<section class="dark">
+  <div class="wrap">
+    <div class="kicker">Next steps</div>
+    <h2>From here <em>to your first session</em></h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>Secure your build.</b> A £500 deposit puts your build next in line.</div></div>
+      <div class="step"><div class="n">2</div><div><b>We confirm every detail.</b> Your specification is checked with our workshop.</div></div>
+      <div class="step"><div class="n">3</div><div><b>We build.</b> Your sauna is made to order in our South Wales workshop.</div></div>
+      <div class="step"><div class="n">4</div><div><b>We install.</b> Delivered complete or built on site, and handed over ready to use.</div></div>
+    </div>
+    <!-- 8. CALLS TO ACTION -->
+    <div class="btns">
+      <a class="btn gold" href="https://barrelsaunauk.com/secure-your-build">Get next in line</a>
+      <a class="btn cream" href="[Book a call back link]">Book a call back</a>
+      <a class="btn line" href="[Design your build link]">Design your build</a>
+    </div>
+  </div>
+</section>
+
+<!-- 9. MILLIE'S SIGNATURE, full bleed -->
+<div class="sig">
+  <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a96e859fac7854efe0a2fdc.jpeg" alt="Barrel Sauna UK">
+</div>
+<footer>Barrel Sauna UK, trading name of Thermal Living Limited · barrelsaunauk.com</footer>
+
+</body>
+</html>
