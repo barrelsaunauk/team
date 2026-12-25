@@ -1,490 +1,218 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seller Guide | Barrel Sauna UK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --ground: #16261C;
-  --forest-deep: #1F3D28;
-  --forest: #2B5336;
-  --mid: #417C51;
-  --sage: #50795F;
-  --sage-pale: #8fae86;
-  --honey: #C08B41;
-  --honey-d: #b07d38;
-  --honey-l: #D6A868;
-  --tint: #dbe7dd;
-  --tint-l: #eef4ef;
-  --ink: #3A4240;
-  --ink-l: #5C6663;
-  --body-dark: #dfe9df;
-  --dead: #8a938f;
-  --dead-border: #c9cfcb;
-  --red: #B7332F;
-  --hairline: rgba(65,124,81,0.30);
-  --rule-soft: rgba(65,124,81,0.12);
-  --shadow: 0 10px 30px rgba(22,38,28,0.12);
-  --face: 'Raleway', Arial, Helvetica, sans-serif;
-  --pad: 28px;
+/* ===== Design system v12. Change a colour here and it changes everywhere. ===== */
+:root{
+  --ground:#0B2E27; --header:#0E4722;
+  --gold:#C9A23F; --gold-pale:#F3DFA0; --gold-dark:#8A6A1C;
+  --cream-light:#FAF8F3; --cream:#F2EEE4; --cream-deep:#EDE6D3;
+  --ink:#2E2E29; --ink-muted:#5A554B; --mist:#D5E0DA; --rule:rgba(138,106,28,.32);
+  --serif:'Crimson Pro',Georgia,serif; --sans:'Lato',Arial,sans-serif;
 }
-
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; }
-html, body { max-width: 100%; overflow-x: clip; }
-body {
-  margin: 0;
-  background: #ffffff;
-  font-family: var(--face);
-  color: var(--ink);
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:150px}
+body{font:400 18px/1.65 var(--sans);color:var(--ink);background:#fff;font-variant-numeric:lining-nums}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--header)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3,summary b{font-family:var(--serif);font-weight:500;color:var(--ground);line-height:1.15}
+h2 em{color:var(--gold-dark)}
+p+p{margin-top:14px}
+.btn,.cfg-btn{display:inline-block;background:var(--gold);color:var(--ground);border:1px solid var(--gold);border-radius:1px;padding:14px 22px;font:700 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover,.cfg-btn:hover{background:var(--gold-pale)}
+.ghost{background:none;border-color:var(--gold-dark)}
+.kicker,.label,.n-tag,.story-tag,.say-tag,.stag{display:block;font:700 13px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
+/* top */
+.top{background:var(--header)}.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px}
+.hero{background:var(--ground);color:var(--mist);border-top:1px solid var(--gold)}
+.hero .wrap{padding-top:64px;padding-bottom:64px}.hero .kicker{color:var(--gold)}
+.hero h1{color:#fff;font-size:clamp(48px,7vw,84px);margin:10px 0 14px}.hero h1 em{color:var(--gold-pale)}.hero p:last-child{font-size:20px}
+.bar{background:var(--cream-deep)}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr)}
+.tab-btn{background:none;border:0;border-bottom:3px solid transparent;min-height:58px;padding:10px 6px;font-weight:700;font-size:16px;color:var(--ground);cursor:pointer}
+.tab-btn:hover{background:var(--cream)}.tab-btn.active{background:var(--ground);color:#fff;border-color:var(--gold)}
+.find{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--gold);padding:12px 0}
+.find .wrap{position:relative}
+#q{width:100%;height:52px;padding:0 16px;font-size:18px;background:#fff;border:1px solid var(--gold-dark);border-radius:1px}
+#q::placeholder{color:var(--ink-muted)}
+#res{position:absolute;left:32px;right:32px;top:100%;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--gold-dark)}
+#res button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:12px 16px;cursor:pointer}
+#res button:hover,#res button:focus{background:var(--cream)}
+#res b{font:500 21px/1.2 var(--serif);color:var(--ground)}#res small{display:block;font-size:15px;line-height:1.45;color:var(--ink-muted)}#res mark{background:var(--gold-pale);color:inherit}#res p{padding:14px 16px}
+/* panels */
+.main{padding-top:64px;padding-bottom:96px}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.head{max-width:760px;margin-bottom:36px}.head h2{font-size:clamp(38px,5vw,56px);margin-bottom:12px}.head p{font-size:19px}
+.mid{margin-bottom:36px}
+.before{background:var(--cream);padding:32px 36px;margin-bottom:48px}.before h3{font-size:28px;margin-bottom:10px}.before ol{padding-left:22px}.before li{padding:6px 0 6px 6px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:56px;align-items:start}
+.narrow{max-width:860px}
+.side{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto;padding:2px}
+.side .openall{width:100%;margin-bottom:14px}
+.links{list-style:none}.links a,.subtab{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:8px 10px;font-size:16px;line-height:1.4;color:var(--ink);text-decoration:none;cursor:pointer}
+.links a:hover,.subtab:hover{background:var(--cream)}.subtab.active{background:var(--ground);color:#fff}
+.pickl,.pick{display:none}
+/* cards */
+.crd{border-top:1px solid var(--gold)}.crd:last-of-type{border-bottom:1px solid var(--gold)}
+summary{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:10px;align-items:center;padding:18px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary:hover{background:var(--cream-light)}
+summary::after{content:"+";font:400 30px/1 var(--serif);color:var(--gold-dark);text-align:center}details[open]>summary::after{content:"\2212"}
+.n{font:500 28px/1 var(--serif);color:var(--gold-dark)}summary b{display:block;font-size:27px}summary small{display:block;font-size:16px;line-height:1.45;color:var(--ink-muted);margin-top:3px}
+.in{padding:4px 0 40px 54px}
+.gist{background:var(--ground);color:#fff;padding:22px 26px;margin-bottom:28px}.gist .label{color:var(--gold)}.gist p{font:400 22px/1.4 var(--serif);margin-top:4px}
+.in>.label,.in>.label-ic{margin:28px 0 8px}.gist+.label{margin-top:0}
+.story,.spec-note,.confirm,.send{background:var(--cream);border-left:3px solid var(--gold);padding:16px 20px;margin-top:20px}
+.story-tag,  .n-tag,.say-tag,.stag{margin-bottom:4px}
+.warn{background:#fff;border:1px solid var(--gold-dark);border-left-width:6px}
+.xref{display:inline;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--header);font-weight:700;cursor:pointer}.gist .xref{color:var(--gold-pale);font-family:var(--serif);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}.two h4{font:500 23px/1.2 var(--serif);color:var(--ground);padding-bottom:8px;border-bottom:1px solid var(--gold)}.two ul{list-style:none}.two li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.55}
+/* facts */
+.ff-section{display:none}.ff-section.active{display:block}
+.spec{padding:0 0 44px}.spec+.spec{border-top:1px solid var(--gold);padding-top:32px}
+.spec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-bottom:10px}.spec-head h3,.spec h2{font-size:32px}.spec h2{margin-bottom:14px}
+.spec-price{font-family:var(--serif);font-size:23px;color:var(--gold-dark)}.spec-sub{margin-bottom:16px}
+.spec-say{background:var(--cream);padding:18px 22px;margin-bottom:18px}.inc{color:var(--ink-muted)}
+.spec-grid{display:grid;grid-template-columns:200px minmax(0,1fr);margin-top:14px}.spec-grid dt,.spec-grid dd{padding:10px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.5}.spec-grid dt{font-weight:700;padding-right:16px}.spec-grid .spec-price{font-family:var(--sans);font-size:17px;color:var(--ink)}
+.scroll{overflow-x:auto;margin:14px 0}.scroll:first-child{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45}
+.qtable th{background:var(--ground);color:#fff;text-align:left;padding:11px 14px;font-size:15px}.qtable td{padding:11px 14px;border-bottom:1px solid var(--rule)}.qtable td:last-child{font-weight:700}
+.matrix th,.matrix td{padding:9px 6px;text-align:center;border:1px solid var(--rule)}.matrix thead th{background:var(--ground);color:#fff;font-size:14px}.matrix tbody th{text-align:left;padding-left:10px;background:var(--cream-light);font-size:15px}
+.yes{color:var(--header);font-weight:700;background:#EAF1EC}.no{color:#8B2E1F;font-weight:700}
+/* deposit and rules */
+.ticks,.crosses{list-style:none;margin-bottom:20px}.ticks li,.crosses li{position:relative;padding:10px 0 10px 34px;border-bottom:1px solid var(--rule)}.ticks li::before,.crosses li::before{position:absolute;left:4px;font-weight:700}.ticks li::before{content:"\2713";color:var(--header)}.crosses li::before{content:"\2715";color:#8B2E1F}
+.seq{padding-left:24px}.seq li{padding:7px 0 7px 6px}
+.quote{background:var(--ground);color:#fff;padding:28px 32px}.quote p{font:400 23px/1.45 var(--serif)}
+.wa{background:var(--cream);border:1px solid var(--gold);padding:24px 28px;margin-bottom:16px;overflow-wrap:anywhere}
+.qa{padding:16px 0;border-bottom:1px solid var(--rule)}.qa h3{font-size:25px;margin-bottom:4px}
+.foot{background:var(--ground);color:var(--mist);padding:56px 0;text-align:center}.say2{font:400 28px/1.3 var(--serif);color:#fff}
+#toTop{position:fixed;right:12px;bottom:12px;z-index:15;padding:11px 12px;font-size:12px}
+.spec-note+.spec{padding-top:32px}
+.swipe{display:none;font-size:15px;color:var(--ink-muted)}
+@media(min-width:901px){.bar{position:sticky;top:0;z-index:20}.find{top:58px}.side{top:155px;max-height:calc(100vh - 170px)}}
+[hidden]{display:none!important}
+.flash{outline:2px solid var(--gold);outline-offset:6px}
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:28px}
+  .side{position:static;max-height:none}.side ol.links{display:none}.side div.links{display:none}
+  .pickl{display:block;font-weight:700;margin-bottom:6px}.pick{display:block;width:100%;height:52px;padding:0 12px;background:#fff;border:1px solid var(--gold-dark);border-radius:1px}
+  .two{grid-template-columns:1fr}
 }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-.bleed { width: 100%; }
-.w7, .b { font-weight: 700; }
-.b { color: var(--forest-deep); }
-
-/* ================= HERO ================= */
-.hero {
-  position: relative;
-  min-height: 56vh;
-  display: flex;
-  align-items: flex-end;
-  background:
-    linear-gradient(180deg, rgba(22,38,28,0.42) 0%, rgba(22,38,28,0.18) 45%, rgba(22,38,28,0.88) 100%),
-    url('https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aa5a59b9f8b31b6abd27b54.jpg') 62% 48% / cover no-repeat,
-    var(--forest-deep);
+@media(max-width:640px){
+  body{font-size:17px}.wrap{padding:0 20px}html{scroll-padding-top:100px}
+  .top .btn{padding:12px 14px;font-size:12px;letter-spacing:.1em}.hero .wrap{padding-top:44px;padding-bottom:44px}
+  .tabs{grid-template-columns:repeat(3,1fr)}.tab-btn{min-height:52px}
+  #res{left:20px;right:20px}.main{padding-top:44px}
+  .before{padding:26px 20px;margin-left:-20px;margin-right:-20px}
+  .in{padding-left:0}summary{grid-template-columns:34px minmax(0,1fr) 24px;gap:8px}summary b{font-size:24px}
+  .gist{margin-left:-20px;margin-right:-20px;padding:22px 20px}.quote{padding:24px 20px}
+  .spec-grid{grid-template-columns:1fr}.spec-grid dt{border:0;padding-bottom:0}.spec-grid dd{padding-top:2px}
+  .qtable th,.qtable td{padding:10px}.matrix{min-width:560px}.swipe{display:block}
 }
-.hero__logo {
-  position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
-  width: 100%; max-width: 760px; padding: 0 16px;
+@media print{.bar,.find,.side,#toTop,.top .btn{display:none!important}.layout{display:block}}
+/* ===== Seller guide extras ===== */
+.photo{background:linear-gradient(90deg,rgba(11,46,39,.92),rgba(11,46,39,.60) 55%,rgba(11,46,39,.20)),url('https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aa5a59b9f8b31b6abd27b54.jpg') 60% 42%/cover var(--ground)}
+.photo .wrap{padding-top:110px;padding-bottom:110px}.photo p{color:#fff}
+.tabs.four{grid-template-columns:repeat(4,1fr)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:36px}
+.shots img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.shots .fit{object-fit:contain;background:#fff;border:1px solid var(--cream-deep);padding:8px}
+.shots figcaption{border-top:1px solid var(--gold);margin-top:12px;padding-top:8px;font-size:16px;line-height:1.4}.shots b{display:block;font:500 21px/1.2 var(--serif);color:var(--ground)}
+.shots+.spec-note{margin:0 0 32px}
+.count{font-weight:700;padding:0 10px 10px}
+.done{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;border-top:1px solid var(--gold);padding-top:24px}
+.got.on{background:var(--ground);border-color:var(--ground);color:#fff}
+.subtab.read::after{content:" \2713";font-weight:700;color:var(--header)}.subtab.read.active::after{color:var(--gold-pale)}
+.resume{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;background:var(--cream);padding:20px 24px;margin-bottom:36px}
+.grp{font-size:30px;margin:48px 0 16px}.grp:first-child{margin-top:0}.tips{padding-top:56px}
+.terms div{display:grid;grid-template-columns:210px minmax(0,1fr);gap:4px 28px;border-top:1px solid var(--rule);padding:18px 0}.terms dt{font:500 23px/1.25 var(--serif);color:var(--ground)}.tips .terms{margin-top:20px}
+.gap{margin-top:14px}
+.built{display:flex;align-items:center;justify-content:center;min-height:260px;padding:48px 20px;text-align:center;background:linear-gradient(rgba(11,46,39,.62),rgba(11,46,39,.62)),url('https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aa00cb4f44f6ea72fcb18fa.png') center/cover var(--ground)}
+.built p{font:500 clamp(36px,5vw,56px)/1.1 var(--serif);color:#fff}.built em{color:var(--gold-pale)}
+.end{padding-top:52px}.end .wrap{padding-bottom:44px}.end .say2{color:var(--ground)}.end img{display:block;width:100%;height:auto}
+@media(max-width:640px){
+  .tabs.four{grid-template-columns:repeat(2,1fr)}.photo .wrap{padding-top:80px;padding-bottom:64px}.photo{background-position:0 0,62% 42%}
+  .shots{grid-template-columns:1fr 1fr;gap:20px 14px}.shots b{font-size:19px}.count{padding-left:0}
+  .terms div{grid-template-columns:1fr}.resume .btn{margin:0 6px 6px 0}
 }
-.hero__logo img { width: 92px; height: auto; display: block; }
-.hero__inner {
-  width: 100%; max-width: 760px; margin: 0 auto; padding: 120px 16px 44px 16px;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
-}
-.hero__text { flex: 1 1 auto; min-width: 0; }
-.hero__dash { width: 44px; height: 2px; background: var(--honey-l); margin: 0 0 14px 0; }
-.hero__kicker {
-  font-size: 12px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase;
-  color: var(--honey-l); margin: 0 0 10px 0;
-}
-.hero h1 {
-  font-size: 46px; font-weight: 700; line-height: 1.06; letter-spacing: -0.5px;
-  color: #fff; margin: 0 0 12px 0;
-}
-.hero h1 span { color: var(--honey-l); }
-.hero__lede { font-size: 16px; color: #e9eee4; line-height: 1.6; margin: 0; max-width: 460px; }
-.hero__draw { flex: 0 0 170px; display: flex; justify-content: flex-end; }
-.hero__draw img { width: 170px; height: auto; display: block; }
-
-/* ================= STICKY BAR ================= */
-.bar {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(255,255,255,0.96);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule-soft);
-}
-.bar .wrap { padding-top: 12px; padding-bottom: 12px; }
-.modes {
-  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
-  background: var(--tint-l); border-radius: 30px; padding: 5px; margin: 0;
-}
-.modes button {
-  font-family: var(--face); font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
-  text-transform: uppercase; border: 0; border-radius: 30px; padding: 11px 8px;
-  background: transparent; color: var(--ink-l); cursor: pointer;
-}
-.modes button.on { background: var(--forest-deep); color: #fff; }
-.facts-only { display: none; margin-top: 12px; }
-body.t-facts .facts-only { display: block; }
-
-.steps { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-.steps::-webkit-scrollbar { display: none; }
-.steps button {
-  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px;
-  background: transparent; border: 0; cursor: pointer; padding: 2px 6px; font-family: var(--face);
-  position: relative;
-}
-.steps button:not(:last-child)::after {
-  content: ''; position: absolute; top: 14px; left: calc(50% + 18px); right: calc(-50% + 18px);
-  height: 2px; background: var(--tint);
-}
-.steps button.done:not(:last-child)::after { background: var(--mid); }
-.steps .sd {
-  width: 28px; height: 28px; border-radius: 50%; background: var(--tint);
-  color: var(--forest-deep); font-size: 12px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;
-}
-.steps .sl {
-  font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
-  color: var(--dead); white-space: nowrap;
-}
-.steps button.done .sd { background: var(--mid); color: #fff; }
-.steps button.now .sd { background: var(--honey); color: #fff; }
-.steps button.now .sl, .steps button.done .sl { color: var(--forest-deep); }
-.readcount { margin: 8px 0 0 0; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--sage); }
-
-/* ================= RESTORE ================= */
-.restore {
-  display: none; align-items: center; justify-content: space-between; gap: 14px;
-  background: #fff; border: 1px solid var(--hairline); border-radius: 16px;
-  padding: 14px 18px; margin: 22px 0 0 0;
-}
-.restore.show { display: flex; }
-.restore p { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.6; }
-.restore__btns { display: flex; gap: 8px; flex-shrink: 0; }
-
-/* ================= TABS ================= */
-.tab { display: none; }
-.tab.on { display: block; }
-
-/* ================= SECTIONS ================= */
-.sec { padding: 34px 0 0 0; scroll-margin-top: 150px; }
-.sec__head { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 18px 0; }
-.sec__num {
-  flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--forest-deep);
-  color: #fff; font-size: 14px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center; margin-top: 2px;
-}
-.kicker {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase;
-  color: var(--honey); margin: 0 0 6px 0;
-}
-.sec h2 { font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--forest-deep); margin: 0; }
-.sec h2 span { color: var(--honey); }
-.got {
-  margin-left: auto; flex-shrink: 0; font-family: var(--face); font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
-  padding: 8px 14px; border: 1px solid var(--hairline); border-radius: 30px; background: #fff; color: var(--ink-l); cursor: pointer; white-space: nowrap;
-}
-.got.on { background: var(--mid); border-color: var(--mid); color: #fff; }
-
-.label {
-  display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--sage); margin: 0 0 8px 0;
-}
-.prose { font-size: 15px; color: var(--ink); line-height: 1.75; margin: 0 0 18px 0; }
-
-/* cards: spec cards and Q&A cards share the handover card */
-.card, .spec {
-  background: #fff; border: 1px solid var(--rule-soft); border-radius: 22px;
-  box-shadow: var(--shadow); padding: var(--pad);
-}
-.card + .card, .spec + .spec, .spec-note + .spec, .card + .spec { margin-top: 14px; }
-.sec > .spec-note { margin: 0 0 14px 0; }
-
-/* spec content */
-.spec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin: 0 0 6px 0; flex-wrap: wrap; }
-.spec-head h3 { font-size: 18px; font-weight: 700; color: var(--forest-deep); line-height: 1.3; margin: 0; }
-.spec-head .mark { height: 64px; width: auto; display: block; margin-left: auto; }
-.spec-price { font-size: 14px; font-weight: 700; color: var(--honey); white-space: nowrap; }
-.spec-price.inc { color: var(--ink-l); }
-.spec-sub { font-size: 14px; color: var(--ink-l); line-height: 1.7; margin: 0 0 14px 0; }
-.say { font-size: 15px; color: var(--ink); line-height: 1.75; margin: 0 0 14px 0; }
-.say p { margin: 0 0 10px 0; }
-.say p:last-child { margin-bottom: 0; }
-.spec-grid { margin: 0 0 4px 0; display: grid; grid-template-columns: auto 1fr; gap: 0 18px; font-size: 14px; }
-.spec-grid dt { color: var(--sage); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); white-space: nowrap; margin: 0; }
-.spec-grid dd { color: var(--ink); line-height: 1.6; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); margin: 0; }
-.spec-grid dd.spec-price { white-space: normal; }
-.spec-note { font-size: 14px; line-height: 1.7; color: var(--ink); margin: 14px 0 0 0; padding: 16px 18px; background: var(--tint-l); border-radius: 14px; }
-.spec-note .n-tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); display: block; margin-bottom: 4px; }
-.circles-unused { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 16px; }
-.circ { display: flex; align-items: center; gap: 14px; flex: 1 1 240px; }
-.cimg { flex: 0 0 84px; width: 84px; height: 84px; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid var(--hairline); }
-.cap { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); line-height: 1.6; }
-
-/* photos */
-.photo { margin: 0 0 18px 0; border: 1px solid var(--hairline); border-radius: 16px; overflow: hidden; background: #fff; }
-.photo img { display: block; width: 100%; height: auto; max-height: 380px; object-fit: contain; background: #fff; }
-.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 4px 0 18px 0; align-items: start; }
-.shots.c2 { grid-template-columns: repeat(2, 1fr); }
-.shot { display: flex; flex-direction: column; min-width: 0; }
-.shot__frame { border: 1.5px solid var(--mid); border-radius: 16px; overflow: hidden; background: #fff; }
-.shot__frame img { display: block; width: 100%; height: auto; }
-.shot__lab { font-size: 13px; font-weight: 700; color: var(--forest-deep); line-height: 1.4; margin: 10px 0 2px 0; }
-.shot__st { font-size: 12px; color: var(--sage); line-height: 1.5; margin: 0; }
-
-/* tables */
-.matrix-wrap { overflow-x: auto; margin: 0 0 6px 0; border-radius: 14px; border: 1px solid var(--rule-soft); }
-.matrix { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
-.matrix th, .matrix td { padding: 9px 10px; text-align: center; border-bottom: 1px solid var(--rule-soft); }
-.matrix thead th { background: var(--forest-deep); color: #fff; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
-.matrix tbody th { background: var(--tint-l); color: var(--forest-deep); text-align: left; font-weight: 700; }
-.matrix .yes { color: var(--mid); font-weight: 700; }
-.matrix .no { color: var(--red); font-weight: 700; }
-.qtable { width: 100%; border-collapse: collapse; margin: 4px 0 16px 0; font-size: 14px; }
-.qtable th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); padding: 0 12px 8px 0; border-bottom: 2px solid var(--tint); }
-.qtable td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--rule-soft); color: var(--ink); }
-.qtable td:last-child { font-weight: 700; color: var(--forest-deep); white-space: nowrap; }
-.qtable tr:last-child td { border-bottom: none; }
-
-/* Q&A lift cards */
-.qa { display: grid; gap: 14px; }
-.qa .card + .card { margin-top: 0; }
-.qhead { display: flex; align-items: center; gap: 16px; margin: 0 0 16px 0; }
-.disc {
-  flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; background: var(--forest);
-  display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1;
-}
-.disc.honey { background: var(--honey-d); }
-.num { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--honey); margin: 0 0 4px 0; }
-.card h2 { font-size: 18px; font-weight: 700; color: var(--forest-deep); line-height: 1.35; margin: 0; }
-
-/* panel + cover (deposit) */
-.panel { background: var(--tint); border-left: 3px solid var(--forest-deep); border-radius: 14px; padding: 20px 22px; margin: 0 0 14px 0; }
-.panel .focal { font-size: 17px; font-weight: 700; color: var(--forest-deep); margin: 0; line-height: 1.4; }
-.cover { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px 0; }
-.cover__cell { background: var(--tint-l); border-radius: 16px; padding: 18px 20px; }
-.cover__cell .v { font-size: 17px; font-weight: 700; color: var(--forest-deep); margin: 0; line-height: 1.35; }
-
-/* terms */
-.terms { list-style: none; counter-reset: c; margin: 0; padding: 0; }
-.terms li { counter-increment: c; display: grid; grid-template-columns: 34px 1fr; gap: 0 14px; padding: 14px 0; border-bottom: 1px solid var(--rule-soft); font-size: 14px; line-height: 1.7; color: var(--ink); }
-.terms li:first-child { padding-top: 0; }
-.terms li:last-child { border-bottom: none; padding-bottom: 0; }
-.terms li::before { content: counter(c); width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--forest-deep); font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-.terms .t { font-weight: 700; color: var(--forest-deep); display: block; margin-bottom: 2px; }
-
-/* ================= BUTTONS ================= */
-.btn, .pill {
-  display: inline-block; background: var(--honey); color: #fff; border: 0; border-radius: 30px;
-  padding: 15px 34px; font-family: var(--face); font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
-  text-decoration: none; cursor: pointer; text-align: center; max-width: 100%;
-}
-.btn:hover, .pill:hover { background: var(--honey-d); }
-.btn--ghost { background: #fff; color: var(--forest-deep); border: 1px solid var(--hairline); }
-.btn--ghost:hover { background: var(--tint-l); }
-.btn--sm, .pill { padding: 9px 18px; font-size: 12px; }
-.pill { margin-top: 10px; }
-
-/* ================= DARK BANDS ================= */
-.dark { background: var(--ground); color: var(--body-dark); }
-.dark .inner { max-width: 760px; margin: 0 auto; padding: 46px 16px; }
-.dark .kicker { color: var(--honey-l); }
-.dark h3 { font-size: 30px; font-weight: 700; color: #fff; line-height: 1.15; margin: 0 0 10px 0; }
-.dark h3 span { color: var(--honey-l); }
-.dark p { font-size: 15px; line-height: 1.7; margin: 0; color: var(--body-dark); }
-.details {
-  margin-top: 46px;
-  background:
-    linear-gradient(90deg, rgba(22,38,28,0.88) 0%, rgba(22,38,28,0.58) 48%, rgba(22,38,28,0.80) 100%),
-    url('https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aa00cb4f44f6ea72fcb18fa.png') center / cover no-repeat,
-    var(--ground);
-}
-.details .inner { padding: 60px 16px; }
-.ddisc { width: 40px; height: 40px; border-radius: 50%; background-size: 190%; background-position: 53% 47%; margin: 0 0 14px 0; border: 2px solid rgba(255,255,255,0.6); }
-.who { margin-top: 46px; }
-
-/* journey */
-.journey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 26px; position: relative; }
-.journey.three { grid-template-columns: repeat(3, 1fr); }
-.journey__cell { text-align: center; position: relative; }
-.journey__cell:not(:last-child)::after {
-  content: ''; position: absolute; top: 26px; left: calc(50% + 30px); right: calc(-50% + 30px);
-  height: 2px; background: rgba(143,174,134,0.45);
-}
-.journey__disc {
-  width: 52px; height: 52px; border-radius: 50%; background: var(--mid); margin: 0 auto 10px auto;
-  display: flex; align-items: center; justify-content: center; font-size: 22px; position: relative; z-index: 1;
-}
-.journey__cell.on .journey__disc { background: var(--honey-d); box-shadow: 0 0 0 6px rgba(214,168,104,0.18); }
-.journey__lab { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--honey-l); }
-.journey__cell.on .journey__lab { color: #fff; }
-.journey__em { font-size: 12px; color: var(--body-dark); line-height: 1.5; margin-top: 4px; padding: 0 4px; }
-.handoff { border-radius: 22px; text-align: center; margin-top: 14px; }
-.handoff .inner { padding: 30px 20px; }
-
-/* ================= FOOTER ================= */
-.foot { margin-top: 56px; text-align: center; border-radius: 22px 22px 0 0; max-width: 1100px; margin-left: auto; margin-right: auto; }
-.foot .inner { padding: 40px 16px 34px 16px; }
-.foot__icons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 0 0 20px 0; }
-.foot__icons img { height: 38px; width: auto; display: block; }
-.foot__logo { width: 84px; height: auto; display: block; margin: 0 auto 14px auto; }
-.foot__signoff { font-size: 15px; font-weight: 700; color: #fff; margin: 0 0 4px 0; }
-.foot__dom { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sage-pale); margin: 0 0 24px 0; }
-.foot__sig { max-width: 560px; margin: 0 auto; border: 1px solid rgba(143,174,134,0.45); border-radius: 14px; padding: 4px; background: #fff; }
-.foot__sig img { width: 100%; height: auto; display: block; border-radius: 10px; }
-
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-/* ================= MOBILE ================= */
-@media (max-width: 640px) {
-  :root { --pad: 20px; }
-  .hero { min-height: 62vh; }
-  .hero__inner { flex-direction: column-reverse; align-items: flex-start; padding: 100px 16px 34px 16px; gap: 14px; }
-  .hero__draw { flex: none; justify-content: flex-start; }
-  .hero__draw img { width: 110px; }
-  .hero h1 { font-size: 32px; }
-  .hero__lede { font-size: 15px; }
-  .sec h2 { font-size: 22px; }
-  .sec__head { flex-wrap: wrap; }
-  .sec__head > div:nth-child(2) { flex: 1 1 0; min-width: 0; }
-  .got { margin-left: 48px; }
-  .shots { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .shots.c2 { grid-template-columns: 1fr 1fr; }
-  .cover { grid-template-columns: 1fr; }
-  .spec-grid { grid-template-columns: 1fr; }
-  .spec-grid dt { padding: 12px 0 0 0; border-bottom: none; white-space: normal; }
-  .spec-grid dd { padding: 2px 0 12px 0; }
-  .restore { display: none; flex-direction: column; align-items: flex-start; }
-  .restore.show { display: flex; }
-  .dark h3 { font-size: 24px; }
-  .journey { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
-  .journey .journey__cell::after { display: none; }
-  .journey.three { grid-template-columns: 1fr; }
-  .journey__disc { width: 44px; height: 44px; font-size: 19px; }
-  .journey__lab { font-size: 10px; letter-spacing: 1px; }
-  .steps .sl { font-size: 9px; letter-spacing: 0.8px; }
-  .modes button { font-size: 11px; letter-spacing: 0.5px; padding: 11px 4px; }
-  .foot__dom { font-size: 9px; letter-spacing: 1px; }
-  .foot__icons img { height: 30px; }
-  .terms li { grid-template-columns: 28px 1fr; gap: 0 10px; }
-  .sec { scroll-margin-top: 140px; }
-}
-@media (max-width: 380px) {
-  .hero h1 { font-size: 28px; }
-  .shots { grid-template-columns: 1fr; }
-}
-
-/* v7: 3D renders on white on white lift cards */
-.shots.lift .shot__frame { border: 0; border-radius: 22px; box-shadow: var(--shadow); padding: 14px; }
-.shots.lift { gap: 18px; }
-
-/* v9: four tabs, real sales */
-.modes { grid-template-columns: repeat(4, 1fr); }
-.ex { display: grid; gap: 14px; }
-.ex .card + .card { margin-top: 0; }
-.exk { font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage); margin: 0 0 6px 0; }
-.excard h3 { font-size: 20px; font-weight: 700; color: var(--forest-deep); margin: 0 0 10px 0; line-height: 1.3; }
-.quotes { margin: 14px 0 0 0; border-left: 3px solid var(--mid); padding: 4px 0 4px 16px; }
-.quotes p { margin: 0 0 8px 0; font-size: 14.5px; line-height: 1.65; color: var(--ink); font-style: italic; }
-.quotes p:last-child { margin-bottom: 0; }
-.quotes .who { display: block; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sage); margin: 0 0 2px 0; }
-.lesson { margin: 14px 0 0 0; background: var(--tint); border-left: 3px solid var(--forest-deep); border-radius: 14px; padding: 14px 18px; }
-.lesson p { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--forest-deep); line-height: 1.55; }
-.lesson .label { font-weight: 700; font-size: 10px; margin-bottom: 4px; }
-@media (max-width: 640px) {
-  .modes { gap: 3px; padding: 4px; }
-  .modes button { font-size: 9.5px; letter-spacing: 0.3px; padding: 10px 2px; }
-}
-
 </style>
 </head>
-<body class="t-facts">
+<body>
+<header class="top"><div class="wrap"><a href="https://www.barrelsaunauk.com"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a159cbca7ceea4e5718f77f.png" alt="Barrel Sauna UK" width="84" height="84"></a><a class="btn" href="https://barrelsaunauk.shop/products/Your-Bespoke-Barrel-Sauna-Build-Estimate-p759321160" target="_blank" rel="noopener">Open an estimate</a></div></header>
+<section class="hero photo"><div class="wrap"><p class="kicker">For our sellers</p><h1>The Seller <em>Guide</em></h1><p>The specs, the prices, how we build and the questions buyers ask.</p></div></section>
+<div class="bar"><div class="wrap"><div class="tabs four" role="tablist"><button class="tab-btn active" role="tab" id="b-tab-facts" aria-selected="true" aria-controls="tab-facts" data-tab="tab-facts">Fast facts</button><button class="tab-btn" role="tab" id="b-tab-qa" aria-selected="false" aria-controls="tab-qa" data-tab="tab-qa">Q&amp;A</button><button class="tab-btn" role="tab" id="b-tab-sales" aria-selected="false" aria-controls="tab-sales" data-tab="tab-sales">Real sales</button><button class="tab-btn" role="tab" id="b-tab-terms" aria-selected="false" aria-controls="tab-terms" data-tab="tab-terms">Working terms</button></div></div></div>
+<div class="find"><div class="wrap"><label class="sr" for="q">Search the guide</label><input id="q" type="search" placeholder="Search: porch, crane, chiller, finance" autocomplete="off"><div id="res" hidden></div></div></div>
+<main class="wrap main">
+<section class="tab-panel active" id="tab-facts" role="tabpanel" aria-labelledby="b-tab-facts"><div class="head"><h2>Fast <em>facts</em></h2><p>What each option is, what goes with what, and what it costs. Prices are plus VAT and match the Ecwid estimate product on 25 December 2026. If Ecwid ever shows something different, Ecwid is right.</p></div><div class="resume" id="resume" hidden><p>Pick up where you left off: <b></b></p><div><button class="btn" id="rgo">Jump back</button> <button class="btn ghost" id="rno">Start at the top</button></div></div>
 
-<header class="hero">
-  <div class="hero__logo"><a href="https://www.barrelsaunauk.com" target="_blank" rel="noopener"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a159cbca7ceea4e5718f77f.png" alt="Barrel Sauna UK"></a></div>
-  <div class="hero__inner">
-    <div class="hero__text">
-      <div class="hero__dash"></div>
-      <p class="hero__kicker">The Seller Guide &middot; BSUK</p>
-      <h1>The facts behind every <span>build</span></h1>
-      <p class="hero__lede">The specs, prices, how we build and the general questions buyers ask.</p>
-    </div>
-    <div class="hero__draw"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cde8ed1c29f9e1305.png" alt="Barrel sauna line drawing"></div>
-  </div>
-</header>
+  <div class="layout"><nav class="side" aria-label="Fast facts"><p class="count" id="count" aria-live="polite"></p><label class="pickl" for="ffsel">Jump to</label><select id="ffsel" class="pick"><option value="ff-included">Included in the price</option><option value="ff-length">Length and size</option><option value="ff-timber">Timber</option><option value="ff-rear">Back windows</option><option value="ff-entrance-win">Front windows</option><option value="ff-doors">Front doors</option><option value="ff-entrance">Porch</option><option value="ff-internal">Changing room</option><option value="ff-heater">Heater and window match</option><option value="ff-bench">Benches</option><option value="ff-light">Lighting</option><option value="ff-roof">Roof and finish</option><option value="ff-foundations">Foundations</option><option value="ff-mobile">Mobile trailers</option><option value="ff-water">Ice baths and hot tubs</option><option value="ff-deposit">The £500 deposit</option></select><div class="links"><button class="subtab active" data-ff="ff-included">Included in the price</button><button class="subtab" data-ff="ff-length">Length and size</button><button class="subtab" data-ff="ff-timber">Timber</button><button class="subtab" data-ff="ff-rear">Back windows</button><button class="subtab" data-ff="ff-entrance-win">Front windows</button><button class="subtab" data-ff="ff-doors">Front doors</button><button class="subtab" data-ff="ff-entrance">Porch</button><button class="subtab" data-ff="ff-internal">Changing room</button><button class="subtab" data-ff="ff-heater">Heater and window match</button><button class="subtab" data-ff="ff-bench">Benches</button><button class="subtab" data-ff="ff-light">Lighting</button><button class="subtab" data-ff="ff-roof">Roof and finish</button><button class="subtab" data-ff="ff-foundations">Foundations</button><button class="subtab" data-ff="ff-mobile">Mobile trailers</button><button class="subtab" data-ff="ff-water">Ice baths and hot tubs</button><button class="subtab" data-ff="ff-deposit">The £500 deposit</button></div></nav><div class="col">
 
-<div class="bar">
-  <div class="wrap">
-    <div class="modes">
-      <button type="button" class="on" data-tab="facts">Fast Facts</button>
-      <button type="button" data-tab="qa">Q&amp;A</button>
-      <button type="button" data-tab="sales">Real Sales</button>
-      <button type="button" data-tab="terms">Working Terms</button>
-    </div>
-    <div class="facts-only">
-      <div class="steps"><button type="button" data-group="build"><span class="sd">1</span><span class="sl">Build</span></button><button type="button" data-group="windows"><span class="sd">2</span><span class="sl">Windows</span></button><button type="button" data-group="inside"><span class="sd">3</span><span class="sl">Inside</span></button><button type="button" data-group="other"><span class="sd">4</span><span class="sl">Other</span></button><button type="button" data-group="money"><span class="sd">5</span><span class="sl">Money</span></button></div>
-      <p class="readcount" id="readcount">0 of 15 read</p>
-    </div>
-  </div>
-</div>
-
-<div class="wrap">
-  <div class="restore" id="restore">
-    <p>Pick up where you left off: <span class="w7" id="restoreName"></span></p>
-    <div class="restore__btns">
-      <button type="button" class="btn btn--sm" id="restoreGo">Jump back</button>
-      <button type="button" class="btn btn--sm btn--ghost" id="restoreNo">Start at the top</button>
-    </div>
-  </div>
-</div>
-
-<main>
-<div class="tab on" id="tab-facts">
-  <div class="wrap">
-
-<section class="sec" id="ff-included" data-group="build">
-  <div class="sec__head">
-    <div class="sec__num">1</div>
-    <div><p class="kicker">The build</p><h2>Included in <span>base</span></h2></div>
-    <button class="got" type="button" data-sec="ff-included">Got it</button>
-  </div>
-      <div class="spec">
+  
+  <div class="ff-section active" id="ff-included">
+    <div class="spec">
       <div class="spec-head">
         <h3>What's included with every barrel sauna</h3>
-        <span class="spec-price inc">Included &middot; from £5,250</span>
+        <span class="spec-price inc">From £5,250</span>
       </div>
-      <p class="say" style="margin-bottom:14px;">Included in the base price:</p>
+      
+      <p>Included in the base price:</p>
       <dl class="spec-grid">
         <dt>Structure</dt><dd>Handcrafted barrel sauna, benches with backrests, moisture-managed internal construction, structural fixed floor panels, wooden base feet</dd>
         <dt>Door</dt><dd>Solid timber front door, framed opening, vertical tinted window, lock, handle &amp; spare keys</dd>
-        <dt>Heater</dt><dd>Wood-burning or electric heater, with heater surround, fire protection plates, safety guarding &amp; rail</dd>
+        <dt>Heater</dt><dd>4.5kW Harvia KIP90 electric heater in stainless or black, with heater surround, fire protection plates and safety guarding. Wood burners are an upgrade.</dd>
         <dt>Stones</dt><dd>High-density volcanic sauna stones (5 to 10cm)</dd>
         <dt>Roof</dt><dd>Black hexagon bitumen shingles (UV-resistant), roof edge lip panels</dd>
         <dt>Fixings</dt><dd>Stainless steel tightening bands, exterior fixings, door hinges, lockable latch</dd>
         <dt>Systems</dt><dd>Floor drainage, rodent guard plates, integrated ventilation fixtures</dd>
-        <dt>Warranty</dt><dd>24 months on structural components. Heaters carry the manufacturer's warranty.</dd>
+        <dt>Warranty</dt><dd>24 months on structural components. Heaters carry the manufacturer's warranty</dd>
       </dl>
       <div class="spec-note">
         <span class="n-tag">Note</span>
-        On a budget, the customer can stop here and have a fully functional barrel sauna with all essentials included; the only extra cost would be delivery and installation. Otherwise, keep building with upgrades.
+        If the customer's on a budget, they can stop here and enjoy a fully functional barrel sauna with all essentials included, the only extra cost would be delivery and installation. Otherwise, keep building with upgrades.
       </div>
-      <div class="spec-note">
+      <div class="spec-note warn">
         <span class="n-tag">Not included</span>
-        Any electrics installation. The team supplies and fits the unit with all safety elements, but wiring must be done by a qualified local electrician after the build. An optional £1,200/year maintenance plan is available after ordering (2 visits/year, deep clean, chimney sweep, oil/stain re-application, heater inspection, timber adjustment). Never included in the estimate.
+        Electrical work at the customer's property. Their own qualified electrician does the wiring after the build. An optional £1,200/year maintenance plan is available after ordering (2 visits/year, deep clean, chimney sweep, oil/stain re-application, heater inspection, timber adjustment). It is never part of the estimate.
       </div>
     </div>
-</section>
-<section class="sec" id="ff-length" data-group="build">
-  <div class="sec__head">
-    <div class="sec__num">2</div>
-    <div><p class="kicker">The build</p><h2>Length and layout <span>rules</span></h2></div>
-    <button class="got" type="button" data-sec="ff-length">Got it</button>
-  </div>
-      <div class="spec">
+  <div class="done"><button class="btn ghost got" data-sec="ff-included" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-length">Next: Length and size</button></div></div>
+
+  
+  <div class="ff-section" id="ff-length">
+    <div class="spec">
       <div class="spec-head"><h3>Layout rules: what fits at each length</h3></div>
-      <p class="spec-sub">The changing room comes out of the total length, never on top. A 3m sauna with a 1m changing room is a 2m hot room.</p>
-      <div class="matrix-wrap">
+      <p class="spec-sub">The changing room comes OUT of the total length: never added on top. A 3m sauna with a 1m changing room is a 2m hot room. Price it that way from the start.</p>
+      <p class="swipe">Swipe the table sideways to see it all.</p><div class="matrix-wrap scroll">
         <table class="matrix">
           <thead>
             <tr><th>Length</th><th>Sits (adults)</th><th>Changing room</th><th>Porch</th><th>Front door</th><th>Side door</th></tr>
           </thead>
           <tbody>
-            <tr><th>1.8m</th><td>2 to 3</td><td class="no">✕</td><td class="no">✕</td><td class="yes">✓</td><td class="no">✕</td></tr>
-            <tr><th>2.5m</th><td>3 to 4</td><td class="no">✕</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✕</td></tr>
-            <tr><th>3.2m</th><td>4 to 5</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✕</td></tr>
-            <tr><th>3.7m</th><td>5 to 6</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✕</td></tr>
-            <tr><th>4.2m</th><td>6 to 7</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✕</td></tr>
-            <tr><th>4.7m</th><td>7 to 8</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✕</td></tr>
-            <tr><th>5m</th><td>8 to 10</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th>6.1m</th><td>10+</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>1.8m</th><td>2 to 3</td><td class="no"><span aria-label="no">✕</span></td><td class="no"><span aria-label="no">✕</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td></tr>
+            <tr><th>2.5m</th><td>3 to 4</td><td class="no"><span aria-label="no">✕</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td></tr>
+            <tr><th>3.2m</th><td>4 to 5</td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td></tr>
+            <tr><th>3.6m</th><td>5 to 6</td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td></tr>
+            <tr><th>4.2m</th><td>6 to 7</td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td></tr>
+            <tr><th>4.6m</th><td>7 to 8</td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td></tr>
+            <tr><th>5m</th><td>8 to 10</td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td></tr>
+            <tr><th>6m</th><td>10+</td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td></tr>
           </tbody>
         </table>
       </div>
+      
     </div>
 
     <div class="spec">
       <div class="spec-head"><h3>Diameter: 2m vs 2.3m</h3></div>
-      <div class="spec-note"><span class="n-tag">Note</span>Standard diameter is 2m x 2m, included with selected windows. Going to 2.3m x 2.3m gains surprising space, wider seats, thicker backrests, more room between benches. Widening is much cheaper than lengthening, so it's the better-value route to more room.</div>
+      
       <dl class="spec-grid">
         <dt>2m x 2m</dt><dd>Included (with selected windows)</dd>
         <dt>2.3m x 2.3m + wider seats</dt><dd class="spec-price">+£725</dd>
@@ -492,23 +220,21 @@ body.t-facts .facts-only { display: block; }
         <dt>Large 2.3m + wider bench design</dt><dd class="spec-price">+£1,100</dd>
       </dl>
     </div>
-</section>
-<section class="sec" id="ff-timber" data-group="build">
-  <div class="sec__head">
-    <div class="sec__num">3</div>
-    <div><p class="kicker">The build</p><h2>The <span>timber</span></h2></div>
-    <button class="got" type="button" data-sec="ff-timber">Got it</button>
-  </div>
-      <div class="spec">
+  <div class="done"><button class="btn ghost got" data-sec="ff-length" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-timber">Next: Timber</button></div></div>
+
+  
+  <div class="ff-section" id="ff-timber">
+    <div class="spec">
       <div class="spec-head">
         <h3>Thermowood: the standard</h3>
         <span class="spec-price inc">Standard build</span>
       </div>
+      
       <dl class="spec-grid">
-        <dt>Thickness</dt><dd>48mm Thermowood: ideal for outdoor sauna structures</dd>
+        <dt>Thickness</dt><dd>47 to 48mm Thermowood. The exact figure is still to be confirmed</dd>
         <dt>Treatment</dt><dd>Heat-treated at 200°C, removes up to 96% of moisture</dd>
-        <dt>Stability</dt><dd>Won't warp, swell or crack over time</dd>
-        <dt>Resistance</dt><dd>Naturally mould-resistant, fully weatherproof, antibacterial surface</dd>
+        <dt>Stability</dt><dd>Much less likely to warp, swell or crack</dd>
+        <dt>Resistance</dt><dd>Naturally resists mould, and made for outdoor use</dd>
         <dt>Chemicals</dt><dd>None: just heat and steam</dd>
       </dl>
       <div class="spec-note">
@@ -516,136 +242,105 @@ body.t-facts .facts-only { display: block; }
         Pinewood is the alternative, but Thermowood is what we stand by, highest quality for sauna environments, and the standard on nearly every build.
       </div>
     </div>
-</section>
-<section class="sec" id="ff-foundations" data-group="build">
-  <div class="sec__head">
-    <div class="sec__num">4</div>
-    <div><p class="kicker">The build</p><h2>Foundations and <span>base</span></h2></div>
-    <button class="got" type="button" data-sec="ff-foundations">Got it</button>
-  </div>
-      <div class="spec">
-      <div class="spec-head"><h3>Barrel sauna foundations</h3><img class="mark" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cbdaa5e26a96908e5.png" alt="Barrel sauna line drawing"></div>
-      <p class="spec-sub">The siting rules. Base pricing (decking / concrete) is priced separately, on request, not in the estimate.</p><div class="shots c3"><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a85604fd07034adc248abd8.jpg" alt="Barrel sauna resting on its wooden feet" loading="lazy"></div><p class="shot__lab">Feet rest unfixed</p><p class="shot__st">Horizontal wooden feet, not bolted down</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac147c0c478ac5535a5f73d.png" alt="Front view of the feet spacing" loading="lazy"></div><p class="shot__lab">Feet spacing</p><p class="shot__st">Front view</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a80d3c3fe4291bd10ef1253.jpg" alt="Side view of the feet spacing on a 4.5m barrel" loading="lazy"></div><p class="shot__lab">Feet spacing</p><p class="shot__st">Side view, 4.5m barrel</p></div></div>
-      <dl class="spec-grid">
-        <dt>Needs</dt><dd>Solid, level base: level ground, concrete slab, or bore-hole decking base</dd>
-        <dt>Avoid</dt><dd>Flood-prone or soggy areas</dd>
-        <dt>Height</dt><dd>Base must sit above ground to prevent rot</dd>
-        <dt>Best</dt><dd>Concrete for long-term support; railway sleepers are the cheapest leveller</dd>
-      </dl>
-      <div class="spec-note">
-        <span class="n-tag">Feet rest unfixed</span>
-        The sauna sits on horizontal wooden feet: it rests on them, not bolted down. The weight packs it right onto the base. Sleepers dug in where the feet sit is the cheapest solid option.
-      </div>
-    </div>
-</section>
-<section class="sec" id="ff-rear" data-group="windows">
-  <div class="sec__head">
-    <div class="sec__num">5</div>
-    <div><p class="kicker">Windows and doors</p><h2>Rear <span>windows</span></h2></div>
-    <button class="got" type="button" data-sec="ff-rear">Got it</button>
-  </div>
-      <div class="spec-note" style="margin-bottom:22px;">
-      <span class="n-tag">Spec rule: check before you price</span>
-      Heater placement depends on the rear window. See the Heater Compatibility tab: it's the single source of truth. Globe windows are side-placement only, always.
+  <div class="done"><button class="btn ghost got" data-sec="ff-timber" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-rear">Next: Back windows</button></div></div>
+
+  
+  <div class="ff-section" id="ff-rear"><div class="shots"><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aba4756c13d4373c2dc9120.png" alt="Full wood wall" loading="lazy"><figcaption><b>Full wood wall</b>Included</figcaption></figure><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac8d2bba8f84929234d895e.png" alt="Half glass" loading="lazy"><figcaption><b>Half glass</b>+£550 (2m), +£645 (2.3m)</figcaption></figure><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a774d8f5a64f2b567b78ab6.jpg" alt="Full flat glass" loading="lazy"><figcaption><b>Full flat glass</b>+£995 (2m), +£1,200 (2.3m)</figcaption></figure><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a7850b003343f290f69b50f.jpg" alt="Blackout globe" loading="lazy"><figcaption><b>Blackout globe</b>+£2,995</figcaption></figure><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a7850cb9a9c7792ea50e3e6.jpg" alt="Tint globe" loading="lazy"><figcaption><b>Tint globe</b>+£2,795</figcaption></figure></div>
+    <div class="spec-note warn">
+      <span class="n-tag">Spec rule: check before you price it</span>
+      Heater placement depends on the rear window. See the <button class="xref" data-target="tab-facts" data-anchor="ff-heater">Heater and window match</button> table: it's the single source of truth. Globe windows are side-placement only, always.
     </div>
 
-    <div class="spec"><div class="shots c3"><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aba4756c13d4373c2dc9120.png" alt="Barrel sauna rear wall in full wood" loading="lazy"></div><p class="shot__lab">Full Wood Wall</p><p class="shot__st">Included</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a7852109994d35aa0e208d3.jpg" alt="Half glass rear wall" loading="lazy"></div><p class="shot__lab">Half Glass Rear Wall</p><p class="shot__st">+£500</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a774d8f5a64f2b567b78ab6.jpg" alt="Full flat glass rear wall" loading="lazy"></div><p class="shot__lab">Full Flat Glass</p><p class="shot__st">+£850</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a7850b003343f290f69b50f.jpg" alt="Blackout globe window" loading="lazy"></div><p class="shot__lab">Blackout Globe</p><p class="shot__st">+£2,200</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a7850cb9a9c7792ea50e3e6.jpg" alt="Tint globe window" loading="lazy"></div><p class="shot__lab">Tint Globe</p><p class="shot__st">Price on request</p></div></div></div>
-<div class="spec">
+    <div class="spec">
       <div class="spec-head"><h3>Full Wood Wall</h3><span class="spec-price inc">Included</span></div>
       <p class="spec-sub">Full-privacy solid timber rear wall: no glass.</p>
+      
       <dl class="spec-grid">
         <dt>Material</dt><dd>Solid wood</dd>
         <dt>Heater</dt><dd>Any type &amp; placement</dd>
         <dt>Benches</dt><dd>Any layout</dd>
-        <dt>Size</dt><dd>2m x 2m included &middot; upgrade to 2.3m +£475</dd>
+        <dt>Size</dt><dd>2m x 2m included, upgrade to 2.3m +£725</dd>
       </dl>
     </div>
 
     <div class="spec">
-      <div class="spec-head"><h3>2 x Vertical Sleek Glass</h3><span class="spec-price">+£275</span></div>
+      <div class="spec-head"><h3>2 x Vertical Sleek Glass</h3><span class="spec-price">+£325</span></div>
       <p class="spec-sub">Slim side windows: adds light while keeping the rear functional.</p>
       <dl class="spec-grid">
         <dt>Material</dt><dd>Solid wood frame, tempered sandglass, medium reflective tint</dd>
         <dt>Heater</dt><dd>Any type &amp; placement</dd>
         <dt>Benches</dt><dd>Any layout</dd>
-        <dt>Size</dt><dd>2m x 2m included &middot; upgrade to 2.3m +£475</dd>
+        <dt>Size</dt><dd>2m x 2m included, upgrade to 2.3m +£725</dd>
       </dl>
       <div class="spec-note"><span class="n-tag">Good for</span>Natural light without compromising heater placement.</div>
     </div>
 
     <div class="spec">
-      <div class="spec-head"><h3>Half Glass Rear Wall</h3><span class="spec-price">+£500</span></div>
+      <div class="spec-head"><h3>Half Glass Rear Wall</h3><span class="spec-price">+£550 (2m), +£645 (2.3m)</span></div>
       <p class="spec-sub">Split wood-and-glass rear wall: tinted tempered glass top, timber bottom.</p>
       <dl class="spec-grid">
         <dt>Heater</dt><dd>Centre or side: supports external-feed burners (chute through solid lower wall)</dd>
         <dt>Benches</dt><dd>Any layout</dd>
-        <dt>Size</dt><dd>2m x 2m included &middot; upgrade to 2.3m +£475</dd>
+        <dt>Size</dt><dd>2m x 2m included, upgrade to 2.3m +£725</dd>
       </dl>
       <div class="spec-note"><span class="n-tag">Good for</span>External wood-feed heaters: solid lower wall for mounting, glass for light. Popular in mobile saunas: secure, bright, balanced.</div>
     </div>
 
     <div class="spec">
-      <div class="spec-head"><h3>Full Flat Glass</h3><span class="spec-price">+£850</span></div>
+      <div class="spec-head"><h3>Full Flat Glass</h3><span class="spec-price">+£995 (2m), +£1,200 (2.3m)</span></div>
       <p class="spec-sub">Modern fully-glazed rear wall: full-height tempered glass with Thermowood border.</p>
       <dl class="spec-grid">
         <dt>Heater</dt><dd>Side or centre: NOT suitable for external-feed wood burners</dd>
         <dt>Benches</dt><dd>Any layout (floating bench built for it)</dd>
-        <dt>Size</dt><dd>Included at 2.3m x 2.3m</dd>
+        <dt>Size</dt><dd>Made for the 2m or the 2.3m barrel. The glass must match the barrel.</dd>
       </dl>
       <div class="spec-note"><span class="n-tag">Good for</span>When the sauna faces a view: ultra-modern, light-filled, immersive from inside.</div>
     </div>
 
     <div class="spec">
-      <div class="spec-head"><h3>Blackout Globe</h3><span class="spec-price">+£2,200</span></div>
+      <div class="spec-head"><h3>Blackout Globe</h3><span class="spec-price">+£2,995</span></div>
       <p class="spec-sub">Dark-tinted curved dome window with a bold privacy finish: moulded in the UK.</p>
       <dl class="spec-grid">
         <dt>Material</dt><dd>Acrylic, heatproof, UK-moulded</dd>
         <dt>Heater</dt><dd>Side placement only: NOT compatible with external-feed burners</dd>
         <dt>Benches</dt><dd>3-way U-shape only: rear bench sits flush to window, adds 0.5m internal space</dd>
-        <dt>Size</dt><dd>Fixed 2m x 2m</dd>
+        <dt>Size</dt><dd>Check with James before you offer it on a 2.3m barrel</dd>
       </dl>
       <div class="spec-note"><span class="n-tag">Good for</span>Full privacy with modern style in compact spaces: appears blacked-out from outside. Rear bench flush gives 0.5m extra internal room.</div>
     </div>
 
     <div class="spec">
-      <div class="spec-head"><h3>Tint Globe</h3><span class="spec-price inc">Price on request</span></div>
+      <div class="spec-head"><h3>Tint Globe</h3><span class="spec-price">+£2,795</span></div>
       <p class="spec-sub">Tinted curved dome window: the panoramic favourite, custom-moulded and tinted to match.</p>
+      
       <dl class="spec-grid">
         <dt>Heater</dt><dd>Side placement only (see matrix)</dd>
         <dt>Benches</dt><dd>3-way U-shape</dd>
       </dl>
+      
     </div>
-</section>
-<section class="sec" id="ff-entrance-win" data-group="windows">
-  <div class="sec__head">
-    <div class="sec__num">6</div>
-    <div><p class="kicker">Windows and doors</p><h2>Entrance <span>windows</span></h2></div>
-    <button class="got" type="button" data-sec="ff-entrance-win">Got it</button>
-  </div>
-      <div class="spec">
+  <div class="done"><button class="btn ghost got" data-sec="ff-rear" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-entrance-win">Next: Front windows</button></div></div>
+
+  
+  <div class="ff-section" id="ff-entrance-win"><div class="shots"><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a7850679a9c7792ea507671.jpg" alt="2 front side windows" loading="lazy"><figcaption><b>2 front side windows</b>+£325</figcaption></figure><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9ffe8ed63e08439cc2f9ad.jpeg" alt="Full glass facade" loading="lazy"><figcaption><b>Full glass facade</b>+£1,100 (2m), +£1,300 (2.3m)</figcaption></figure></div>
+    <div class="spec">
       <div class="spec-head"><h3>Entrance window options</h3></div>
-      <p class="spec-sub">The glass is slightly tinted and reflective, so it gives built-in privacy.</p><div class="shots c2"><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9ffe8ed63e08439cc2f9ad.jpeg" alt="Full glass facade entrance" loading="lazy"></div><p class="shot__lab">Full glass facade</p><p class="shot__st">Full glass door in the centre with two tall side panels</p></div></div>
-      <dl class="spec-grid">
-        <dt>Standard</dt><dd>One vertical tinted window in the front door</dd>
-        <dt>More light</dt><dd>An extra window either side of the door, or both: three slim windows across the front</dd>
-        <dt>Full glass facade</dt><dd>Full glass door in the centre with two tall side panels</dd>
-      </dl>
+      
+      <div class="spec-note">
+        <span class="n-tag">Prices</span>1 window in the centre of the door +£70. 2 windows, front sides +£325. 3 windows, door and both sides +£395. Full glass facade and glass door +£1,100 (2m) or +£1,300 (2.3m). A half glass cover with shoe bolts for the back is +£725 (2m) or +£900 (2.3m).</div>
       <div class="spec-note">
         <span class="n-tag">Design rule</span>
         All entrance windows are heatproof glass, safe for repeated steam exposure, and fully compatible with every internal layout and heater type.
       </div>
     </div>
-</section>
-<section class="sec" id="ff-doors" data-group="windows">
-  <div class="sec__head">
-    <div class="sec__num">7</div>
-    <div><p class="kicker">Windows and doors</p><h2>Front <span>doors</span></h2></div>
-    <button class="got" type="button" data-sec="ff-doors">Got it</button>
-  </div>
-  <div class="spec"><div class="shots c2"><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aba4883b5e520ac1734dd9e.png" alt="Classic sauna door" loading="lazy"></div><p class="shot__lab">Classic Sauna Door</p><p class="shot__st">Included</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aba4a05be703c7b303ebe40.jpeg" alt="Full glass front door" loading="lazy"></div><p class="shot__lab">Full Glass Door</p><p class="shot__st">+£150</p></div></div></div>
+  <div class="done"><button class="btn ghost got" data-sec="ff-entrance-win" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-doors">Next: Front doors</button></div></div>
+
+  
+  <div class="ff-section" id="ff-doors"><div class="shots"><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9b2fe280583b8e7062b397.png" alt="Classic door" loading="lazy"><figcaption><b>Classic door</b>Included</figcaption></figure><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aba4a05be703c7b303ebe40.jpeg" alt="Full glass door" loading="lazy"><figcaption><b>Full glass door</b>From +£195</figcaption></figure></div>
     <div class="spec">
       <div class="spec-head"><h3>Classic Sauna Door</h3><span class="spec-price inc">Included</span></div>
       <p class="spec-sub">The most private and weather-ready option: included as standard.</p>
+      
       <dl class="spec-grid">
         <dt>Window</dt><dd>Vertical tinted sauna glass</dd>
         <dt>Frame</dt><dd>Solid timber, thick profile</dd>
@@ -654,54 +349,48 @@ body.t-facts .facts-only { display: block; }
     </div>
 
     <div class="spec">
-      <div class="spec-head"><h3>Full Glass Door</h3><span class="spec-price">+£150</span></div>
+      <div class="spec-head"><h3>ZenView Spa</h3><span class="spec-price">+£195</span></div>
       <p class="spec-sub">Full-glass front door with slim-line spa look.</p>
       <dl class="spec-grid">
         <dt>Glass</dt><dd>Full bronze-tinted sandglass</dd>
         <dt>Frame</dt><dd>Slim timber trim</dd>
-        <dt>Locking</dt><dd>Lower-position integrated lock &amp; key</dd>
+        <dt>Locking</dt><dd>No lock listed in Ecwid. If they want one, go for ZenView Secure.</dd>
       </dl>
-      <div class="spec-note"><span class="n-tag">Note</span>Light security. Suits sheltered positions and changing rooms.</div>
+      <div class="spec-note"><span class="n-tag">Tip</span>Contemporary spa look. Best for sleek builds with smoked windows, or sheltered setups and changing rooms.</div>
     </div>
 
     <div class="spec">
-      <div class="spec-head"><h3>Full Glass Door, Secure</h3><span class="spec-price">+£175</span></div>
+      <div class="spec-head"><h3>ZenView Secure</h3><span class="spec-price">+£249</span></div>
       <p class="spec-sub">Full-glass door with a thicker frame and proper key lock.</p>
       <dl class="spec-grid">
         <dt>Glass</dt><dd>Full bronze-tinted sandglass</dd>
         <dt>Frame</dt><dd>Thick timber frame</dd>
         <dt>Locking</dt><dd>Stainless steel lock &amp; key set</dd>
       </dl>
-      <div class="spec-note"><span class="n-tag">Note</span>Same look with a proper lock and a stronger frame, for exposed positions.</div>
+      <div class="spec-note"><span class="n-tag">Tip</span>The full-glass spa look with the confidence of secure locking and a stronger build, holds up much better outside.</div>
     </div>
-</section>
-<section class="sec" id="ff-entrance" data-group="windows">
-  <div class="sec__head">
-    <div class="sec__num">8</div>
-    <div><p class="kicker">Windows and doors</p><h2>Entrance <span>layout</span></h2></div>
-    <button class="got" type="button" data-sec="ff-entrance">Got it</button>
-  </div>
-      <div class="spec">
+  <div class="done"><button class="btn ghost got" data-sec="ff-doors" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-entrance">Next: Porch</button></div></div>
+
+  
+  <div class="ff-section" id="ff-entrance"><div class="shots"><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a7850679a9c7792ea507671.jpg" alt="Flush" loading="lazy"><figcaption><b>Flush</b>Included</figcaption></figure><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9e5427b81a3502a8958dbf.jpg" alt="Porch" loading="lazy"><figcaption><b>Porch</b>+£425, or +£495 with arm rests</figcaption></figure></div>
+    <div class="spec">
       <div class="spec-head"><h3>Flush vs Porch entrance</h3></div>
-      <div class="shots c2"><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a7850679a9c7792ea507671.jpg" alt="Flush entrance" loading="lazy"></div><p class="shot__lab">Flush</p><p class="shot__st">Included: keeps all space inside</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9e5427b81a3502a8958dbf.jpg" alt="Porch entrance" loading="lazy"></div><p class="shot__lab">Porch</p><p class="shot__st">+£350: takes 0.6m off internal sauna length</p></div></div>
+      
       <dl class="spec-grid">
-        <dt>Flush</dt><dd>Included: keeps all space inside, best for compact builds</dd>
-        <dt>Porch</dt><dd class="spec-price">+£350: takes 0.6m off internal sauna length</dd>
-        <dt>Porch + armrests</dt><dd class="spec-price">+£400 (armrests are a +£50 add-on: towel spot + drinks hole)</dd>
+        <dt>Flush</dt><dd>Included: keeps all space inside, best for smaller builds</dd>
+        <dt>Porch</dt><dd class="spec-price">+£425: takes 0.6m off internal sauna length</dd>
+        <dt>Porch + armrests</dt><dd class="spec-price">+£495: towel spot and drinks hole</dd>
       </dl>
-      <div class="spec-note">
+      <div class="spec-note warn">
         <span class="n-tag">Design rule</span>
-        Porch needs 2.5m or longer. It uses 0.6m of the total length.
+        Porch is NOT available on 1.8m saunas (space restriction). Needs 2.5m+. Remember it shortens internal sauna space by 0.6m, factor it into the length pitch.
       </div>
     </div>
-</section>
-<section class="sec" id="ff-internal" data-group="windows">
-  <div class="sec__head">
-    <div class="sec__num">9</div>
-    <div><p class="kicker">Windows and doors</p><h2>Internal <span>layout</span></h2></div>
-    <button class="got" type="button" data-sec="ff-internal">Got it</button>
-  </div>
-      <div class="spec">
+  <div class="done"><button class="btn ghost got" data-sec="ff-entrance" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-internal">Next: Changing room</button></div></div>
+
+  
+  <div class="ff-section" id="ff-internal">
+    <div class="spec">
       <div class="spec-head"><h3>Internal sauna layout</h3></div>
       <p class="spec-sub">The changing room comes out of the total length, never on top.</p>
       <dl class="spec-grid">
@@ -709,7 +398,7 @@ body.t-facts .facts-only { display: block; }
         <dt>1m changing / cooling room + sandglass door</dt><dd class="spec-price">+£725</dd>
         <dt>1.5m changing / cooling room + sandglass door</dt><dd class="spec-price">+£725</dd>
         <dt>Under-seat storage in changing room</dt><dd class="spec-price">+£150</dd>
-        <dt>Bespoke layout</dt><dd>Priced on request</dd>
+        <dt>Bespoke layout</dt><dd>See notes: not in estimate subtotal</dd>
         <dt>Towel hanger (4 hooks)</dt><dd class="spec-price">+£20</dd>
         <dt>Towel hanger (8 hooks)</dt><dd class="spec-price">+£35</dd>
         <dt>Fold-up table</dt><dd class="spec-price">+£195</dd>
@@ -717,33 +406,30 @@ body.t-facts .facts-only { display: block; }
     </div>
 
     <div class="spec">
-      <div class="spec-head"><h3>Spa Sandglass Door</h3><span class="spec-price inc">Included with any changing room</span></div>
-      <p class="spec-sub">The internal door between changing room and sauna: is included with any changing-room layout.</p>
+      <div class="spec-head"><h3>ZenView Spa Sandglass Door</h3><span class="spec-price inc">Included with any changing room</span></div>
+      <p class="spec-sub">The internal door between changing room and sauna: comes free with any changing-room layout.</p>
       <dl class="spec-grid">
         <dt>Glass</dt><dd>Bronze-tinted tempered sandglass</dd>
         <dt>Handle</dt><dd>Vertical wooden grip</dd>
         <dt>Placement</dt><dd>Between changing room and sauna interior</dd>
       </dl>
       <div class="spec-note">
-        <span class="n-tag">Note</span>
-        Included with any changing-room layout. The tinted glass helps hold heat in the sauna. Not the same as the full glass front doors.
+        <span class="n-tag">Tip</span>
+        This premium internal door is included automatically with any changing-room layout, the soft-tinted glass adds a luxury spa touch while helping retain heat in the main chamber. Not to be confused with the ZenView front doors (see Front doors).
       </div>
     </div>
-</section>
-<section class="sec" id="ff-heater" data-group="inside">
-  <div class="sec__head">
-    <div class="sec__num">10</div>
-    <div><p class="kicker">Inside</p><h2>Heater <span>compatibility</span></h2></div>
-    <button class="got" type="button" data-sec="ff-heater">Got it</button>
-  </div>
-      <div class="spec">
-      <div class="spec-head"><h3>Heater vs Rear Window: placement compatibility</h3></div>
-      <p class="spec-sub">When a window card and this table disagree, this table wins. Globe is side placement only for every heater.</p>
-      <div class="matrix-wrap">
+  <div class="done"><button class="btn ghost got" data-sec="ff-internal" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-heater">Next: Heater and window match</button></div></div>
+
+  
+  <div class="ff-section" id="ff-heater">
+    <div class="spec">
+      <div class="spec-head"><h3>What heater goes with what window</h3></div>
+      <p class="spec-sub">If anything else in this guide disagrees with this table, the table is right. Globe Centre fails every heater. Globe is side-only, always.</p>
+      <p class="swipe">Swipe the table sideways to see it all.</p><div class="matrix-wrap scroll">
         <table class="matrix">
           <thead>
             <tr>
-              <th rowspan="2" style="vertical-align:bottom;text-align:left;">Heater</th>
+              <th rowspan="2">Heater</th>
               <th colspan="2">Half Glass</th>
               <th colspan="2">Vertical Sleek</th>
               <th colspan="2">Globe</th>
@@ -755,56 +441,50 @@ body.t-facts .facts-only { display: block; }
           </thead>
           <tbody>
             <tr><th>Harvia M3 (Internal Feed)</th>
-              <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✕</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th>Harvia M3 SL (External Feed)</th>
-              <td class="no">✕</td><td class="yes">✓</td><td class="no">✕</td><td class="yes">✓</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td></tr>
+              <td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td></tr>
+            <tr><th>Harvia 20 Pro SL or Narvi (fed from outside)</th>
+              <td class="no"><span aria-label="no">✕</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td><td class="no"><span aria-label="no">✕</span></td><td class="no"><span aria-label="no">✕</span></td><td class="no"><span aria-label="no">✕</span></td></tr>
             <tr><th>Harvia KIP90 (Electric: Switch)</th>
-              <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✕</td><td class="yes">✓</td><td class="no">✕</td></tr>
+              <td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td></tr>
             <tr><th>Harvia Cilindro (Electric: Freestanding)</th>
-              <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✕</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="no"><span aria-label="no">✕</span></td><td class="yes"><span aria-label="yes">✓</span></td><td class="yes"><span aria-label="yes">✓</span></td></tr>
           </tbody>
         </table>
       </div>
-      <div class="spec-note">
+      <div class="spec-note warn">
         <span class="n-tag">The two hard rules</span>
-        <span class="b">External-feed burner (M3 SL)</span> only works Centre on Half Glass or Vertical Sleek: never on Globe or Full Glass Wall, never Side. <span class="b">Globe</span> is side-only for every heater.
+        <strong>A burner fed from outside</strong> only works Centre on Half Glass or Vertical Sleek: never on Globe or Full Glass Wall, never Side. <strong>Globe</strong> is side-only for every heater.
       </div>
     </div>
-</section>
-<section class="sec" id="ff-bench" data-group="inside">
-  <div class="sec__head">
-    <div class="sec__num">11</div>
-    <div><p class="kicker">Inside</p><h2>Bench <span>layouts</span></h2></div>
-    <button class="got" type="button" data-sec="ff-bench">Got it</button>
-  </div>
-      <div class="spec">
+  <div class="done"><button class="btn ghost got" data-sec="ff-heater" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-bench">Next: Benches</button></div></div>
+
+  
+  <div class="ff-section" id="ff-bench"><div class="shots"><figure><a href="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac1c32022bc27f58f4459c2.jpg" target="_blank" rel="noopener"><img class="fit" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac1c32022bc27f58f4459c2.jpg" alt="Straight" loading="lazy"></a><figcaption><b>Straight</b>The most popular</figcaption></figure><figure><a href="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac0bc217d735ea2a1f1aa0a.jpg" target="_blank" rel="noopener"><img class="fit" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac0bc217d735ea2a1f1aa0a.jpg" alt="U-shape" loading="lazy"></a><figcaption><b>U-shape</b>Heater on the side, clear view</figcaption></figure><figure><a href="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac1c5f6bbad531ac8993eac.jpg" target="_blank" rel="noopener"><img class="fit" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac1c5f6bbad531ac8993eac.jpg" alt="L-shape" loading="lazy"></a><figcaption><b>L-shape</b>For compact builds</figcaption></figure></div>
+    <div class="spec">
       <div class="spec-head"><h3>Bench layout options</h3></div>
-      <p class="spec-sub">Three layouts, each with its own flow and function. Bench layout dictates heater placement, which dictates window choice, so settle it bench, then heater, then window.</p>
-      <div class="shots c3 lift"><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac1c32022bc27f58f4459c2.jpg" alt="Straight bench layout" loading="lazy"></div><p class="shot__lab">Straight</p><p class="shot__st">Most popular</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac0bc217d735ea2a1f1aa0a.jpg" alt="U-shape bench layout with globe window" loading="lazy"></div><p class="shot__lab">U-shape</p><p class="shot__st">Heater on the side, view unobstructed</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac1c5f6bbad531ac8993eac.jpg" alt="L-shape bench layout, compact" loading="lazy"></div><p class="shot__lab">L-shape</p><p class="shot__st">For compact builds</p></div></div>
+      <p class="spec-sub">Three styles: each has its own flow. Bench layout dictates heater placement, which dictates window choice, so walk it bench then heater then window.</p>
       <dl class="spec-grid">
-        <dt>3-Way Straight</dt><dd>Most popular: benches along both side walls and the back wall. Comfortable for groups and lying down.</dd>
+        <dt>3-Way Straight</dt><dd>Most popular: benches along both side walls and the back wall. Comfortable for groups and laying down.</dd>
         <dt>U-Shape</dt><dd>Heater on the side, view unobstructed. Interchangeable middle section option (aspen) for stretching, yoga, sprawling.</dd>
         <dt>L-Shape</dt><dd>For compact builds: heater on the left as you walk in. Electric heater only; a wood burner needs the middle-end position with benches either side.</dd>
       </dl>
+      <div class="spec-note"><span class="n-tag">Price</span>2 side benches with a central heater are included. The U-shape with a curved globe bench is included with a globe window. 3-way straight benches with a side heater are +£425.</div>
     </div>
-</section>
-<section class="sec" id="ff-roof" data-group="inside">
-  <div class="sec__head">
-    <div class="sec__num">12</div>
-    <div><p class="kicker">Inside</p><h2>Roof and <span>finish</span></h2></div>
-    <button class="got" type="button" data-sec="ff-roof">Got it</button>
-  </div>
-      <div class="spec">
-      <div class="shots c2"><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9ffded641597c752ab2abb.png" alt="Hexagon bitumen shingles on a barrel roof" loading="lazy"></div><p class="shot__lab">Hexagon shingles</p><p class="shot__st">Included</p></div></div><div class="spec-head"><h3>Hexagon Bitumen Shingles</h3><span class="spec-price inc">Included</span></div>
-      <p class="spec-sub">Charcoal-black hexagon shingles: modern style, rugged outdoor protection.</p>
+  <div class="done"><button class="btn ghost got" data-sec="ff-bench" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-light">Next: Lighting</button></div></div>
+
+  
+  <div class="ff-section" id="ff-roof"><div class="shots"><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9ffded641597c752ab2abb.png" alt="Hexagon shingles" loading="lazy"><figcaption><b>Hexagon shingles</b>Included</figcaption></figure></div>
+    <div class="spec">
+      <div class="spec-head"><h3>Hexagon Bitumen Shingles</h3><span class="spec-price inc">Included</span></div>
+      <p class="spec-sub">Black, grey, red or green, all included. Wooden slates are +£375.</p>
       <dl class="spec-grid">
         <dt>Material</dt><dd>Bitumen with mineral granules</dd>
         <dt>Protection</dt><dd>UV-resistant, waterproof, wind-tolerant</dd>
         <dt>Fits</dt><dd>All standard barrel roofs</dd>
       </dl>
       <div class="spec-note">
-        <span class="n-tag">Note</span>
-        Shields the sauna from harsh elements, extends the roof timbers' lifespan, adds a polished geometric finish. Black pairs well with Thermowood.
+        <span class="n-tag">Tip</span>
+        Shields the sauna from harsh elements, extends the roof timbers' lifespan, adds a polished geometric finish. Black pairs well with Thermowood. 
       </div>
     </div>
 
@@ -816,6 +496,7 @@ body.t-facts .facts-only { display: block; }
         <dt>Function</dt><dd>Seals edge, controls runoff</dd>
         <dt>Fits</dt><dd>All barrel roof shapes</dd>
       </dl>
+      <div class="spec-note"><span class="n-tag">Two styles</span>Classic rounded is included. The straight, modern edge is +£50.</div>
     </div>
 
     <div class="spec">
@@ -827,570 +508,142 @@ body.t-facts .facts-only { display: block; }
         <dt>Popular tones</dt><dd>Charcoal grey, soft pine, driftwood brown</dd>
       </dl>
       <div class="spec-note">
-        <span class="n-tag">The 7-day rule</span>
-        Colour is chosen up to 7 days after the deposit. If their colour isn't on the chart, they can supply and apply their own on-site. (Colours vary on screen vs real timber.)
+        <span class="n-tag">Choosing a colour</span>
+        Customer doesn't decide colour on the call: it gets agreed with the final details, before the invoice. If their colour isn't on the chart, they can supply and apply their own on-site. (Colours vary on screen vs real timber.)
       </div>
+      <div class="spec-note"><span class="n-tag">Other finishes</span>Paraffin oil treatment +£275. Base feet painted black +£100.</div>
     </div>
-</section>
-<section class="sec" id="ff-mobile" data-group="other">
-  <div class="sec__head">
-    <div class="sec__num">13</div>
-    <div><p class="kicker">Other products</p><h2>Mobile <span>trailer</span></h2></div>
-    <button class="got" type="button" data-sec="ff-mobile">Got it</button>
-  </div>
-      <div class="spec">
-      <div class="spec-head"><h3>Mobile barrel sauna: trailer specs</h3><img class="mark" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee114091fa65e6a8fa27.png" alt="Mobile sauna line drawing"></div>
-      <p class="spec-sub">Preset trailer sizes: 3m, 3.5m, 4m, custom on request.</p><div class="shots c2"><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac1cc6f7d735ea2a10c07da.jpg" alt="Mobile barrel sauna on its trailer" loading="lazy"></div><p class="shot__lab">Sauna on its trailer</p><p class="shot__st">Delivered fully built</p></div><div class="shot"><div class="shot__frame"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac1ce1cc478ac5535b2022e.jpg" alt="BSUK sauna trailer on its own" loading="lazy"></div><p class="shot__lab">The trailer</p><p class="shot__st">Galvanised steel frame</p></div></div>
-      <dl class="spec-grid">
-        <dt>Frame</dt><dd>Galvanised steel</dd>
-        <dt>Braking</dt><dd>Braking system with brake lever, anti-sway control</dd>
-        <dt>Running gear</dt><dd>Axle &amp; suspension, solid wheels &amp; mounting brackets, spare tyre with mount</dd>
-        <dt>Safety kit</dt><dd>Full lights, reflectors, side markers; ratchet straps &amp; anchoring points; stabilising station poles</dd>
-        <dt>Build</dt><dd>Weather-resistant, road-legal (compliance &amp; licensing), delivered fully built</dd>
-        <dt>Included</dt><dd>User manual, aftercare &amp; warranty</dd>
-      </dl>
-      <div class="spec-note">
-        <span class="n-tag">Electrics</span>
-        Mobiles are fully turnkey: professionally tested and wired, battery and solar fitted, ready to go. Different from residential builds (which need the customer's electrician for the mains connection).
-      </div>
-    </div>
-</section>
-<section class="sec" id="ff-water" data-group="other">
-  <div class="sec__head">
-    <div class="sec__num">14</div>
-    <div><p class="kicker">Other products</p><h2>Ice baths and <span>hot tubs</span></h2></div>
-    <button class="got" type="button" data-sec="ff-water">Got it</button>
-  </div>
-      <div class="spec">
-      <div class="spec-head"><h3>Ice baths: the dippers</h3><img class="mark" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cff484614db7528b9.png" alt="Double Dipper line drawing"></div>
-      <p class="spec-sub">The Single Dipper is cold only. The Double Dipper is ice bath and hot tub: heats to 40°, cools to zero. Not instant-switch: decide overnight.</p>
-      <table class="qtable">
-        <tr><th>Model</th><th>Price</th></tr>
-        <tr><td>Single dipper (chiller / filter)</td><td>£3,995 + VAT</td></tr>
-        <tr><td>Double dipper (chiller / filter)</td><td>£5,995 + VAT</td></tr>
-      </table>
-      <div class="spec-note">Comes complete: thin wood steps, lids, inserts, seats. Delivery included when brought with the sauna (one trip).</div>
-    </div>
-
-    <div class="spec">
-      <div class="spec-head"><h3>Hot tubs</h3><img class="mark" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee1430b0f957ccb86d28.png" alt="Hot tub line drawing"></div>
-      <p class="spec-sub">Round, clad to match the sauna. Woodburn or electric heated.</p>
-      <table class="qtable">
-        <tr><th>Item</th><th>Price</th></tr>
-        <tr><td>Thermowood hot tub (jets, LED, stairs, thermocover)</td><td>£5,995</td></tr>
-        <tr><td>2 x Thermowood hot tub</td><td>£11,395</td></tr>
-        <tr><td>Barrel shower</td><td>£2,495</td></tr>
-        <tr><td>Heated water tank (wood burner option)</td><td>+£375</td></tr>
-      </table>
-    </div>
-</section>
-<section class="sec" id="ff-deposit" data-group="money">
-  <div class="sec__head">
-    <div class="sec__num">15</div>
-    <div><p class="kicker">Money</p><h2>The <span>£500</span> deposit</h2></div>
-    <button class="got" type="button" data-sec="ff-deposit">Got it</button>
-  </div>
-      <div class="spec">
-      
-      <div class="spec-head"><h3>The £500 deposit: the facts</h3></div>
-      <p class="spec-sub">Every BSUK build enters the order queue on a £500 deposit. This is what it is and what it does.</p>
-      <div class="panel"><p class="label">The deposit</p><p class="focal">£500, comes off the total</p></div><div class="cover"><div class="cover__cell"><p class="label">Refunds</p><p class="v">Non-refundable</p></div><div class="cover__cell"><p class="label">Your link</p><p class="v">Recorded against you</p></div></div><dl class="spec-grid">
-        <dt>What it does</dt><dd>Holds the customer's place in the build queue. Builds go in order of deposit; a big commercial order landing next week genuinely pushes an undeposited build back.</dd>
-        <dt>What it costs</dt><dd>Nothing extra. It is the first £500 of a sauna they are buying regardless, and it comes straight off the total.</dd>
-        <dt>Refunds</dt><dd>Non-refundable: it reserves the build slot and the materials against it.</dd>
-        <dt>Optional?</dt><dd>Yes. The customer can order on delivery like anything else. The only thing the deposit changes is their place in the queue.</dd>
-        <dt>When it is sent</dt><dd>After the call, with the itemised estimate. Never as the opening move and never as a cold link.</dd>
-        <dt>Your link</dt><dd>Each partner receives their own deposit link, so every deposit you bring in is recorded against you.</dd>
-      </dl>
-      
-      <div class="spec-note">
-        <span class="n-tag">From here, BSUK takes over</span>
-        Once the deposit is paid, BSUK takes over: client contact, invoicing and the build through to installation.
-      </div>
-    </div>
-<div class="dark handoff"><div class="inner"><p class="kicker">What happens the moment the £500 lands</p><div class="journey"><div class="journey__cell on"><div class="journey__disc">📍</div><div class="journey__lab">Place secured</div><div class="journey__em">Dated from the deposit</div></div><div class="journey__cell"><div class="journey__disc">⏱️</div><div class="journey__lab">72-hour window</div><div class="journey__em">Finer details, colour up to 7 days</div></div><div class="journey__cell"><div class="journey__disc">🧾</div><div class="journey__lab">Invoice raised</div><div class="journey__em">The estimate was an estimate</div></div><div class="journey__cell"><div class="journey__disc">🛠️</div><div class="journey__lab">Build scheduled</div><div class="journey__em">Then handover to aftercare</div></div></div></div></div>
-</section>
-  </div>
-  <section class="dark bleed details">
-    <div class="inner">
-      <div class="ddisc" style="background-image:url(&quot;https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab400c7ec718870e13b1869.png&quot;);"></div>
-      <h3>Built to last, <span>in Wales</span></h3>
-    </div>
-  </section>
-</div>
-
-<div class="tab" id="tab-qa">
-  <div class="wrap">
-    <section class="sec">
-      <div class="sec__head"><div class="sec__num">Q</div><div><p class="kicker">Q&amp;A</p><h2>The questions every <span >buyer</span> asks</h2></div></div><p class="prose">Eleven cards. Look it up, answer it, move on. Prices are starting points; everything is made to order. All prices are plus VAT.</p>
-      <div class="qa">
-
-  <div class="card" id="q1">
-    <div class="qhead"><div class="disc">⚡</div><div><span class="num">One</span><h2>Electrics: "Do I Need Power for It?"</h2></div></div>
-    <span class="label">Saunas</span>
-    <div class="say">
-      <p><span class="b">Wood burner:</span> no electric needed for the heater itself. The only draw is the lights, and the solar lighting option powers porch, changing room and sauna off-grid, no mains, zero running cost.</p>
-      <p><span class="b">Electric WiFi heater</span> (Harvia, app control): needs mains access, single or three phase depending on supply. Better fit for commercial/Airbnb where lighting a fire daily is a chore.</p>
-      <p>Wiring is done by a qualified local electrician after the build.</p>
-    </div>
-    <span class="label">Hot tubs</span>
-    <div class="say">
-      <p><span class="b">Wood-fired tub:</span> electric draw is very low. A standard 240V plug socket covers it, and that only runs the lights and jets, nothing heavy.</p>
-      <p><span class="b">No jets, no lights:</span> no electric required at all. Fully off-grid capable.</p>
-    </div>
-  </div>
-
-  <div class="card" id="q2">
-    <div class="qhead"><div class="disc">📏</div><div><span class="num">Two</span><h2>Dimensions &amp; Sizing</h2></div></div>
-    <span class="label">Made to order</span>
-    <div class="say">
-      <p>Lengths run from 1.8m to 6m. What fits at each length (changing room, porch, side door, how many it seats) is in Fast Facts under Length &amp; Layout Rules.</p>
-      <p>Diameter, windows, heaters and layout are all chosen separately. Standard diameter is 2m; 2.3m gains surprising space.</p>
-      <p><span class="b">Spec rule:</span> the changing room comes <em>out of</em> the total length, not on top. A 3m sauna with a 1m changing room is a 2m hot room.</p>
-    </div>
-  </div>
-
-  <div class="card" id="q3">
-    <div class="qhead"><div class="disc">🧱</div><div><span class="num">Three</span><h2>Base, Siting &amp; Groundworks</h2></div></div>
-    <span class="label">"What do I stand it on? Do I need to prep?"</span>
-    <div class="say">
-      <p>Any solid, <span class="b">level</span> surface works: patio, concrete pad, gravel, hardstanding. As long as it's level, it works. No need to lift an existing patio.</p>
-      <p>The sauna sits on <span class="b">horizontal legs/feet</span>, cut precise to form the barrel. It rests on them unfixed; the weight packs it right down onto the base.</p>
-      <p><span class="b">Railway sleepers</span> are the cheapest leveller: dig them in where the feet sit, done. On an existing slab: build straight on it if level, sleepers under the feet if any levelling's needed.</p>
-    </div>
-  </div>
-
-  <div class="card" id="q4">
-    <div class="qhead"><div class="disc">🚚</div><div><span class="num">Four</span><h2>Delivery &amp; Install: The Prices</h2></div></div>
-    <table class="qtable">
-      <tr><th>Option</th><th>Price</th></tr>
-      <tr><td>Fully assembled: England/Wales</td><td>+£495</td></tr>
-      <tr><td>Full onsite build</td><td>+£1,250</td></tr>
-      <tr><td>Large sauna onsite build</td><td>+£1,500</td></tr>
-      <tr><td>Ireland / Scotland / Isle of Wight</td><td>+£300</td></tr>
-      <tr><td>EU delivery</td><td>+£500</td></tr>
-      <tr><td>Crane (HIAB) delivery</td><td>+£1,200 est.</td></tr>
-      <tr><td>Collection</td><td>Included</td></tr>
-      <tr><td>Custom / remote access</td><td>Priced on request</td></tr>
-    </table>
-    <div class="say">
-      <p><span class="b">HIAB crane</span> for local: lifts over drives, walls, obstacles. <span class="b">Delivery trailer</span> for further afield, ready for a lift on the client's side. Client can use their own crane/local company, farms, estates, commercial all fine.</p>
-      <p><span class="b">Always get an access-route video.</span> It determines the delivery method (HIAB vs trailer vs handball).</p>
-    </div>
-  </div>
-
-  <div class="card" id="q5">
-    <div class="qhead"><div class="disc">🔧</div><div><span class="num">Five</span><h2>On-Site Build vs Delivery</h2></div></div>
-    <span class="label">The cost difference</span>
-    <div class="say">
-      <p>Delivered fully assembled is <span class="b">+£495</span>. Full on-site build is <span class="b">+£1,250</span> (£1,500 for large). So on-site build runs roughly <span class="b">£755 to £1,005 more</span> than assembled delivery, depending on size.</p>
-      <p>On-site build is for when access won't allow a pre-built unit in, not the default. If access is easy and there's hardstanding, we bring it fully built and lift it into place.</p>
-    </div>
-  </div>
-
-  <div class="card" id="q6">
-    <div class="qhead"><div class="disc">🌍</div><div><span class="num">Six</span><h2>Ireland &amp; International</h2></div></div>
-    <span class="label">The answer</span>
-    <div class="say">
-      <p><span class="b">Ireland:</span> no problem: +£300 delivery. Ian, qualified carpenter and long-standing team member, is Ireland-based; comes to the UK for install stints, then does the rounds on Ireland installs.</p>
-      <p><span class="b">International/EU:</span> +£500 EU, custom beyond. Take the details and pass them to <span class="b">James</span>; don't price it on the spot.</p>
-    </div>
-  </div>
-
-  <div class="card" id="q7">
-    <div class="qhead"><div class="disc">💧</div><div><span class="num">Seven</span><h2>Hot Tubs &amp; Ice Baths: The Prices</h2></div></div>
-    <span class="label">The most-asked-for numbers</span>
-    <table class="qtable">
-      <tr><th>Item</th><th>Price</th></tr>
-      <tr><td>Single dipper ice bath (chiller/filter)</td><td>£3,995 + VAT</td></tr>
-      <tr><td>Double dipper ice bath (chiller/filter)</td><td>£5,995 + VAT</td></tr>
-      <tr><td>Thermowood hot tub</td><td>£5,995</td></tr>
-      <tr><td>Barrel shower</td><td>£2,495</td></tr>
-      <tr><td>Heated water tank (wood burner)</td><td>+£375</td></tr>
-    </table>
-    <div class="say">
-      <p><span class="b">The dippers explained:</span> the Single Dipper is a cold plunge, chiller and filter, cold only. The Double Dipper adds a heater: heats to 40°, cools to zero, so it is ice bath <em>and</em> hot tub, but not instant-switch: decide the night before and switch overnight. Both come complete: thin wood steps, lids, inserts, seats.</p>
-      <p>Traditional wood-fired hot tub can be <span class="b">woodburn or electric</span> heated. Delivery included when brought <span class="b">with the sauna</span>, one trip, no second delivery charge.</p>
-    </div>
-  </div>
-
-  <div class="card" id="q8">
-    <div class="qhead"><div class="disc honey">💷</div><div><span class="num">Eight</span><h2>Base Sauna Price List (Thermowood)</h2></div></div>
-    <span class="label">Starting prices: made to order, before upgrades</span>
-    <table class="qtable">
-      <tr><th>Length</th><th>Price</th></tr>
-      <tr><td>1.8m</td><td>£5,250</td></tr>
-      <tr><td>2.5m</td><td>£7,995</td></tr>
-      <tr><td>3.2m</td><td>£8,795</td></tr>
-      <tr><td>3.6m</td><td>£10,250</td></tr>
-      <tr><td>4.1m</td><td>£10,995</td></tr>
-      <tr><td>4.6m</td><td>£11,795</td></tr>
-      <tr><td>5m</td><td>£12,745</td></tr>
-      <tr><td>6m</td><td>£13,495</td></tr>
-    </table>
-    <div class="say">
-      <p>Diameter, windows, heaters, lighting and delivery are all priced separately. The option prices are in Fast Facts.</p>
-    </div>
-  </div>
-
-  <div class="card" id="q9">
-    <div class="qhead"><div class="disc">🔥</div><div><span class="num">Nine</span><h2>Heaters: Wood vs Electric</h2></div></div>
-    <span class="label">The quick facts</span>
-    <div class="say">
-      <p><span class="b">Wood burner:</span> ambient, the glow, natural and therapeutic. All safety accessories included as standard, base plate, heat shields, guardrail, flue shields.</p>
-      <p><span class="b">Electric WiFi (Harvia):</span> app control, remote on/off, timers. Less maintenance for commercial/Airbnb. Volcanic stones, real steam, not a zappy infrared feel. Single- or three-phase depending on supply.</p>
-      <p><span class="b">Spec rule:</span> external-feed wood burner ONLY pairs with the two double-glazed windows or the half-moon, <em>never</em> the big flat glass. You're not feeding logs through a sheet of glass.</p>
-    </div>
-  </div>
-
-  <div class="card" id="q10">
-    <div class="qhead"><div class="disc">🏠</div><div><span class="num">Ten</span><h2>"If We Move House, Can We Take It?"</h2></div></div>
-    <span class="label">Reusable as is</span>
-    <div class="say">
-      <p>Yes. One sauna went to three expos before landing at a client's house.</p>
-      <p><span class="b">Local move:</span> HIAB is best: lift and go. <span class="b">Further:</span> lift into a trailer and drive it. <span class="b">Worst case:</span> disassemble and reassemble. Can be moved as a full unit too.</p>
-    </div>
-  </div>
-
-  <div class="card" id="q11">
-    <div class="qhead"><div class="disc">📋</div><div><span class="num">Eleven</span><h2>Planning Permission</h2></div></div>
-    <span class="label">The answer</span>
-    <div class="say">
-      <p><span class="b">Eco glamping pods:</span> no planning permission required: permitted development in most cases. Saunas and tubs generally sit under permitted development too, but it's site-dependent.</p>
-    </div>
-  </div>
+  <div class="done"><button class="btn ghost got" data-sec="ff-roof" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-foundations">Next: Foundations</button></div></div>
 
   
+  <div class="ff-section" id="ff-foundations"><div class="shots"><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a85604fd07034adc248abd8.jpg" alt="The feet" loading="lazy"><figcaption><b>The feet</b>The sauna rests on these. It is not bolted down</figcaption></figure><figure><a href="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac147c0c478ac5535a5f73d.png" target="_blank" rel="noopener"><img class="fit" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac147c0c478ac5535a5f73d.png" alt="Front view" loading="lazy"></a><figcaption><b>Front view</b>Measurements in mm. Tap to enlarge</figcaption></figure><figure><a href="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a80d3c3fe4291bd10ef1253.jpg" target="_blank" rel="noopener"><img class="fit" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a80d3c3fe4291bd10ef1253.jpg" alt="Feet spacing, 4.5m barrel" loading="lazy"></a><figcaption><b>Feet spacing, 4.5m barrel</b>Measurements in mm. Tap to enlarge</figcaption></figure></div><div class="spec-note"><span class="n-tag">From the drawings</span>A 2m barrel is about 2.08m wide and 2.16m high on its feet, or 2.58m to the top of the chimney. The feet are 1.3m wide. Each build is made to order, so ask James to confirm before a customer builds a base.</div>
+    <div class="spec">
+      <div class="spec-head"><h3>Barrel sauna foundations</h3></div>
+      <p class="spec-sub">The siting rules. Base pricing (decking / concrete) is priced separately, on request. The one exception is a railway sleeper base with groundwork, +£450 to be confirmed after we see the site.</p>
+      <dl class="spec-grid">
+        <dt>Needs</dt><dd>Solid, level base: level ground, concrete slab, or bore-hole decking base</dd>
+        <dt>Avoid</dt><dd>Flood-prone or soggy areas</dd>
+        <dt>Height</dt><dd>Base must sit above ground to prevent rot</dd>
+        <dt>Best</dt><dd>Concrete for long-term support; railway sleepers are the cheapest leveller</dd>
+      </dl>
+      <div class="spec-note">
+        <span class="n-tag">Feet rest unfixed</span>
+        The sauna sits on horizontal wooden feet: it rests on them, not bolted down. The weight packs it right onto the base. Sleepers dug in where the feet sit is the cheapest solid option.
       </div>
-    </section>
-  </div>
-</div>
-
-<div class="tab" id="tab-terms">
-  <div class="wrap">
-    <section class="sec">
-      <div class="sec__head"><div class="sec__num">T</div><div><p class="kicker">Working terms</p><h2>The Seller Agreement, <span >day to day</span></h2></div></div><p class="prose">A summary of the Agreement as it applies in practice. It does not replace the Agreement. Where the two differ, the signed Agreement prevails.</p>
-      <div class="card">
-<ol class="terms">
-      <li><div><span class="t">Records</span>All leads, enquiries, call notes, messages and estimates are recorded in the Company's CRM. These records are the property of the Company.</div></li>
-      <li><div><span class="t">Pricing</span>All pricing is produced through the Company's estimate builder. Anything outside its scope is priced by the Company, case by case.</div></li>
-      <li><div><span class="t">Estimates and invoices</span>Every figure given to a customer is an estimate. The invoice raised by the Company is the binding document. The term is "estimate" throughout.</div></li>
-      <li><div><span class="t">Commitments</span>Discounts, delivery dates and specifications are offered only where they appear in the estimate builder or have been confirmed by James in writing.</div></li>
-      <li><div><span class="t">Referrals</span>Sales, pricing, product and specification questions are referred to James. Systems, links and estimate builder questions are referred to Nikki. Progress on clients, orders and builds is referred to Marta and Millie.</div></li>
-      <li><div><span class="t">Content</span>Company photographs, renders, videos and written material are used solely to sell Company products. They are not published on personal social media or personal advertising, and Company work is not presented as the Seller's own.</div></li>
-      <li><div><span class="t">Confidentiality</span>Pricing methodology, margins and customer details are not disclosed to any third party and are not entered into public AI tools.</div></li>
-      <li><div><span class="t">Customers</span>Every lead and every customer belongs to the Company, during the engagement and after it. No lead or customer is taken outside the Company's system.</div></li>
-      <li><div><span class="t">The deposit</span>The £500 deposit is non-refundable, holds the customer's place in the build queue and comes off the total. On receipt, the Company takes over the customer relationship, invoicing and build.</div></li>
-      <li><div><span class="t">Remuneration</span>Payment terms are set out in the Seller Agreement and the earnings schedule issued with it.</div></li>
-      <li><div><span class="t">Customer finance</span>Finance is available to customers through Jason Reid, a vetted provider, on terms from 1 to 5 years. The customer's invoice is cleared upfront. The form may be completed on the customer's behalf.<br><a class="pill" href="https://www.barrelsaunauk.com/finance" target="_blank" rel="noopener">Open the Finance Form</a></div></li>
-    </ol>
-      </div>
-    </section>
-  </div>
-  <section class="dark bleed who">
-    <div class="inner">
-      <p class="kicker">Who to ask</p>
-      <div class="journey three">
-        <div class="journey__cell"><div class="journey__disc">🤝</div><div class="journey__lab">James</div><div class="journey__em">Sales, pricing, product</div></div>
-        <div class="journey__cell"><div class="journey__disc">⚙️</div><div class="journey__lab">Nikki</div><div class="journey__em">Systems, links, estimate builder</div></div>
-        <div class="journey__cell"><div class="journey__disc">📋</div><div class="journey__lab">Marta and Millie</div><div class="journey__em">Progress on clients, orders, builds</div></div>
-      </div>
+      
     </div>
-  </section>
-</div>
+  <div class="done"><button class="btn ghost got" data-sec="ff-foundations" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-mobile">Next: Mobile trailers</button></div></div>
 
-<div class="tab" id="tab-sales">
-  <div class="wrap">
-    <section class="sec">
-      <div class="sec__head"><div class="sec__num">R</div><div><p class="kicker">Real sales</p><h2>How real buyers said <span>yes</span></h2></div></div>
-      <p class="prose">Real BSUK sales, taken from the call notes. No scripts: just what the buyer needed, what moved them, and the lesson. Buyers are described, not named. Any price change or extra goes through James first.</p>
-    </section>
-
-    <section class="sec" id="rs-same">
-      <div class="sec__head"><div class="sec__num">1</div><div><p class="kicker">Same day sales</p><h2>Deposit paid on <span>the day</span></h2></div></div>
-      <div class="ex">
-
-        <div class="card excard">
-          <p class="exk">Same day &middot; Bespoke barrel sauna</p>
-          <h3>The buyer with a deadline</h3>
-          <dl class="spec-grid">
-            <dt>Wanted</dt><dd>A 3.2m barrel with porch and glass, finished before Christmas. Base and electrician already lined up.</dd>
-            <dt>What closed it</dt><dd>He asked for the next step himself. James tied the deposit to the build queue and to his Christmas date, and added an accessory pack rather than cutting the price.</dd>
-            <dt>Result</dt><dd>Deposit paid within an hour of the call.</dd>
-          </dl>
-          <div class="quotes">
-            <p><span class="who">Customer</span>"what's the next step, James?"</p>
-            <p><span class="who">James</span>"we build them in order of those £500 payments. So as soon as that's in, you're next in line."</p>
-          </div>
-          <div class="lesson"><p class="label">The lesson</p><p>When the buyer gives you a date, tie the deposit to hitting it.</p></div>
-        </div>
-
-        <div class="card excard">
-          <p class="exk">Same day &middot; Compact sauna and ice bath</p>
-          <h3>The cheaper competitor</h3>
-          <dl class="spec-grid">
-            <dt>Wanted</dt><dd>A compact 1.8m sauna and an ice bath with chiller, for a tight garden.</dd>
-            <dt>What closed it</dt><dd>She named a cheaper plunge tub. James matched like for like on the tub alone and held firm on the chiller, explaining why it lasts. She asked for the itemised estimate and the deposit link.</dd>
-            <dt>Result</dt><dd>Deposit paid about 80 minutes after the call.</dd>
-          </dl>
-          <div class="quotes">
-            <p><span class="who">James</span>"We can match that price without the machinery."</p>
-            <p><span class="who">Customer</span>"...and the link to pay a deposit, I'll make a decision"</p>
-          </div>
-          <div class="lesson"><p class="label">The lesson</p><p>Match the base item, defend the upgrade on reliability, and never cut the whole price.</p></div>
-        </div>
-
-        <div class="card excard">
-          <p class="exk">Same day &middot; Holiday home sauna and hot tub</p>
-          <h3>The "not until I have a total" buyer</h3>
-          <dl class="spec-grid">
-            <dt>Wanted</dt><dd>A 4.5m sauna with a view window and an eight seater hot tub for a holiday home.</dd>
-            <dt>What closed it</dt><dd>He refused any deposit without one total price. James did not push and kept the price he had given. The buyer called back with power and timber questions, got clear answers, and offered the deposit himself.</dd>
-            <dt>Result</dt><dd>Deposit paid on the second call, about 90 minutes after the first.</dd>
-          </dl>
-          <div class="quotes">
-            <p><span class="who">Customer</span>"I don't think I'm gonna do anything until I've got a total cost for everything"</p>
-            <p><span class="who">Customer</span>"I'm happy to put the £500 deposit down"</p>
-          </div>
-          <div class="lesson"><p class="label">The lesson</p><p>A buyer who calls back with technical questions is close. Answer every one well.</p></div>
-        </div>
-
-        <div class="card excard">
-          <p class="exk">Same day &middot; Commercial gym sauna</p>
-          <h3>The link while the call is warm</h3>
-          <dl class="spec-grid">
-            <dt>Wanted</dt><dd>A sauna with a tinted globe window for a gym, decided by three business partners on one call.</dd>
-            <dt>What closed it</dt><dd>The deposit link went out straight after the call, before the paperwork was finished.</dd>
-            <dt>Result</dt><dd>Deposit paid 30 minutes after the link.</dd>
-          </dl>
-          <div class="lesson"><p class="label">The lesson</p><p>Send the link while everyone is still on board.</p></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="sec" id="rs-long">
-      <div class="sec__head"><div class="sec__num">2</div><div><p class="kicker">Longer term sales</p><h2>Deposit paid after <span>a gap</span></h2></div></div>
-      <div class="ex">
-
-        <div class="card excard">
-          <p class="exk">Longer term &middot; Wedding venue and holiday let</p>
-          <h3>The payback buyer</h3>
-          <dl class="spec-grid">
-            <dt>Wanted</dt><dd>A large sauna for eight to ten people at a wedding venue that also lets on Airbnb.</dd>
-            <dt>What held her back</dt><dd>Whether it would pay for itself in a quiet area.</dd>
-            <dt>What closed it</dt><dd>James worked out the return with her: guests arriving a day early, a weekend add-on. Then a showroom visit.</dd>
-            <dt>Result</dt><dd>Deposit paid on the day of the visit, three days after the call.</dd>
-          </dl>
-          <div class="quotes">
-            <p><span class="who">James</span>"Maybe for the weddings, though, it could entice people to come, like, a day sooner"</p>
-          </div>
-          <div class="lesson"><p class="label">The lesson</p><p>With a business buyer, work out the payback in their own numbers.</p></div>
-        </div>
-
-        <div class="card excard">
-          <p class="exk">Longer term &middot; Barrel sauna built on site</p>
-          <h3>Two options for a couple</h3>
-          <dl class="spec-grid">
-            <dt>Wanted</dt><dd>A 3.2m sauna with porch, and a choice between the globe and flat glass.</dd>
-            <dt>What held them back</dt><dd>The globe cost more than double the flat glass.</dd>
-            <dt>What closed it</dt><dd>Both prices given plainly, the globe explained as about 0.5m of extra space, and two estimates sent so they could choose before their holiday.</dd>
-            <dt>Result</dt><dd>Deposit paid within days.</dd>
-          </dl>
-          <div class="quotes">
-            <p><span class="who">James</span>"with the globe, you get about 0.5 meters of extra space in the sauna"</p>
-            <p><span class="who">Customer</span>"We're going on holiday quite soon, so I imagine we'll make a decision fairly soon."</p>
-          </div>
-          <div class="lesson"><p class="label">The lesson</p><p>Two priced options turn "should we buy" into "which one". Explain the payment stages before the invoice lands.</p></div>
-        </div>
-
-        <div class="card excard">
-          <p class="exk">Longer term &middot; Campsite, mobile sauna and ice baths</p>
-          <h3>Several options still open</h3>
-          <dl class="spec-grid">
-            <dt>Wanted</dt><dd>A mobile sauna and ice baths for a campsite, with estimates needed for a grant application.</dd>
-            <dt>What held them back</dt><dd>Still weighing up three options.</dd>
-            <dt>What closed it</dt><dd>Separate estimates, a site visit, and the deposit explained as coming off whatever they finally order.</dd>
-            <dt>Result</dt><dd>Deposit paid the day after the second call.</dd>
-          </dl>
-          <div class="quotes">
-            <p><span class="who">James</span>"it'll come off wherever you end up ordering."</p>
-          </div>
-          <div class="lesson"><p class="label">The lesson</p><p>When several products are in play, the deposit is not a bet on one of them.</p></div>
-        </div>
-
-        <div class="card excard">
-          <p class="exk">Longer term &middot; Home sauna</p>
-          <h3>The workshop visit</h3>
-          <dl class="spec-grid">
-            <dt>Wanted</dt><dd>A sauna with an electric heater package, installed in Kent.</dd>
-            <dt>What closed it</dt><dd>A visit to the workshop, meeting the team who would build and install it.</dd>
-            <dt>Result</dt><dd>Deposit paid five days after the visit. The buyers offered to transfer it themselves.</dd>
-          </dl>
-          <div class="quotes">
-            <p><span class="who">Customer</span>"We were really impressed when Yarrik said he installs with his son"</p>
-          </div>
-          <div class="lesson"><p class="label">The lesson</p><p>If they are unsure, get them in front of the build and the people.</p></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="sec" id="rs-gap">
-      <div class="sec__head"><div class="sec__num">3</div><div><p class="kicker">Closing the gap</p><h2>Tips for the <span>longer term</span></h2></div></div>
-      <div class="card">
-        <ol class="terms">
-          <li><div><span class="t">Offer to share a delivery</span>When an order lands near a buyer who went quiet, offer to share the delivery cost on that date.</div></li>
-          <li><div><span class="t">Ask the budget first</span>Ask the budget before pricing the full spec. A buyer shown a price far over budget ends the call with "send it all over".</div></li>
-          <li><div><span class="t">Find out who signs off</span>If a partner or a team decides, plan the next call or visit with both of them there.</div></li>
-          <li><div><span class="t">Book the next touch</span>Agree a date for the next call before hanging up. Most stalled estimates have no next step booked.</div></li>
-          <li><div><span class="t">Tie the deposit to their date</span>When the site is not ready yet, tie the deposit to their install date, not to today.</div></li>
-          <li><div><span class="t">Let them see it</span>Offer the workshop or a local install to try. Seeing the build is what closed most of the longer term sales.</div></li>
-          <li><div><span class="t">Keep our side tight</span>Be on time, check the estimate arrived and has not gone to junk, and use the channel the buyer asked for.</div></li>
-        </ol>
-      </div>
-    </section>
-  </div>
-</div>
-
+  
+  <div class="ff-section" id="ff-mobile"><div class="shots"><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6abcacdef88ee1436cafbcda.png" alt="Sauna on its trailer" loading="lazy"><figcaption><b>Sauna on its trailer</b>Delivered finished</figcaption></figure><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac1cc6f7d735ea2a10c07da.jpg" alt="Decked trailer bed" loading="lazy"><figcaption><b>Decked trailer bed</b>Made to fit the sauna</figcaption></figure><figure><img class="" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ac1ce1cc478ac5535b2022e.jpg" alt="The trailer" loading="lazy"><figcaption><b>The trailer</b>Galvanised steel, made by us</figcaption></figure></div><div class="spec"><div class="spec-head"><h3>Mobile sauna trailers</h3></div><p class="spec-sub">The trailer price goes on top of the sauna. Pick a trailer that fits the length of the sauna.</p><div class="scroll"><table class="qtable"><tr><th scope="col">Trailer</th><th scope="col">Price</th></tr><tr><td>3m</td><td>£6,995</td></tr><tr><td>3.5m</td><td>£7,495</td></tr><tr><td>4.2m</td><td>£7,995</td></tr><tr><td>4.5m</td><td>£8,495</td></tr><tr><td>5m</td><td>£8,995</td></tr><tr><td>6m</td><td>£10,495</td></tr></table></div><dl class="spec-grid"><dt>Frame</dt><dd>Galvanised steel, made in our own workshop</dd><dt>Safety</dt><dd>Braking system, anti-sway, anchoring points, suspension. DVSA IVA tested for UK roads</dd><dt>Finish</dt><dd>Decking surround and steps made to match</dd></dl><div class="spec-note"><span class="n-tag">Solar and extras</span>Rooftop solar with battery and light wiring +£1,995. Sockets under the changing room seat +£200. Full solar with an ice bath chiller filter +£4,995. Extra decking or counterweight +£595. Double side steps for an ice bath +£295.</div></div><div class="done"><button class="btn ghost got" data-sec="ff-mobile" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-water">Next: Ice baths and hot tubs</button></div></div><div class="ff-section" id="ff-light"><div class="spec"><div class="spec-head"><h3>Lighting prices</h3></div><div class="scroll"><table class="qtable"><tr><th scope="col">Light</th><th scope="col">Price</th></tr><tr><td>Under seat, warm white, sauna</td><td>+£295</td></tr><tr><td>Under seat, warm white, changing room</td><td>+£295</td></tr><tr><td>Under seat, colour changing, sauna or changing room</td><td>+£325 each</td></tr><tr><td>Behind the backrest, warm white or coloured</td><td>+£350</td></tr><tr><td>Harvia wall light: 1, 2 or 3</td><td>+£150, +£300, +£450</td></tr><tr><td>Changing room, cool blue or colour changing</td><td>+£349</td></tr><tr><td>Changing room wall light</td><td>+£149</td></tr><tr><td>Porch wall light: standard or modern</td><td>+£195 or +£295</td></tr></table></div></div><div class="done"><button class="btn ghost got" data-sec="ff-light" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-roof">Next: Roof and finish</button></div></div><div class="ff-section" id="ff-water"><div class="spec"><div class="spec-head"><h3>Ice baths</h3></div><p class="spec-sub">One chiller both cools and heats, from 5°C to 40°C. Set it the night before.</p><div class="scroll"><table class="qtable"><tr><th scope="col">Model</th><th scope="col">Size</th><th scope="col">Price</th></tr><tr><td>Single Dipper, with chiller and filter</td><td>1m across</td><td>£3,995</td></tr><tr><td>Double Dipper, with chiller and filter</td><td>1.9 x 1.2m</td><td>£5,995</td></tr></table></div><dl class="spec-grid"><dt>Power</dt><dd>230V, supplied with a UK plug and RCD mains cable</dd><dt>Chiller</dt><dd>5kW or 7kW, matched to the tub. The 7kW is about 60 x 43 x 43cm and 30kg</dd><dt>Quiet</dt><dd>Under 30dB at 10 metres</dd><dt>Weather</dt><dd>Works in air as cold as minus 7°C, with automatic defrost</dd></dl></div><div class="spec"><div class="spec-head"><h3>Hot tubs and shower</h3></div><p class="spec-sub"></p><div class="scroll"><table class="qtable"><tr><th scope="col">Item</th><th scope="col">Price</th></tr><tr><td>Thermowood hot tub, with massage jets, LED lights, stairs and thermo cover</td><td>£5,995</td></tr><tr><td>2 Thermowood hot tubs, same spec</td><td>£11,395</td></tr><tr><td>Square hot tub, 2.04 x 2.04m, two loungers, 6kW electric heater, air and water jets, insulated lid, LED lights</td><td>£8,000</td></tr><tr><td>Barrel shower</td><td>£2,495</td></tr><tr><td>Heated water tank for a wood burner</td><td>+£375</td></tr></table></div></div><div class="done"><button class="btn ghost got" data-sec="ff-water" aria-pressed="false">Got it</button><button class="xref" data-target="tab-facts" data-anchor="ff-deposit">Next: The £500 deposit</button></div></div><div class="ff-section" id="ff-deposit"><div class="spec"><h2>The £500 deposit</h2><ul class="ticks"><li><strong>£500</strong>, and it comes off the final invoice in full</li><li>It gets the customer <strong>next in line</strong> and holds their place for <strong>72 hours</strong> while we confirm the final spec</li><li>It is <strong>non-refundable</strong>, even if they change their mind. It pays for our time: admin, design renders, the proposal and a site visit</li><li>If the invoice isn't paid within 72 hours, we may release their place. Their £500 stays on their account and still comes off the invoice when they go ahead</li><li>Nothing is ordered or built until the <strong>invoice is paid in full</strong></li></ul><p><a class="cfg-btn" href="https://www.barrelsaunauk.com/deposit-terms" target="_blank" rel="noopener">Read the deposit terms</a></p></div><div class="spec"><h2>Sending the link</h2><p>Send it after the call, with the itemised estimate or after it. Never as the first message.</p><p>You get your own deposit link, so every deposit you bring in is recorded against you.</p><div class="spec-note warn"><span class="n-tag">Never promise a date</span>Give an installation window, never an exact day or month. Builds ahead of theirs can overrun.</div></div><div class="spec"><h2>What happens after they pay</h2><ol class="seq"><li>They are next in line, with 72 hours to agree the final details, including colour</li><li>We send the official invoice. They check it carefully, because we build exactly what is on it</li><li>The invoice is paid in full and the build goes ahead</li></ol><p>From the deposit onwards, we look after the customer: contact, invoicing and the build through to installation.</p></div><div class="done"><button class="btn ghost got" data-sec="ff-deposit" aria-pressed="false">Got it</button></div></div></div></div></section><section class="tab-panel" id="tab-qa" role="tabpanel" aria-labelledby="b-tab-qa"><div class="head"><h2>Questions buyers <em>ask</em></h2><p>Look it up, answer it, move on.</p></div><div class="layout"><nav class="side" aria-label="Questions"><button class="btn ghost openall">Open all cards</button><ol class="links"><li><a href="#q1">Electrics: "Do I Need Power for It?"</a></li><li><a href="#q2">Dimensions and Sizing</a></li><li><a href="#q3">Base, Siting &amp; Groundworks</a></li><li><a href="#q4">Delivery and Install: The Prices</a></li><li><a href="#q5">On-Site Build vs Delivery</a></li><li><a href="#q6">Ireland and International</a></li><li><a href="#q7">Hot Tubs and Ice Baths: The Prices</a></li><li><a href="#q8">Sauna Price List</a></li><li><a href="#q9">Heaters: Wood vs Electric</a></li><li><a href="#q10">"If We Move House, Can We Take It?"</a></li><li><a href="#q11">Planning Permission</a></li></ol></nav><div class="col"><details class="crd" id="q1"><summary><span class="n">1</span><span><b>Electrics: "Do I Need Power for It?"</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>A wood burner needs very little power. An electric heater needs a proper supply and their own electrician.</p></div><span class="label">The answer</span>
+    <div class="say">
+      <p>Comes up on nearly every call. Keep it simple:</p>
+      <p><strong>Wood-burning heater:</strong> electric draw is very low. A standard 240V plug socket covers it, and that only runs the lights.</p>
+      <p><strong>Wood burner and no lights:</strong> no electric required at all. Fully off-grid capable.</p>
+      <p><strong>Solar lighting option:</strong> powers the whole lighting system: porch, changing room, sauna, off-grid, no mains, no running cost.</p>
+      <p><strong>Electric WiFi heater</strong> (Harvia, app control) does need a mains supply, and their own qualified electrician to connect it. Better fit for commercial/Airbnb where lighting a fire daily is a chore.</p>
+    </div>
+    <span class="label">Hot tubs</span><div class="say"><p>A wood-fired tub needs very little power. A standard plug socket runs the lights and jets. With no jets and no lights, it needs none.</p></div></div></details><details class="crd" id="q2"><summary><span class="n">2</span><span><b>Dimensions and Sizing</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>Size drives the price, and the changing room and porch come out of the length. More in <button class="xref" data-target="tab-facts" data-anchor="ff-length">Length and size</button>.</p></div><div class="scroll"><table class="qtable"><tr><th scope="col">Length</th><th scope="col">Sits</th><th scope="col">Good for</th></tr><tr><td>1.8m</td><td>2 to 3</td><td>Sauna only, smaller gardens</td></tr><tr><td>2.5m</td><td>3 to 4</td><td>Sauna with a porch</td></tr><tr><td>3.2m</td><td>4 to 5</td><td>Porch or changing room</td></tr><tr><td>3.6m</td><td>5 to 6</td><td>Porch and changing room</td></tr><tr><td>4.2m</td><td>6 to 7</td><td>Porch and changing room</td></tr><tr><td>4.6m</td><td>7 to 8</td><td>Larger groups</td></tr><tr><td>5m</td><td>8 to 10</td><td>Side door possible from here</td></tr><tr><td>6m</td><td>10 or more</td><td>Full changing room, porch and a large sauna</td></tr></table></div><div class="say"><p>Standard diameter is 2m. Going to 2.3m gives a surprising amount of space.</p><p><strong>Spec rule:</strong> the changing room and porch come <em>out of</em> the total length. A 3m sauna with a 1m changing room is a 2m hot room.</p></div><div class="spec-note warn"><span class="n-tag">Not sure yet</span>Outside measurements for a 2m barrel are in <button class="xref" data-target="tab-facts" data-anchor="ff-foundations">Foundations</button>. For a 2.3m barrel, tell the customer you'll confirm them, then ask James.</div></div></details><details class="crd" id="q3"><summary><span class="n">3</span><span><b>Base, Siting &amp; Groundworks</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>Level and solid is all that matters. More in <button class="xref" data-target="tab-facts" data-anchor="ff-foundations">Foundations</button>.</p></div><span class="label">"What do I stand it on? Do I need to prep?"</span>
+    <div class="say">
+      <p>Any solid, <strong>level</strong> surface works: patio, concrete pad, gravel, hardstanding. As long as it's level, they're good. No need to lift an existing patio.</p>
+      <p>The sauna sits on <strong>horizontal legs/feet</strong>, cut precise to form the barrel. It rests on them unfixed; the weight packs it right down onto the base.</p>
+      <p><strong>Railway sleepers</strong> are the cheapest leveller: dig them in where the feet sit, done. On an existing slab: build straight on it if level, sleepers under the feet if any levelling's needed.</p>
+    </div>
+    <div class="spec-note"><span class="n-tag">Sleepers</span>A railway sleeper base with groundwork is +£450, to be confirmed after we see the site. Don't promise free sleepers.</div></div></details><details class="crd" id="q4"><summary><span class="n">4</span><span><b>Delivery and Install: The Prices</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>Always ask for a video of the access route. It decides how we deliver. Difficult access is something we are good at, not a problem.</p></div><div class="scroll"><table class="qtable"><tr><th scope="col">Option</th><th scope="col">Price</th></tr><tr><td>Collection</td><td>Free</td></tr><tr><td>Fully built delivery, England and Wales</td><td>+£495</td></tr><tr><td>Fully built delivery, Scotland</td><td>+£1,000</td></tr><tr><td>Full build on site</td><td>+£1,250</td></tr><tr><td>Large sauna, full build on site</td><td>+£1,500</td></tr><tr><td>Ireland, Scotland or Isle of Wight extra</td><td>+£700</td></tr><tr><td>Crane, estimated</td><td>+£1,200</td></tr><tr><td>EU and anywhere else</td><td>Price on request</td></tr></table></div><div class="say"><p>A crane can lift over drives, walls and obstacles. Customers can use their own crane or a local company too: farms, estates and commercial sites often do.</p></div><div class="spec-note warn"><span class="n-tag">Scotland</span>Ecwid has both a £1,000 fully built delivery and a £700 extra. Ask James which applies before you give a Scottish customer a figure.</div></div></details><details class="crd" id="q5"><summary><span class="n">5</span><span><b>On-Site Build vs Delivery</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>Ask about access early, because it changes how the job runs.</p></div><span class="label">The cost difference</span><div class="say"><p>Fully built delivery in England and Wales is <strong>£495</strong>. A full build on site is <strong>£1,250</strong>, or £1,500 for a large sauna. So building on site costs £755 to £1,005 more.</p><p>If access is easy and there's hardstanding, offer fully built delivery first, because it costs less. If access is tight, we carry everything through and build it on site. Most of our jobs are done that way.</p></div></div></details><details class="crd" id="q6"><summary><span class="n">6</span><span><b>Ireland and International</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>Ireland goes to Ian, international goes to Marta.</p></div><span class="label">The answer</span><div class="say"><p><strong>Ireland:</strong> no problem, with a £700 plus VAT delivery extra. Ian, a qualified carpenter and long-standing team member, is based there.</p><p><strong>International and EU:</strong> price on request. Take the details and pass them to <strong>Marta</strong>. Don't give a price on the spot.</p></div><div class="spec-note"><span class="n-tag">US numbers</span>WhatsApp and SMS don't reach US numbers from our system, so use email.</div></div></details><details class="crd" id="q7"><summary><span class="n">7</span><span><b>Hot Tubs and Ice Baths: The Prices</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>Sizes, power and what is included are in <button class="xref" data-target="tab-facts" data-anchor="ff-water">Ice baths and hot tubs</button>.</p></div><div class="scroll"><table class="qtable"><tr><th scope="col">Item</th><th scope="col">Price plus VAT</th></tr><tr><td>Single Dipper, chiller and filter</td><td>£3,995</td></tr><tr><td>Double Dipper, chiller and filter</td><td>£5,995</td></tr><tr><td>Thermowood hot tub</td><td>£5,995</td></tr><tr><td>2 Thermowood hot tubs</td><td>£11,395</td></tr><tr><td>Square hot tub, two loungers</td><td>£8,000</td></tr><tr><td>Barrel shower</td><td>£2,495</td></tr><tr><td>Heated water tank for a wood burner</td><td>£375</td></tr></table></div><div class="say"><p>The dippers hold the water anywhere from <strong>5°C to 40°C</strong>. Decide the night before and set it.</p><p>Ordered with a sauna, the tub comes on the same trip, so there is one delivery instead of two.</p></div><div class="spec-note warn"><span class="n-tag">Ask James first</span>A wood burner on the Double Dipper is not in the sauna estimate product, so check before you offer it.</div></div></details><details class="crd" id="q8"><summary><span class="n">8</span><span><b>Sauna Price List</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>Starting prices, plus VAT, before upgrades and delivery. If Ecwid shows something different, Ecwid is right.</p></div><div class="scroll"><table class="qtable"><tr><th scope="col">Length</th><th scope="col">Price</th></tr><tr><td>1.8m</td><td>£5,250</td></tr><tr><td>2.5m</td><td>£7,995</td></tr><tr><td>3.2m</td><td>£8,795</td></tr><tr><td>3.6m</td><td>£10,250</td></tr><tr><td>4.2m</td><td>£10,995</td></tr><tr><td>4.6m</td><td>£11,795</td></tr><tr><td>5m</td><td>£12,745</td></tr><tr><td>6m</td><td>£13,495</td></tr></table></div><span class="label">Common upgrades</span><div class="say"><p>Wider 2.3m barrel from £725. Changing room £725. Porch £425, or £495 with arm rests. Globe window £2,795 tinted or £2,995 blackout. Full glass front £1,100 or £1,300. Under seat LEDs from £295. Rooftop solar £1,995.</p></div><p><a class="cfg-btn" href="https://barrelsaunauk.shop/products/Your-Bespoke-Barrel-Sauna-Build-Estimate-p759321160" target="_blank" rel="noopener">Open the estimate product</a></p></div></details><details class="crd" id="q9"><summary><span class="n">9</span><span><b>Heaters: Wood vs Electric</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>Wood for the glow, electric for ease. Which heater fits which window is in <button class="xref" data-target="tab-facts" data-anchor="ff-heater">Heater and window match</button>.</p></div><span class="label">The quick facts</span>
+    <div class="say">
+      <p><strong>Wood burner:</strong> ambient, the glow, natural and therapeutic. All safety accessories included as standard, base plate, heat shields, guardrail, flue shields.</p>
+      <p><strong>Electric WiFi (Harvia):</strong> app control, remote on/off, timers. Less maintenance for commercial/Airbnb. Volcanic stones, real steam, not a zappy infrared feel. Single- or three-phase depending on supply.</p>
+      <p><strong>Spec rule:</strong> external-feed wood burner ONLY pairs with the two double-glazed windows or the half-moon, <em>never</em> the big flat glass. You're not feeding logs through a sheet of glass.</p>
+    </div>
+    <div class="scroll"><table class="qtable"><tr><th scope="col">Heater</th><th scope="col">Price plus VAT</th></tr><tr><td>Harvia KIP90 4.5kW electric, stainless or black</td><td>Included</td></tr><tr><td>Narvi wood burner, fed from outside</td><td>+£350</td></tr><tr><td>WiFi IPX5 electric, with control panel</td><td>+£795</td></tr><tr><td>Harvia Cilindro PC90XE electric, WiFi</td><td>+£900</td></tr><tr><td>Harvia 20 Pro SL wood burner, fed from outside</td><td>+£1,100</td></tr><tr><td>Harvia M3 16.5kW wood burner</td><td>+£1,250</td></tr><tr><td>Harvia M3 24kW wood burner</td><td>+£1,450</td></tr><tr><td>Harvia Legend wood burner</td><td>+£2,189</td></tr><tr><td>HUUM HIVE Mini electric, with 150kg stones</td><td>+£2,206</td></tr><tr><td>Harvia Green Flame wood burner</td><td>+£3,995</td></tr><tr><td>Timer add-on, WiFi heaters only</td><td>+£500</td></tr><tr><td>Heated water tank, wood burners only</td><td>+£375</td></tr></table></div></div></details><details class="crd" id="q10"><summary><span class="n">10</span><span><b>"If We Move House, Can We Take It?"</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>Yes, they can take it with them. That makes it easier to say yes to.</p></div><span class="label">The answer: reusable as-is</span>
+    <div class="say">
+      <p>Yes. One sauna went to three expos before landing at a client's house.</p>
+      <p><strong>Local move:</strong> HIAB is best: lift and go. <strong>Further:</strong> lift into a trailer and drive it. <strong>Worst case:</strong> disassemble and reassemble. Can be moved as a full unit too.</p>
+    </div>
+    <div class="story">
+      <span class="story-tag">A nice way to put it</span>
+      <p>"You can take it with you, or leave it as part of what makes the house stand out." Don't promise it adds a certain value to the house.</p>
+    </div></div></details><details class="crd" id="q11"><summary><span class="n">11</span><span><b>Planning Permission</b></span></summary><div class="in"><div class="gist"><span class="label">In short</span><p>Never say "you don't need planning." Say it often isn't needed for a garden, and point them to their council.</p></div><span class="label">What to say</span><div class="say"><p>"For your own garden, it often doesn't need planning permission. It depends on the size, where it goes and the property, so check with your council if you're not sure."</p><p>"For a holiday let, a business or a glamping site, check with your council before you order."</p><p>For big projects already in planning, make the follow-up specific: ask where it's at and what they're waiting for.</p></div><div class="spec-note warn"><span class="n-tag">Not live yet</span>The planning partnership has no agreed terms, so don't offer it.</div></div></details><section class="spec" id="open"><h2>Still to check with James</h2><p>If one of these comes up, say you'll confirm it. Don't guess.</p><ol class="seq"><li>Outside measurements for the 2.3m barrel, and feet spacing for lengths other than 4.5m</li><li>Scotland delivery: £1,000, the £700 extra, or both?</li><li>Can a globe window go on a 2.3m barrel?</li><li>Side door: which lengths can have it? Ecwid says XL saunas only</li><li>L-shape benches: Ecwid has no option for them. Do we still offer them?</li><li>Wall thickness: this guide has always said 48mm, and our spec sheet says 47mm</li><li>Wood burner on the Double Dipper: do we sell it, and for how much?</li></ol></section></div></div></section><section class="tab-panel" id="tab-sales" role="tabpanel" aria-labelledby="b-tab-sales"><div class="head"><h2>How real buyers <em>said yes</em></h2><p>Eight real sales: what the buyer needed, what moved them, and the lesson. Customers are not named.</p></div><div class="narrow"><h3 class="grp">Deposit paid the same day</h3><details class="crd" id="s1"><summary><span class="n">1</span><span><b>The buyer with a deadline</b><small>Bespoke barrel sauna</small></span></summary><div class="in"><div class="gist"><span class="label">The lesson</span><p>When a buyer gives you a date, tell them the deposit gets them next in line sooner. Never promise the date itself.</p></div><dl class="spec-grid"><dt>They wanted</dt><dd>A 3.2m barrel with a porch and glass, in time for a family date. Base and electrician already lined up.</dd><dt>What closed it</dt><dd>They asked for the next step themselves. James explained that builds go in deposit order, and offered accessories instead of cutting the price.</dd><dt>Result</dt><dd>Deposit paid within an hour of the call.</dd></dl></div></details><details class="crd" id="s2"><summary><span class="n">2</span><span><b>The cheaper competitor</b><small>Compact sauna and ice bath</small></span></summary><div class="in"><div class="gist"><span class="label">The lesson</span><p>Compare like with like, and explain what the upgrade does. Any price change goes through James first.</p></div><dl class="spec-grid"><dt>They wanted</dt><dd>A compact 1.8m sauna and an ice bath with a chiller, for a tight garden.</dd><dt>What closed it</dt><dd>They had seen a cheaper plunge tub. James matched the price of the tub without the machinery, held firm on the chiller and explained why it lasts.</dd><dt>Result</dt><dd>Deposit paid about 80 minutes after the call.</dd></dl></div></details><details class="crd" id="s3"><summary><span class="n">3</span><span><b>The one who wanted a total first</b><small>Holiday home sauna and hot tub</small></span></summary><div class="in"><div class="gist"><span class="label">The lesson</span><p>A buyer who calls back with technical questions is close. Answer every one well.</p></div><dl class="spec-grid"><dt>They wanted</dt><dd>A sauna with a view window and a large hot tub for a holiday home.</dd><dt>What closed it</dt><dd>They wouldn't pay a deposit without one total price. James didn't push. They called back with power and timber questions, got clear answers, and offered the deposit themselves.</dd><dt>Result</dt><dd>Deposit paid on the second call, about 90 minutes after the first.</dd></dl></div></details><details class="crd" id="s4"><summary><span class="n">4</span><span><b>The link while the call is fresh</b><small>Commercial gym sauna</small></span></summary><div class="in"><div class="gist"><span class="label">The lesson</span><p>Send the estimate and the link the same day, while everyone is still on board.</p></div><dl class="spec-grid"><dt>They wanted</dt><dd>A sauna with a tinted globe window for a gym, decided by several partners on one call.</dd><dt>What closed it</dt><dd>The deposit link went out straight after the call.</dd><dt>Result</dt><dd>Deposit paid 30 minutes after the link.</dd></dl></div></details><h3 class="grp">Deposit paid after a gap</h3><details class="crd" id="s5"><summary><span class="n">5</span><span><b>The payback buyer</b><small>Wedding venue and holiday let</small></span></summary><div class="in"><div class="gist"><span class="label">The lesson</span><p>With a business buyer, use their own numbers. Never promise what it will earn.</p></div><dl class="spec-grid"><dt>They wanted</dt><dd>A large sauna for eight to ten people.</dd><dt>What held them back</dt><dd>Whether it would pay for itself in a quiet area.</dd><dt>What closed it</dt><dd>James worked through how guests might use it, such as arriving a day early. Then they came to see one.</dd><dt>Result</dt><dd>Deposit paid on the day of the visit, three days after the call.</dd></dl></div></details><details class="crd" id="s6"><summary><span class="n">6</span><span><b>Two options for a couple</b><small>Barrel sauna built on site</small></span></summary><div class="in"><div class="gist"><span class="label">The lesson</span><p>Two priced options turn "should we buy?" into "which one?" Explain how payment works before the invoice arrives.</p></div><dl class="spec-grid"><dt>They wanted</dt><dd>A 3.2m sauna with a porch, and a choice of globe or flat glass.</dd><dt>What held them back</dt><dd>The globe cost more than double the flat glass.</dd><dt>What closed it</dt><dd>Both prices given plainly, the globe explained as about 0.5m of extra space, and two estimates sent so they could compare.</dd><dt>Result</dt><dd>Deposit paid within days.</dd></dl></div></details><details class="crd" id="s7"><summary><span class="n">7</span><span><b>Several options still open</b><small>Campsite, mobile sauna and ice baths</small></span></summary><div class="in"><div class="gist"><span class="label">The lesson</span><p>When several products are in play, the deposit isn't a bet on one of them. Tell them it is non-refundable too.</p></div><dl class="spec-grid"><dt>They wanted</dt><dd>A mobile sauna and ice baths, with estimates for a grant application.</dd><dt>What held them back</dt><dd>Still weighing up three options.</dd><dt>What closed it</dt><dd>Separate estimates, a site visit, and the deposit explained as coming off whatever they order in the end.</dd><dt>Result</dt><dd>Deposit paid the day after the second call.</dd></dl></div></details><details class="crd" id="s8"><summary><span class="n">8</span><span><b>The workshop visit</b><small>Home sauna</small></span></summary><div class="in"><div class="gist"><span class="label">The lesson</span><p>If they are unsure, get them in front of the build and the people. Book them a workshop tour.</p></div><dl class="spec-grid"><dt>They wanted</dt><dd>A sauna with an electric heater package.</dd><dt>What closed it</dt><dd>A visit to the workshop, where they met the people who would build and install it.</dd><dt>Result</dt><dd>Deposit paid five days after the visit. They offered to transfer it themselves.</dd></dl></div></details><section class="spec tips" id="tips"><h2>Closing the gap</h2><p>What helps when a buyer needs longer.</p><dl class="terms"><div><dt>Offer to share a delivery</dt><dd>When an order lands near a buyer who went quiet, ask James if they could share the delivery cost.</dd></div><div><dt>Ask the budget first</dt><dd>Ask before you price the full spec. A price far over budget usually ends with "send it all over."</dd></div><div><dt>Find out who decides</dt><dd>If a partner or a team decides, plan the next call or visit with all of them.</dd></div><div><dt>Book the next step</dt><dd>Agree a date for the next call before you hang up. Most stalled estimates have no next step.</dd></div><div><dt>Get the timing right</dt><dd>The deposit holds their place for 72 hours, so it works best when they're ready to agree the final details. If their site isn't ready, say so and book a call for when it is.</dd></div><div><dt>Let them see it</dt><dd>Offer a workshop tour. Seeing the build closed several of these sales.</dd></div><div><dt>Keep our side tight</dt><dd>Be on time, check the estimate arrived and isn't in junk, and use the channel the buyer asked for.</dd></div></dl></section></div></section><section class="tab-panel" id="tab-terms" role="tabpanel" aria-labelledby="b-tab-terms"><div class="head"><h2>The agreement, <em>day to day</em></h2><p>A summary of how the Seller Agreement works in practice. It doesn't replace it. If the two differ, the signed Agreement is the one that counts.</p></div><div class="narrow"><section class="spec" id="t1"><dl class="terms"><div><dt>Records</dt><dd>All leads, enquiries, call notes, messages and estimates are recorded in the Company's CRM. These records are the property of the Company.</dd></div><div><dt>Pricing</dt><dd>All prices come from the Company's <a href="https://barrelsaunauk.shop/products/Your-Bespoke-Barrel-Sauna-Build-Estimate-p759321160" target="_blank" rel="noopener">estimate product</a>. Anything outside it is priced by the Company, case by case.</dd></div><div><dt>Estimates and invoices</dt><dd>Every figure given to a customer is an estimate, plus VAT, with delivery and installation separate. The invoice raised by the Company is the binding document. Always say "estimate".</dd></div><div><dt>Commitments</dt><dd>Discounts and specifications are offered only where they appear in the estimate product or James has confirmed them in writing. Delivery dates are never promised, only installation windows.</dd></div><div><dt>Content</dt><dd>Company photographs, renders, videos and written material are used only to sell Company products. They are not published on personal social media or in personal advertising, and Company work is not presented as the Seller's own.</dd></div><div><dt>Confidentiality</dt><dd>How we price, our margins and customer details are not shared with any third party and are not entered into public AI tools.</dd></div><div><dt>Customers</dt><dd>Every lead and every customer belongs to the Company, during the engagement and after it. No lead or customer is taken outside the Company's system.</dd></div><div><dt>The deposit</dt><dd>The £500 deposit is non-refundable, holds the customer's place for 72 hours and comes off the invoice. Once it is paid, the Company looks after the customer, the invoicing and the build. Details are in <button class="xref" data-target="tab-facts" data-anchor="ff-deposit">The £500 deposit</button>.</dd></div><div><dt>Remuneration</dt><dd>Payment terms are set out in the Seller Agreement and the earnings schedule issued with it.</dd></div><div><dt>Customer finance</dt><dd>Finance is for business buyers only: commercial and mobile saunas. Don't offer it to someone buying for their own home. Send them the link so they can fill in the form and give their consent themselves.<br><a class="cfg-btn gap" href="https://www.barrelsaunauk.com/enquiries#finance" target="_blank" rel="noopener">Open the business finance form</a></dd></div></dl></section><section class="spec" id="who"><h2>Who to ask</h2><dl class="terms"><div><dt>James</dt><dd>Sales, pricing, products and specifications</dd></div><div><dt>Nikki</dt><dd>Systems, links and estimate questions</dd></div><div><dt>Marta</dt><dd>International enquiries</dd></div><div><dt>Marta and Millie</dt><dd>Progress on customers, orders and builds</dd></div></dl></section></div></section>
 </main>
-
-<footer class="dark foot">
-  <div class="inner">
-    <div class="foot__icons"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee11ff484614db7528f5.png" alt="Glamping pod"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee14de8ed1c29f9e137f.png" alt="Shepherd's hut"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee11bdaa5e26a9690935.png" alt="Hot tub"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee14bdaa5e26a969097d.png" alt="Mobile sauna"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cde8ed1c29f9e1305.png" alt="Barrel sauna"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cbdaa5e26a96908f0.png" alt="Double Dipper"></div>
-    <img class="foot__logo" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a159cbca7ceea4e5718f77f.png" alt="Barrel Sauna UK">
-    <p class="foot__signoff">The Barrel Sauna UK Team</p>
-    <p class="foot__dom">barrelsaunauk.com &nbsp;&middot;&nbsp; Handcrafted in Wales &nbsp;&middot;&nbsp; v9</p>
-    <div class="foot__sig"><a href="https://www.barrelsaunauk.com" target="_blank" rel="noopener"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a96e859fac7854efe0a2fdc.jpeg" alt="Barrel Sauna UK signature"></a></div>
-  </div>
-</footer>
-
+<section class="built"><p>Built to last, <em>in Wales</em></p></section>
+<footer class="end"><div class="wrap"><p class="say2">The Barrel Sauna UK Team</p><p><small>Barrel Sauna UK is a trading name of Thermal Living Limited. Company no. 17055364. Registered office: 14 Museum Place, Cardiff, CF10 3BH.</small></p></div><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a96e859fac7854efe0a2fdc.jpeg" width="1600" height="534" alt="Barrel Sauna UK. info@barrelsaunauk.com, +44 2920 676731, www.barrelsaunauk.com"></footer>
+<button id="toTop" class="btn" aria-label="Back to top" hidden>Top</button>
 <script>
 (function(){
-  "use strict";
-  var GROUPS = {"build": ["ff-included", "ff-length", "ff-timber", "ff-foundations"], "windows": ["ff-rear", "ff-entrance-win", "ff-doors", "ff-entrance", "ff-internal"], "inside": ["ff-heater", "ff-bench", "ff-roof"], "other": ["ff-mobile", "ff-water"], "money": ["ff-deposit"]};
-  var NAMES = {"ff-included": "Included in base", "ff-length": "Length and layout rules", "ff-timber": "The timber", "ff-foundations": "Foundations and base", "ff-rear": "Rear windows", "ff-entrance-win": "Entrance windows", "ff-doors": "Front doors", "ff-entrance": "Entrance layout", "ff-internal": "Internal layout", "ff-heater": "Heater compatibility", "ff-bench": "Bench layouts", "ff-roof": "Roof and finish", "ff-mobile": "Mobile trailer", "ff-water": "Ice baths and hot tubs", "ff-deposit": "The \u00a3500 deposit"};
-  var TOTAL = 15;
-  var KEY_READ = 'bsuk_seller_guide_read_v1';
-  var KEY_POS = 'bsuk_seller_guide_pos_v1';
-
-  function load(k, d){ try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch(e){ return d; } }
-  function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
-
-  var read = load(KEY_READ, {});
-  var current = 'facts';
-
-  /* ---------- tabs ---------- */
-  var modeBtns = document.querySelectorAll('.modes button');
-  function showTab(t, keepScroll){
-    current = t;
-    modeBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === t); });
-    document.querySelectorAll('.tab').forEach(function(p){ p.classList.toggle('on', p.id === 'tab-' + t); });
-    document.body.className = 't-' + t;
-    if(!keepScroll){
-      var bar = document.querySelector('.bar');
-      var top = bar.offsetTop;
-      if(window.scrollY > top){ window.scrollTo({ top: top, behavior: 'auto' }); }
-    }
-    savePos();
+  var $=function(s,r){return (r||document).querySelector(s)}, all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var tabNow='tab-facts',cur='ff-included',ready=false;
+  function tab(id){
+    all('.tab-btn').forEach(function(b){var on=b.dataset.tab===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});
+    all('.tab-panel').forEach(function(p){p.classList.toggle('active',p.id===id)}); tabNow=id; keep();
   }
-  modeBtns.forEach(function(b){ b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); }); });
-
-  /* ---------- steps ---------- */
-  var stepBtns = document.querySelectorAll('.steps button');
-  stepBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      if(current !== 'facts'){ showTab('facts', true); }
-      var first = GROUPS[b.getAttribute('data-group')][0];
-      var el = document.getElementById(first);
-      if(el){ el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
+  function fact(id){
+    all('.ff-section').forEach(function(x){x.classList.toggle('active',x.id===id)});
+    all('.subtab').forEach(function(x){x.classList.toggle('active',x.dataset.ff===id)});
+    $('#ffsel').value=id; cur=id; keep();
+  }
+  /* Opens whatever holds this id: the tab, the fact section and the card */
+  function show(id){
+    var el=document.getElementById(id); if(!el)return;
+    var p=el.closest('.tab-panel'); if(p)tab(p.id);
+    var f=el.closest('.ff-section'); if(f)fact(f.id);
+    if(el.tagName==='DETAILS')el.open=true;
+    el.scrollIntoView({block:'start'});
+    el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash')},1400);
+  }
+  function toMain(){var y=$('.bar').getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.tab-btn'), s=e.target.closest('.subtab'), x=e.target.closest('.xref'), a=e.target.closest('.links a'), o=e.target.closest('.openall');
+    if(t){tab(t.dataset.tab);toMain();history.replaceState(null,'','#'+t.dataset.tab)}
+    if(s){fact(s.dataset.ff);$('#tab-facts .layout').scrollIntoView({block:'start'})}
+    if(x)x.dataset.anchor?show(x.dataset.anchor):(tab(x.dataset.target),toMain());
+    if(a){e.preventDefault();show(a.getAttribute('href').slice(1))}
+    if(o){var c=all('.crd',o.closest('.tab-panel')),op=c.some(function(d){return !d.open});c.forEach(function(d){d.open=op});o.textContent=op?'Close all cards':'Open all cards'}
+    if(!e.target.closest('.find'))$('#res').hidden=true;
   });
-
-  function groupDone(g){
-    var ids = GROUPS[g];
-    for(var i = 0; i < ids.length; i++){ if(!read[ids[i]]){ return false; } }
-    return true;
-  }
-
-  var nowGroup = 'build', nowSec = null;
-  function paintSteps(){
-    stepBtns.forEach(function(b){
-      var g = b.getAttribute('data-group');
-      b.classList.toggle('done', groupDone(g));
-      b.classList.toggle('now', g === nowGroup && !groupDone(g));
-    });
-  }
-
-  /* ---------- got it ---------- */
-  function paintRead(){
-    var n = 0;
-    document.querySelectorAll('.got').forEach(function(b){
-      var on = !!read[b.getAttribute('data-sec')];
-      b.classList.toggle('on', on);
-      b.textContent = on ? 'Got it ✓' : 'Got it';
-      if(on){ n++; }
-    });
-    var c = document.getElementById('readcount');
-    if(c){ c.textContent = n + ' of ' + TOTAL + ' read'; }
-    paintSteps();
-  }
-  document.querySelectorAll('.got').forEach(function(b){
-    b.addEventListener('click', function(){
-      var id = b.getAttribute('data-sec');
-      if(read[id]){ delete read[id]; } else { read[id] = 1; }
-      save(KEY_READ, read); paintRead();
-    });
+  $('#ffsel').addEventListener('change',function(){fact(this.value)});
+  /* Search: every card, fact and section on the page is one entry */
+  function words(el){var w=document.createTreeWalker(el,4),t=[],n;while(n=w.nextNode())t.push(n.nodeValue);return t.join(' ').replace(/\s+/g,' ').replace(/ ([,.])/g,'$1')}
+  var idx=all('.crd, .tab-panel .spec').map(function(el,i){
+    if(!el.id)el.id='find'+i;
+    var h=$('summary b',el)||$('h3,h2',el), p=el.closest('.tab-panel');
+    return {id:el.id,title:h?h.textContent:'',tab:$('[data-tab="'+p.id+'"]').textContent,text:words(el)};
   });
-
-  /* ---------- scroll spy ---------- */
-  var secs = Array.prototype.slice.call(document.querySelectorAll('#tab-facts .sec'));
-  var ticking = false;
-  function spy(){
-    ticking = false;
-    if(current !== 'facts'){ return; }
-    var line = 170, found = null;
-    for(var i = 0; i < secs.length; i++){
-      if(secs[i].getBoundingClientRect().top - line <= 0){ found = secs[i]; }
-    }
-    if(!found){ found = secs[0]; }
-    nowSec = found.id; nowGroup = found.getAttribute('data-group');
-    paintSteps();
-    savePos();
+  var q=$('#q'),res=$('#res'),esc=function(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase(); if(v.length<2){res.hidden=true;return}
+    var hits=idx.map(function(x){var t=x.title.toLowerCase().indexOf(v),b=x.text.toLowerCase().indexOf(v);return {x:x,b:b,s:t>=0?2:b>=0?1:0}}).filter(function(h){return h.s}).sort(function(a,b){return b.s-a.s}).slice(0,12);
+    res.innerHTML=hits.length?hits.map(function(h){
+      var t=h.x.text,at=t.toLowerCase().indexOf(v,h.x.title.length+4);if(at<0)at=h.b;
+      var from=Math.max(0,at-45);
+      return '<button data-go="'+h.x.id+'"><b>'+esc(h.x.title)+'</b><small>'+esc(h.x.tab)+': '+(from?'... ':'')+esc(t.slice(from,at))+'<mark>'+esc(t.slice(at,at+v.length))+'</mark>'+esc(t.slice(at+v.length,at+90))+' ...</small></button>'}).join('')
+      :'<p>Nothing found. Try one word, or ask James.</p>';
+    res.hidden=false;
+  });
+  q.addEventListener('keydown',function(e){if(e.key==='Escape')res.hidden=true;if(e.key==='Enter'){var b=$('button',res);if(b&&!res.hidden)b.click()}});
+  res.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){res.hidden=true;q.blur();show(b.dataset.go)}});
+  /* "Got it" ticks and the last place read, kept in this browser only */
+  function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  var KR='bsuk_seller_v10_read',KP='bsuk_seller_v10_pos',done=load(KR)||{},last=load(KP);
+  function keep(){if(ready)save(KP,{tab:tabNow,sec:cur})}
+  function paint(){
+    var n=0,g=all('.got');
+    g.forEach(function(b){var on=!!done[b.dataset.sec];if(on)n++;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Got it \u2713':'Got it';$('.subtab[data-ff="'+b.dataset.sec+'"]').classList.toggle('read',on)});
+    $('#count').textContent=n+' of '+g.length+' read';
   }
-  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; window.requestAnimationFrame(spy); } }, { passive: true });
-
-  /* ---------- restore ---------- */
-  var posTimer = null;
-  function savePos(){
-    clearTimeout(posTimer);
-    posTimer = setTimeout(function(){ save(KEY_POS, { tab: current, sec: nowSec, y: window.scrollY }); }, 400);
+  document.addEventListener('click',function(e){var b=e.target.closest('.got');if(!b)return;var s=b.dataset.sec;done[s]?delete done[s]:done[s]=1;save(KR,done);paint()});
+  paint();
+  if(last&&!location.hash&&(last.tab!=='tab-facts'||last.sec!=='ff-included')&&document.getElementById(last.sec)&&document.getElementById(last.tab)){
+    var rs=$('#resume'),lab=last.tab==='tab-facts'?$('.subtab[data-ff="'+last.sec+'"]').firstChild.nodeValue:$('[data-tab="'+last.tab+'"]').textContent;
+    $('b',rs).textContent=lab;rs.hidden=false;
+    $('#rgo').addEventListener('click',function(){rs.hidden=true;last.tab==='tab-facts'?show(last.sec):(tab(last.tab),toMain())});
+    $('#rno').addEventListener('click',function(){rs.hidden=true;save(KP,null)});
   }
-  var pos = load(KEY_POS, null);
-  var box = document.getElementById('restore');
-  if(pos && (pos.y > 600 || pos.tab !== 'facts')){
-    var name = pos.tab === 'qa' ? 'Q&A' : pos.tab === 'terms' ? 'Working Terms' : (NAMES[pos.sec] || 'Fast Facts');
-    document.getElementById('restoreName').textContent = name;
-    box.classList.add('show');
-    document.getElementById('restoreGo').addEventListener('click', function(){
-      box.classList.remove('show');
-      showTab(pos.tab || 'facts', true);
-      if(pos.tab === 'facts' && pos.sec && document.getElementById(pos.sec)){
-        document.getElementById(pos.sec).scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: document.querySelector('.bar').offsetTop, behavior: 'smooth' });
-      }
-    });
-    document.getElementById('restoreNo').addEventListener('click', function(){
-      box.classList.remove('show');
-      save(KEY_POS, null);
-    });
-  }
-
-  paintRead();
-  spy();
+  addEventListener('scroll',function(){$('#toTop').hidden=scrollY<900},{passive:true});
+  $('#toTop').addEventListener('click',function(){scrollTo(0,0)});
+  function fromHash(){var h=location.hash.slice(1);if(!h)return;/^tab-/.test(h)&&document.getElementById(h)?tab(h):show(h)}
+  addEventListener('hashchange',fromHash);fromHash();ready=true;
 })();
-
 </script>
 </body>
 </html>
