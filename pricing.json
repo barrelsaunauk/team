@@ -1,0 +1,692 @@
+{
+ "source": "Liam's Ecwid product 759321160. Prices are plus VAT. Length prices exclude the base; the builder adds base to each length.",
+ "base": 435,
+ "groups": [
+  {
+   "k": "type",
+   "t": "Home or business",
+   "e": "🏡",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "Residential",
+     0
+    ],
+    [
+     "Commercial",
+     0
+    ]
+   ]
+  },
+  {
+   "k": "len",
+   "t": "Length",
+   "e": "📏",
+   "one": 1,
+   "req": 1,
+   "hint": "Prices shown are the build price",
+   "o": [
+    [
+     "1.8m",
+     5250
+    ],
+    [
+     "2.5m",
+     7995
+    ],
+    [
+     "3.2m",
+     8795
+    ],
+    [
+     "3.6m",
+     10250
+    ],
+    [
+     "4.2m",
+     10995
+    ],
+    [
+     "4.6m",
+     11795
+    ],
+    [
+     "5m",
+     12745
+    ],
+    [
+     "6m",
+     13495
+    ]
+   ]
+  },
+  {
+   "k": "timber",
+   "t": "Timber",
+   "e": "🪵",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "Thermowood, heat treated",
+     0
+    ],
+    [
+     "Pinewood",
+     0
+    ]
+   ]
+  },
+  {
+   "k": "size",
+   "t": "Barrel size",
+   "e": "⭕",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "2m x 2m",
+     0
+    ],
+    [
+     "2.3m x 2.3m, wider seats",
+     725
+    ],
+    [
+     "Large 2.3m, wider seats",
+     995
+    ],
+    [
+     "Large 2.3m, wider bench design",
+     1100
+    ]
+   ]
+  },
+  {
+   "k": "rear",
+   "t": "Back window",
+   "e": "🪟",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "Full wood wall",
+     0
+    ],
+    [
+     "2 vertical double glazed windows",
+     325
+    ],
+    [
+     "Half glass, 2m",
+     550
+    ],
+    [
+     "Half glass, 2.3m",
+     645
+    ],
+    [
+     "Half glass cover, 2m",
+     725
+    ],
+    [
+     "Half glass cover, 2.3m",
+     900
+    ],
+    [
+     "Flat glass, 2m",
+     995
+    ],
+    [
+     "Flat glass, 2.3m",
+     1200
+    ],
+    [
+     "Panoramic globe, tinted",
+     2795
+    ],
+    [
+     "Panoramic globe, blackout",
+     2995
+    ]
+   ]
+  },
+  {
+   "k": "front",
+   "t": "Front windows",
+   "e": "✨",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "No windows",
+     0
+    ],
+    [
+     "1 centre window",
+     70
+    ],
+    [
+     "2 front side windows",
+     325
+    ],
+    [
+     "3 windows, door and both sides",
+     395
+    ],
+    [
+     "Full glass facade, 2m",
+     1100
+    ],
+    [
+     "Full glass facade, 2.3m",
+     1300
+    ]
+   ]
+  },
+  {
+   "k": "door",
+   "t": "Front door",
+   "e": "🚪",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "Classic, tinted window, lock and key",
+     0
+    ],
+    [
+     "Zenview Spa",
+     195
+    ],
+    [
+     "Zenview Secure",
+     249
+    ]
+   ]
+  },
+  {
+   "k": "porch",
+   "t": "Porch",
+   "e": "🪑",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "Flush, no porch",
+     0
+    ],
+    [
+     "0.6m porch",
+     425
+    ],
+    [
+     "0.6m porch with arm rests",
+     495
+    ]
+   ]
+  },
+  {
+   "k": "inside",
+   "t": "Inside layout",
+   "e": "🧖",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "All sauna space",
+     0
+    ],
+    [
+     "1m changing room and extra door",
+     725
+    ],
+    [
+     "1.5m changing room and extra door",
+     725
+    ]
+   ]
+  },
+  {
+   "k": "bench",
+   "t": "Benches",
+   "e": "🛋️",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "2 side benches, central heater",
+     0
+    ],
+    [
+     "U-shape, curved globe bench",
+     0
+    ],
+    [
+     "3-way straight benches, side heater",
+     425
+    ]
+   ]
+  },
+  {
+   "k": "heater",
+   "t": "Heater",
+   "e": "🔥",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "Harvia KIP90 4.5kW, stainless",
+     0
+    ],
+    [
+     "Harvia KIP90 4.5kW, black",
+     0
+    ],
+    [
+     "Narvi external feed wood burner",
+     350
+    ],
+    [
+     "WiFi IPX5 with control panel",
+     795
+    ],
+    [
+     "Harvia Cilindro PC90XE, WiFi",
+     900
+    ],
+    [
+     "Harvia 20 Pro SL, external feed",
+     1100
+    ],
+    [
+     "Harvia M3 16.5kW wood",
+     1250
+    ],
+    [
+     "Harvia M3 24kW wood",
+     1450
+    ],
+    [
+     "Harvia Legend wood (price TBC)",
+     2189
+    ],
+    [
+     "HUUM HIVE Mini (price TBC)",
+     2206
+    ],
+    [
+     "Harvia Green Flame (price TBC)",
+     3995
+    ]
+   ]
+  },
+  {
+   "k": "heatx",
+   "t": "Heater extras",
+   "e": "♨️",
+   "o": [
+    [
+     "Auto run for WiFi heater",
+     500
+    ],
+    [
+     "Heated water tank for wood burner",
+     375
+    ]
+   ]
+  },
+  {
+   "k": "roof",
+   "t": "Roof",
+   "e": "🏠",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "Black hexagon shingles",
+     0
+    ],
+    [
+     "Grey shingles",
+     0
+    ],
+    [
+     "Red shingles",
+     0
+    ],
+    [
+     "Green shingles",
+     0
+    ],
+    [
+     "Wooden slates",
+     375
+    ]
+   ]
+  },
+  {
+   "k": "lip",
+   "t": "Roof edges",
+   "e": "📐",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "Rounded",
+     0
+    ],
+    [
+     "Straight premium",
+     50
+    ]
+   ]
+  },
+  {
+   "k": "finish",
+   "t": "Wood finish",
+   "e": "🎨",
+   "o": [
+    [
+     "Wood stain",
+     395
+    ],
+    [
+     "Paraffin oil",
+     275
+    ],
+    [
+     "Black painted base feet",
+     100
+    ]
+   ]
+  },
+  {
+   "k": "base",
+   "t": "What it sits on",
+   "e": "🧱",
+   "one": 1,
+   "req": 1,
+   "o": [
+    [
+     "Decide later",
+     0
+    ],
+    [
+     "Railway sleeper base and groundwork (TBC)",
+     450
+    ],
+    [
+     "Mobile trailer 3m",
+     6995
+    ],
+    [
+     "Mobile trailer 3.5m",
+     7495
+    ],
+    [
+     "Mobile trailer 4.2m",
+     7995
+    ],
+    [
+     "Mobile trailer 4.5m",
+     8495
+    ],
+    [
+     "Mobile trailer 5m",
+     8995
+    ],
+    [
+     "Mobile trailer 6m",
+     10495
+    ]
+   ]
+  },
+  {
+   "k": "light",
+   "t": "Lighting",
+   "e": "💡",
+   "o": [
+    [
+     "Under seat, warm white",
+     295
+    ],
+    [
+     "Under seat, colour changing, sauna",
+     325
+    ],
+    [
+     "Under seat, colour changing, changing room",
+     325
+    ],
+    [
+     "Behind backrest LEDs, warm white",
+     350
+    ],
+    [
+     "Behind backrest LEDs, coloured",
+     350
+    ],
+    [
+     "Harvia wall light",
+     150
+    ],
+    [
+     "Changing room, colour changing",
+     349
+    ],
+    [
+     "Changing room wall light",
+     149
+    ],
+    [
+     "Porch light, modern",
+     295
+    ],
+    [
+     "Porch light, standard",
+     195
+    ]
+   ]
+  },
+  {
+   "k": "side",
+   "t": "Side door with split changing room",
+   "e": "🚪",
+   "one": 1,
+   "o": [
+    [
+     "None",
+     0
+    ],
+    [
+     "1m",
+     1100
+    ],
+    [
+     "1.5m",
+     1100
+    ],
+    [
+     "2m",
+     1100
+    ]
+   ]
+  },
+  {
+   "k": "mid",
+   "t": "High end middle section",
+   "e": "🧩",
+   "one": 1,
+   "o": [
+    [
+     "None",
+     0
+    ],
+    [
+     "2m",
+     450
+    ],
+    [
+     "2.3m",
+     550
+    ]
+   ]
+  },
+  {
+   "k": "acc",
+   "t": "Accessories",
+   "e": "🪣",
+   "o": [
+    [
+     "Thermometer and hygrometer",
+     30
+    ],
+    [
+     "Bucket and ladle",
+     30
+    ],
+    [
+     "Headrest",
+     25
+    ],
+    [
+     "2 headrests",
+     50
+    ],
+    [
+     "Clothing hooks",
+     20
+    ],
+    [
+     "Sand timer",
+     15
+    ],
+    [
+     "Towel hanger",
+     20
+    ],
+    [
+     "2 towel hangers",
+     35
+    ],
+    [
+     "Fold up table",
+     195
+    ],
+    [
+     "Under seat storage",
+     150
+    ]
+   ]
+  },
+  {
+   "k": "more",
+   "t": "Add another build",
+   "e": "➕",
+   "o": [
+    [
+     "Single ice bath",
+     3995
+    ],
+    [
+     "Double ice bath",
+     5995
+    ],
+    [
+     "Hot tub",
+     5995
+    ],
+    [
+     "2 hot tubs",
+     11395
+    ],
+    [
+     "Barrel shower",
+     2495
+    ],
+    [
+     "Eco glamping pod",
+     7995
+    ]
+   ]
+  },
+  {
+   "k": "solar",
+   "t": "Solar",
+   "e": "☀️",
+   "o": [
+    [
+     "Rooftop solar, battery and wiring",
+     1995
+    ],
+    [
+     "Under seat charging sockets",
+     200
+    ],
+    [
+     "Full solar with ice bath chiller filter",
+     4995
+    ]
+   ]
+  },
+  {
+   "k": "extra",
+   "t": "Extras",
+   "e": "🪜",
+   "o": [
+    [
+     "Extra decking or counterweight",
+     595
+    ],
+    [
+     "Double side steps for ice bath",
+     295
+    ]
+   ]
+  },
+  {
+   "k": "deliv",
+   "t": "Delivery and installation",
+   "e": "🚚",
+   "one": 1,
+   "req": 1,
+   "del": 1,
+   "o": [
+    [
+     "Collection",
+     0
+    ],
+    [
+     "Fully assembled delivery, England and Wales",
+     495
+    ],
+    [
+     "Full build on site",
+     1250
+    ],
+    [
+     "Large build on site",
+     1500
+    ]
+   ]
+  },
+  {
+   "k": "delx",
+   "t": "Delivery extras",
+   "e": "🏗️",
+   "del": 1,
+   "o": [
+    [
+     "Crane",
+     1200
+    ],
+    [
+     "Ireland, Scotland or Isle of Wight",
+     700
+    ]
+   ]
+  }
+ ]
+}

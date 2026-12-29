@@ -1458,7 +1458,7 @@ async function showCustomer(){
    <button class="estbtn" type="button" id="aEst">📋 Build ${first}'s estimate here</button>
    <div class="acts"><button type="button" id="aNote">📝 Check and update notes</button><button type="button" id="aFollow">📅 Book a date for the office to follow up</button><button type="button" id="aBuild">🛠️ Play on the 3D configurator to see the product you're selling</button><button type="button" id="aHelp">🆘 Help</button></div>`;
   $("aCall").onclick=()=>act("/call",{contactId:c.id},"Sample data: your phone would ring, then you'd be put through to "+c.name.split(" ")[0]+".");
-  $("aNote").onclick=noteModal;$("aEst").onclick=()=>openView("estimate_builder_v3.html?"+new URLSearchParams({name:c.name||"",email:c.email||"",phone:c.phone||""}).toString(),"Estimate for "+c.name);$("aFollow").onclick=followModal;
+  $("aNote").onclick=noteModal;$("aEst").onclick=()=>openView("estimate_builder.html?"+new URLSearchParams({name:c.name||"",email:c.email||"",phone:c.phone||"",postcode:c.postcode||c.postalCode||"",contactId:c.id||""}).toString(),"Estimate for "+c.name);$("aFollow").onclick=followModal;
   $("aBuild").onclick=()=>window.open("configurator.html","_blank");
   $("aHelp").onclick=()=>openPanel({customer:c});
   const ao=$("aOffice");if(ao)ao.onclick=officeModal;
