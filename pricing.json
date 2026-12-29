@@ -727,98 +727,112 @@
         "label": "Barrel Sauna",
         "shape": "barrel",
         "configurable": true,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Made-to-order Thermowood barrel, 1.8 m to 6 m. Widths 2.0 m or 2.3 m."
       },
       {
         "id": "compact",
         "label": "Compact Barrel Sauna",
         "shape": "barrel",
         "configurable": true,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Compact barrel, fixed at about 1.8 m long and 2.0 m wide. No changing room."
       },
       {
         "id": "cube",
         "label": "Cube / Straight-Edge Sauna",
         "shape": "cube",
         "configurable": true,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Cube / straight-edge sauna. Choose a cube model. Confirm cube pricing with James if it differs from the estimator baseline."
       },
       {
         "id": "mobile",
         "label": "Mobile Sauna (on Trailer)",
         "shape": "barrel",
         "configurable": true,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Barrel fixed to an in-house galvanised trailer. A 6 m barrel cannot be mobile."
       },
       {
         "id": "instock",
         "label": "In-Stock Saunas",
         "shape": "fixed",
         "configurable": false,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Ready builds. Check with the office before promising one."
       },
       {
         "id": "hottub-instock",
         "label": "In-Stock Hot Tubs",
         "shape": "fixed",
         "configurable": false,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Ready at our unit now — wood-fired & hybrid acrylic tubs with full specs and live prices."
       },
       {
         "id": "hottub",
         "label": "Hot Tubs (Made to Order)",
         "shape": "fixed",
         "configurable": false,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "BSUK hot tubs only. Exact sizes, never rounded. VALE tubs are not in v1."
       },
       {
         "id": "plunge",
         "label": "Cold Plunges & Ice Baths",
         "shape": "fixed",
         "configurable": false,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Exact plunge sizes only. Sizes are never rounded."
       },
       {
         "id": "shower",
         "label": "Barrel Shower",
         "shape": "fixed",
         "configurable": false,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Matching Thermowood barrel shower."
       },
       {
         "id": "pod",
         "label": "Glamping Pods",
         "shape": "fixed",
         "configurable": false,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Hold and refer glamping projects to James after capturing the enquiry."
       },
       {
         "id": "hut",
         "label": "Shepherd Huts",
         "shape": "fixed",
         "configurable": false,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Price on request. Refer to James for a call back."
       },
       {
         "id": "camper",
         "label": "Barrel Camper",
         "shape": "fixed",
         "configurable": false,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Sleeping barrel, made to order. Price on request."
       },
       {
         "id": "garden",
         "label": "Garden Buildings",
         "shape": "fixed",
         "configurable": false,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Garden rooms, grill cabins, pavilions. Price on request."
       },
       {
         "id": "collections",
         "label": "Sauna & Spa Collections",
         "shape": "fixed",
         "configurable": false,
-        "brand": "bsuk"
+        "brand": "bsuk",
+        "blurb": "Curated multi-build pairings (Glan, Ager, Cawod, Copa, Lôn) planned as one build."
       }
     ],
     "barrelLengths": [
@@ -1187,7 +1201,8 @@
             "id": "facade",
             "label": "Full glass front (with glass door)",
             "price": 1100,
-            "price23": 1300
+            "price23": 1300,
+            "fullGlass": true
           },
           {
             "id": "unsure",
@@ -1311,31 +1326,33 @@
             "id": "facing",
             "label": "Facing benches (included)",
             "price": 0,
-            "barrelOnly": true
+            "barrelBench": true
           },
           {
             "id": "u-shape",
             "label": "U-shaped benches (side heater)",
             "price": 0,
-            "barrelOnly": true
+            "uShape": true,
+            "barrelBench": true
           },
           {
             "id": "three-way-straight",
             "label": "3-way straight benches with side heater (upgrade)",
             "price": 425,
-            "barrelOnly": true
+            "uShape": true,
+            "barrelBench": true
           },
           {
             "id": "straight",
             "label": "Straight bench (cube, included)",
             "price": 0,
-            "cubeOnly": true
+            "cubeBench": true
           },
           {
             "id": "l-shape",
             "label": "L-shaped bench (cube, included)",
             "price": 0,
-            "cubeOnly": true
+            "cubeBench": true
           },
           {
             "id": "unsure",
@@ -1423,16 +1440,16 @@
             "id": "infrared-hybrid",
             "label": "Infrared & electric hybrid",
             "price": null,
-            "priceOnRequest": true,
-            "electric": true
+            "hybrid": true,
+            "priceOnRequest": true
           },
           {
             "id": "wood-electric-hybrid",
             "label": "Wood & electric hybrid",
             "price": null,
-            "priceOnRequest": true,
+            "hybrid": true,
             "wood": true,
-            "electric": true
+            "priceOnRequest": true
           },
           {
             "id": "unsure",
