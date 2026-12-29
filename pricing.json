@@ -1,692 +1,3155 @@
 {
- "source": "Liam's Ecwid product 759321160. Prices are plus VAT. Length prices exclude the base; the builder adds base to each length.",
- "base": 435,
- "groups": [
-  {
-   "k": "type",
-   "t": "Home or business",
-   "e": "🏡",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "Residential",
-     0
-    ],
-    [
-     "Commercial",
-     0
-    ]
-   ]
-  },
-  {
-   "k": "len",
-   "t": "Length",
-   "e": "📏",
-   "one": 1,
-   "req": 1,
-   "hint": "Prices shown are the build price",
-   "o": [
-    [
-     "1.8m",
-     5250
-    ],
-    [
-     "2.5m",
-     7995
-    ],
-    [
-     "3.2m",
-     8795
-    ],
-    [
-     "3.6m",
-     10250
-    ],
-    [
-     "4.2m",
-     10995
-    ],
-    [
-     "4.6m",
-     11795
-    ],
-    [
-     "5m",
-     12745
-    ],
-    [
-     "6m",
-     13495
-    ]
-   ]
-  },
-  {
-   "k": "timber",
-   "t": "Timber",
-   "e": "🪵",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "Thermowood, heat treated",
-     0
-    ],
-    [
-     "Pinewood",
-     0
-    ]
-   ]
-  },
-  {
-   "k": "size",
-   "t": "Barrel size",
-   "e": "⭕",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "2m x 2m",
-     0
-    ],
-    [
-     "2.3m x 2.3m, wider seats",
-     725
-    ],
-    [
-     "Large 2.3m, wider seats",
-     995
-    ],
-    [
-     "Large 2.3m, wider bench design",
-     1100
-    ]
-   ]
-  },
-  {
-   "k": "rear",
-   "t": "Back window",
-   "e": "🪟",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "Full wood wall",
-     0
-    ],
-    [
-     "2 vertical double glazed windows",
-     325
-    ],
-    [
-     "Half glass, 2m",
-     550
-    ],
-    [
-     "Half glass, 2.3m",
-     645
-    ],
-    [
-     "Half glass cover, 2m",
-     725
-    ],
-    [
-     "Half glass cover, 2.3m",
-     900
-    ],
-    [
-     "Flat glass, 2m",
-     995
-    ],
-    [
-     "Flat glass, 2.3m",
-     1200
-    ],
-    [
-     "Panoramic globe, tinted",
-     2795
-    ],
-    [
-     "Panoramic globe, blackout",
-     2995
-    ]
-   ]
-  },
-  {
-   "k": "front",
-   "t": "Front windows",
-   "e": "✨",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "No windows",
-     0
-    ],
-    [
-     "1 centre window",
-     70
-    ],
-    [
-     "2 front side windows",
-     325
-    ],
-    [
-     "3 windows, door and both sides",
-     395
-    ],
-    [
-     "Full glass facade, 2m",
-     1100
-    ],
-    [
-     "Full glass facade, 2.3m",
-     1300
-    ]
-   ]
-  },
-  {
-   "k": "door",
-   "t": "Front door",
-   "e": "🚪",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "Classic, tinted window, lock and key",
-     0
-    ],
-    [
-     "Zenview Spa",
-     195
-    ],
-    [
-     "Zenview Secure",
-     249
-    ]
-   ]
-  },
-  {
-   "k": "porch",
-   "t": "Porch",
-   "e": "🪑",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "Flush, no porch",
-     0
-    ],
-    [
-     "0.6m porch",
-     425
-    ],
-    [
-     "0.6m porch with arm rests",
-     495
-    ]
-   ]
-  },
-  {
-   "k": "inside",
-   "t": "Inside layout",
-   "e": "🧖",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "All sauna space",
-     0
-    ],
-    [
-     "1m changing room and extra door",
-     725
-    ],
-    [
-     "1.5m changing room and extra door",
-     725
-    ]
-   ]
-  },
-  {
-   "k": "bench",
-   "t": "Benches",
-   "e": "🛋️",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "2 side benches, central heater",
-     0
-    ],
-    [
-     "U-shape, curved globe bench",
-     0
-    ],
-    [
-     "3-way straight benches, side heater",
-     425
-    ]
-   ]
-  },
-  {
-   "k": "heater",
-   "t": "Heater",
-   "e": "🔥",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "Harvia KIP90 4.5kW, stainless",
-     0
-    ],
-    [
-     "Harvia KIP90 4.5kW, black",
-     0
-    ],
-    [
-     "Narvi external feed wood burner",
-     350
-    ],
-    [
-     "WiFi IPX5 with control panel",
-     795
-    ],
-    [
-     "Harvia Cilindro PC90XE, WiFi",
-     900
-    ],
-    [
-     "Harvia 20 Pro SL, external feed",
-     1100
-    ],
-    [
-     "Harvia M3 16.5kW wood",
-     1250
-    ],
-    [
-     "Harvia M3 24kW wood",
-     1450
-    ],
-    [
-     "Harvia Legend wood (price TBC)",
-     2189
-    ],
-    [
-     "HUUM HIVE Mini (price TBC)",
-     2206
-    ],
-    [
-     "Harvia Green Flame (price TBC)",
-     3995
-    ]
-   ]
-  },
-  {
-   "k": "heatx",
-   "t": "Heater extras",
-   "e": "♨️",
-   "o": [
-    [
-     "Auto run for WiFi heater",
-     500
-    ],
-    [
-     "Heated water tank for wood burner",
-     375
-    ]
-   ]
-  },
-  {
-   "k": "roof",
-   "t": "Roof",
-   "e": "🏠",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "Black hexagon shingles",
-     0
-    ],
-    [
-     "Grey shingles",
-     0
-    ],
-    [
-     "Red shingles",
-     0
-    ],
-    [
-     "Green shingles",
-     0
-    ],
-    [
-     "Wooden slates",
-     375
-    ]
-   ]
-  },
-  {
-   "k": "lip",
-   "t": "Roof edges",
-   "e": "📐",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "Rounded",
-     0
-    ],
-    [
-     "Straight premium",
-     50
-    ]
-   ]
-  },
-  {
-   "k": "finish",
-   "t": "Wood finish",
-   "e": "🎨",
-   "o": [
-    [
-     "Wood stain",
-     395
-    ],
-    [
-     "Paraffin oil",
-     275
-    ],
-    [
-     "Black painted base feet",
-     100
-    ]
-   ]
-  },
-  {
-   "k": "base",
-   "t": "What it sits on",
-   "e": "🧱",
-   "one": 1,
-   "req": 1,
-   "o": [
-    [
-     "Decide later",
-     0
-    ],
-    [
-     "Railway sleeper base and groundwork (TBC)",
-     450
-    ],
-    [
-     "Mobile trailer 3m",
-     6995
-    ],
-    [
-     "Mobile trailer 3.5m",
-     7495
-    ],
-    [
-     "Mobile trailer 4.2m",
-     7995
-    ],
-    [
-     "Mobile trailer 4.5m",
-     8495
-    ],
-    [
-     "Mobile trailer 5m",
-     8995
-    ],
-    [
-     "Mobile trailer 6m",
-     10495
-    ]
-   ]
-  },
-  {
-   "k": "light",
-   "t": "Lighting",
-   "e": "💡",
-   "o": [
-    [
-     "Under seat, warm white",
-     295
-    ],
-    [
-     "Under seat, colour changing, sauna",
-     325
-    ],
-    [
-     "Under seat, colour changing, changing room",
-     325
-    ],
-    [
-     "Behind backrest LEDs, warm white",
-     350
-    ],
-    [
-     "Behind backrest LEDs, coloured",
-     350
-    ],
-    [
-     "Harvia wall light",
-     150
-    ],
-    [
-     "Changing room, colour changing",
-     349
-    ],
-    [
-     "Changing room wall light",
-     149
-    ],
-    [
-     "Porch light, modern",
-     295
-    ],
-    [
-     "Porch light, standard",
-     195
-    ]
-   ]
-  },
-  {
-   "k": "side",
-   "t": "Side door with split changing room",
-   "e": "🚪",
-   "one": 1,
-   "o": [
-    [
-     "None",
-     0
-    ],
-    [
-     "1m",
-     1100
-    ],
-    [
-     "1.5m",
-     1100
-    ],
-    [
-     "2m",
-     1100
-    ]
-   ]
-  },
-  {
-   "k": "mid",
-   "t": "High end middle section",
-   "e": "🧩",
-   "one": 1,
-   "o": [
-    [
-     "None",
-     0
-    ],
-    [
-     "2m",
-     450
-    ],
-    [
-     "2.3m",
-     550
-    ]
-   ]
-  },
-  {
-   "k": "acc",
-   "t": "Accessories",
-   "e": "🪣",
-   "o": [
-    [
-     "Thermometer and hygrometer",
-     30
-    ],
-    [
-     "Bucket and ladle",
-     30
-    ],
-    [
-     "Headrest",
-     25
-    ],
-    [
-     "2 headrests",
-     50
-    ],
-    [
-     "Clothing hooks",
-     20
-    ],
-    [
-     "Sand timer",
-     15
-    ],
-    [
-     "Towel hanger",
-     20
-    ],
-    [
-     "2 towel hangers",
-     35
-    ],
-    [
-     "Fold up table",
-     195
-    ],
-    [
-     "Under seat storage",
-     150
-    ]
-   ]
-  },
-  {
-   "k": "more",
-   "t": "Add another build",
-   "e": "➕",
-   "o": [
-    [
-     "Single ice bath",
-     3995
-    ],
-    [
-     "Double ice bath",
-     5995
-    ],
-    [
-     "Hot tub",
-     5995
-    ],
-    [
-     "2 hot tubs",
-     11395
-    ],
-    [
-     "Barrel shower",
-     2495
-    ],
-    [
-     "Eco glamping pod",
-     7995
-    ]
-   ]
-  },
-  {
-   "k": "solar",
-   "t": "Solar",
-   "e": "☀️",
-   "o": [
-    [
-     "Rooftop solar, battery and wiring",
-     1995
-    ],
-    [
-     "Under seat charging sockets",
-     200
-    ],
-    [
-     "Full solar with ice bath chiller filter",
-     4995
-    ]
-   ]
-  },
-  {
-   "k": "extra",
-   "t": "Extras",
-   "e": "🪜",
-   "o": [
-    [
-     "Extra decking or counterweight",
-     595
-    ],
-    [
-     "Double side steps for ice bath",
-     295
-    ]
-   ]
-  },
-  {
-   "k": "deliv",
-   "t": "Delivery and installation",
-   "e": "🚚",
-   "one": 1,
-   "req": 1,
-   "del": 1,
-   "o": [
-    [
-     "Collection",
-     0
-    ],
-    [
-     "Fully assembled delivery, England and Wales",
-     495
-    ],
-    [
-     "Full build on site",
-     1250
-    ],
-    [
-     "Large build on site",
-     1500
-    ]
-   ]
-  },
-  {
-   "k": "delx",
-   "t": "Delivery extras",
-   "e": "🏗️",
-   "del": 1,
-   "o": [
-    [
-     "Crane",
-     1200
-    ],
-    [
-     "Ireland, Scotland or Isle of Wight",
-     700
-    ]
-   ]
+  "version": 2,
+  "updatedAt": "2026-12-29",
+  "source": "Unified Barrel Sauna UK catalog & pricing (single source of truth for Sales Hub PWA and team/estimate_builder.html). Prices are ex VAT (+20% VAT). Barrel length prices exclude the £435 Ecwid base in `groups` (builder adds `base`); `catalog.barrelLengths` stores the full base+length price ex VAT.",
+  "base": 435,
+  "groups": [
+    {
+      "k": "type",
+      "t": "Home or business",
+      "e": "🏡",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "Residential",
+          0
+        ],
+        [
+          "Commercial",
+          0
+        ]
+      ]
+    },
+    {
+      "k": "len",
+      "t": "Length",
+      "e": "📏",
+      "one": 1,
+      "req": 1,
+      "hint": "Prices shown are the build price",
+      "o": [
+        [
+          "1.8m",
+          5250
+        ],
+        [
+          "2.5m",
+          7995
+        ],
+        [
+          "3.2m",
+          8795
+        ],
+        [
+          "3.6m",
+          10250
+        ],
+        [
+          "4.2m",
+          10995
+        ],
+        [
+          "4.6m",
+          11795
+        ],
+        [
+          "5m",
+          12745
+        ],
+        [
+          "6m",
+          13495
+        ]
+      ]
+    },
+    {
+      "k": "timber",
+      "t": "Timber",
+      "e": "🪵",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "Thermowood, heat treated (200°C)",
+          0
+        ]
+      ]
+    },
+    {
+      "k": "size",
+      "t": "Barrel size",
+      "e": "⭕",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "2m x 2m",
+          0
+        ],
+        [
+          "2.3m x 2.3m, wider seats",
+          725
+        ],
+        [
+          "Large 2.3m, wider seats",
+          995
+        ],
+        [
+          "Large 2.3m, wider bench design",
+          1100
+        ]
+      ]
+    },
+    {
+      "k": "rear",
+      "t": "Back window",
+      "e": "🪟",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "Full wood wall",
+          0
+        ],
+        [
+          "2 vertical double glazed windows",
+          325
+        ],
+        [
+          "Half glass, 2m",
+          550
+        ],
+        [
+          "Half glass, 2.3m",
+          645
+        ],
+        [
+          "Half glass cover, 2m",
+          725
+        ],
+        [
+          "Half glass cover, 2.3m",
+          900
+        ],
+        [
+          "Flat glass, 2m",
+          995
+        ],
+        [
+          "Flat glass, 2.3m",
+          1200
+        ],
+        [
+          "Panoramic globe, tinted",
+          2795
+        ],
+        [
+          "Panoramic globe, blackout",
+          2995
+        ]
+      ]
+    },
+    {
+      "k": "front",
+      "t": "Front windows",
+      "e": "✨",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "No windows",
+          0
+        ],
+        [
+          "1 centre window",
+          70
+        ],
+        [
+          "2 front side windows",
+          325
+        ],
+        [
+          "3 windows, door and both sides",
+          395
+        ],
+        [
+          "Full glass facade, 2m",
+          1100
+        ],
+        [
+          "Full glass facade, 2.3m",
+          1300
+        ]
+      ]
+    },
+    {
+      "k": "door",
+      "t": "Front door",
+      "e": "🚪",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "Classic, tinted window, lock and key",
+          0
+        ],
+        [
+          "Zenview Spa",
+          195
+        ],
+        [
+          "Zenview Secure",
+          249
+        ]
+      ]
+    },
+    {
+      "k": "porch",
+      "t": "Porch",
+      "e": "🪑",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "Flush, no porch",
+          0
+        ],
+        [
+          "0.6m porch",
+          425
+        ],
+        [
+          "0.6m porch with arm rests",
+          495
+        ]
+      ]
+    },
+    {
+      "k": "inside",
+      "t": "Inside layout",
+      "e": "🧖",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "All sauna space",
+          0
+        ],
+        [
+          "1m changing room and extra door",
+          725
+        ],
+        [
+          "1.5m changing room and extra door",
+          725
+        ]
+      ]
+    },
+    {
+      "k": "bench",
+      "t": "Benches",
+      "e": "🛋️",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "2 side benches, central heater",
+          0
+        ],
+        [
+          "U-shape, curved globe bench",
+          0
+        ],
+        [
+          "3-way straight benches, side heater",
+          425
+        ]
+      ]
+    },
+    {
+      "k": "heater",
+      "t": "Heater",
+      "e": "🔥",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "Electric heater, wall-mounted (included)",
+          0
+        ],
+        [
+          "Electric heater with Wi-Fi app control",
+          795
+        ],
+        [
+          "Premium standing electric heater with Wi-Fi & digital panel",
+          900
+        ],
+        [
+          "High-stone electric sauna heater (150 kg stones)",
+          2206
+        ],
+        [
+          "Wood-burning stove, 16.5 kW inside feed (chimney & shields included)",
+          1250
+        ],
+        [
+          "Wood-burning stove, 24 kW inside feed (chimney & shields included)",
+          1450
+        ],
+        [
+          "Wood-burning stove, outside feed (back wall only)",
+          1100
+        ],
+        [
+          "Wood-burning stove, compact outside feed (back wall only)",
+          350
+        ],
+        [
+          "High-output wood-burning stove, inside feed",
+          2189
+        ],
+        [
+          "Low-emission wood-burning stove, inside feed",
+          3995
+        ]
+      ]
+    },
+    {
+      "k": "heatx",
+      "t": "Heater extras",
+      "e": "♨️",
+      "o": [
+        [
+          "Auto run for WiFi heater",
+          500
+        ],
+        [
+          "Heated water tank for wood burner",
+          375
+        ]
+      ]
+    },
+    {
+      "k": "roof",
+      "t": "Roof",
+      "e": "🏠",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "Black hexagon shingles",
+          0
+        ],
+        [
+          "Grey shingles",
+          0
+        ],
+        [
+          "Red shingles",
+          0
+        ],
+        [
+          "Green shingles",
+          0
+        ],
+        [
+          "Wooden slates",
+          375
+        ]
+      ]
+    },
+    {
+      "k": "lip",
+      "t": "Roof edges",
+      "e": "📐",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "Rounded",
+          0
+        ],
+        [
+          "Straight premium",
+          50
+        ]
+      ]
+    },
+    {
+      "k": "finish",
+      "t": "Wood finish",
+      "e": "🎨",
+      "o": [
+        [
+          "Wood stain",
+          395
+        ],
+        [
+          "Paraffin oil",
+          275
+        ],
+        [
+          "Black painted base feet",
+          100
+        ]
+      ]
+    },
+    {
+      "k": "base",
+      "t": "What it sits on",
+      "e": "🧱",
+      "one": 1,
+      "req": 1,
+      "o": [
+        [
+          "Decide later",
+          0
+        ],
+        [
+          "Railway sleeper base and groundwork (TBC)",
+          450
+        ],
+        [
+          "Mobile trailer 3m",
+          6995
+        ],
+        [
+          "Mobile trailer 3.5m",
+          7495
+        ],
+        [
+          "Mobile trailer 4.2m",
+          7995
+        ],
+        [
+          "Mobile trailer 4.5m",
+          8495
+        ],
+        [
+          "Mobile trailer 5m",
+          8995
+        ],
+        [
+          "Mobile trailer 6m",
+          10495
+        ]
+      ]
+    },
+    {
+      "k": "light",
+      "t": "Lighting",
+      "e": "💡",
+      "o": [
+        [
+          "Under seat, warm white",
+          295
+        ],
+        [
+          "Under seat, colour changing, sauna",
+          325
+        ],
+        [
+          "Under seat, colour changing, changing room",
+          325
+        ],
+        [
+          "Behind backrest LEDs, warm white",
+          350
+        ],
+        [
+          "Behind backrest LEDs, coloured",
+          350
+        ],
+        [
+          "Harvia wall light",
+          150
+        ],
+        [
+          "Changing room, colour changing",
+          349
+        ],
+        [
+          "Changing room wall light",
+          149
+        ],
+        [
+          "Porch light, modern",
+          295
+        ],
+        [
+          "Porch light, standard",
+          195
+        ]
+      ]
+    },
+    {
+      "k": "side",
+      "t": "Side door with split changing room",
+      "e": "🚪",
+      "one": 1,
+      "o": [
+        [
+          "None",
+          0
+        ],
+        [
+          "1m",
+          1100
+        ],
+        [
+          "1.5m",
+          1100
+        ],
+        [
+          "2m",
+          1100
+        ]
+      ]
+    },
+    {
+      "k": "mid",
+      "t": "High end middle section",
+      "e": "🧩",
+      "one": 1,
+      "o": [
+        [
+          "None",
+          0
+        ],
+        [
+          "2m",
+          450
+        ],
+        [
+          "2.3m",
+          550
+        ]
+      ]
+    },
+    {
+      "k": "acc",
+      "t": "Accessories",
+      "e": "🪣",
+      "o": [
+        [
+          "Thermometer and hygrometer",
+          30
+        ],
+        [
+          "Bucket and ladle",
+          30
+        ],
+        [
+          "Headrest",
+          25
+        ],
+        [
+          "2 headrests",
+          50
+        ],
+        [
+          "Clothing hooks",
+          20
+        ],
+        [
+          "Sand timer",
+          15
+        ],
+        [
+          "Towel hanger",
+          20
+        ],
+        [
+          "2 towel hangers",
+          35
+        ],
+        [
+          "Fold up table",
+          195
+        ],
+        [
+          "Under seat storage",
+          150
+        ]
+      ]
+    },
+    {
+      "k": "more",
+      "t": "Add another build",
+      "e": "➕",
+      "o": [
+        [
+          "Single ice bath",
+          3995
+        ],
+        [
+          "Double ice bath",
+          5995
+        ],
+        [
+          "Hot tub",
+          5995
+        ],
+        [
+          "2 hot tubs",
+          11395
+        ],
+        [
+          "Barrel shower",
+          2495
+        ],
+        [
+          "Eco glamping pod",
+          7995
+        ]
+      ]
+    },
+    {
+      "k": "solar",
+      "t": "Solar",
+      "e": "☀️",
+      "o": [
+        [
+          "Rooftop solar, battery and wiring",
+          1995
+        ],
+        [
+          "Under seat charging sockets",
+          200
+        ],
+        [
+          "Full solar with ice bath chiller filter",
+          4995
+        ]
+      ]
+    },
+    {
+      "k": "extra",
+      "t": "Extras",
+      "e": "🪜",
+      "o": [
+        [
+          "Extra decking or counterweight",
+          595
+        ],
+        [
+          "Double side steps for ice bath",
+          295
+        ]
+      ]
+    },
+    {
+      "k": "deliv",
+      "t": "Delivery and installation",
+      "e": "🚚",
+      "one": 1,
+      "req": 1,
+      "del": 1,
+      "o": [
+        [
+          "Collection",
+          0
+        ],
+        [
+          "Fully assembled delivery, England and Wales",
+          495
+        ],
+        [
+          "Full build on site",
+          1250
+        ],
+        [
+          "Large build on site",
+          1500
+        ]
+      ]
+    },
+    {
+      "k": "delx",
+      "t": "Delivery extras",
+      "e": "🏗️",
+      "del": 1,
+      "o": [
+        [
+          "Crane",
+          1200
+        ],
+        [
+          "Ireland, Scotland or Isle of Wight",
+          700
+        ]
+      ]
+    }
+  ],
+  "catalog": {
+    "version": 2,
+    "currency": "GBP",
+    "vatRate": 0.2,
+    "depositGbp": 500,
+    "scotlandIrelandIowAddonGbp": 700,
+    "mobileTrailerMaxKg": 2700,
+    "brands": {
+      "bsuk": {
+        "id": "bsuk",
+        "name": "Barrel Sauna UK",
+        "enabled": true,
+        "site": "https://www.barrelsaunauk.com",
+        "shopInternal": "https://barrelsaunauk.shop",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "instock",
+          "mobile",
+          "plunge",
+          "hottub",
+          "shower",
+          "pod",
+          "hut",
+          "camper",
+          "garden"
+        ]
+      },
+      "vale": {
+        "id": "vale",
+        "name": "VALE Wellness Tubs",
+        "enabled": false,
+        "site": "https://valetubs.co.uk",
+        "note": "On hold for v1. Plug products into this brand slot later without changing the estimator structure.",
+        "families": []
+      }
+    },
+    "families": [
+      {
+        "id": "barrel",
+        "label": "Barrel Sauna",
+        "shape": "barrel",
+        "configurable": true,
+        "brand": "bsuk"
+      },
+      {
+        "id": "compact",
+        "label": "Compact Barrel Sauna",
+        "shape": "barrel",
+        "configurable": true,
+        "brand": "bsuk"
+      },
+      {
+        "id": "cube",
+        "label": "Cube / Straight-Edge Sauna",
+        "shape": "cube",
+        "configurable": true,
+        "brand": "bsuk"
+      },
+      {
+        "id": "mobile",
+        "label": "Mobile Sauna (on Trailer)",
+        "shape": "barrel",
+        "configurable": true,
+        "brand": "bsuk"
+      },
+      {
+        "id": "instock",
+        "label": "In-Stock Saunas",
+        "shape": "fixed",
+        "configurable": false,
+        "brand": "bsuk"
+      },
+      {
+        "id": "hottub-instock",
+        "label": "In-Stock Hot Tubs",
+        "shape": "fixed",
+        "configurable": false,
+        "brand": "bsuk"
+      },
+      {
+        "id": "hottub",
+        "label": "Hot Tubs (Made to Order)",
+        "shape": "fixed",
+        "configurable": false,
+        "brand": "bsuk"
+      },
+      {
+        "id": "plunge",
+        "label": "Cold Plunges & Ice Baths",
+        "shape": "fixed",
+        "configurable": false,
+        "brand": "bsuk"
+      },
+      {
+        "id": "shower",
+        "label": "Barrel Shower",
+        "shape": "fixed",
+        "configurable": false,
+        "brand": "bsuk"
+      },
+      {
+        "id": "pod",
+        "label": "Glamping Pods",
+        "shape": "fixed",
+        "configurable": false,
+        "brand": "bsuk"
+      },
+      {
+        "id": "hut",
+        "label": "Shepherd Huts",
+        "shape": "fixed",
+        "configurable": false,
+        "brand": "bsuk"
+      },
+      {
+        "id": "camper",
+        "label": "Barrel Camper",
+        "shape": "fixed",
+        "configurable": false,
+        "brand": "bsuk"
+      },
+      {
+        "id": "garden",
+        "label": "Garden Buildings",
+        "shape": "fixed",
+        "configurable": false,
+        "brand": "bsuk"
+      },
+      {
+        "id": "collections",
+        "label": "Sauna & Spa Collections",
+        "shape": "fixed",
+        "configurable": false,
+        "brand": "bsuk"
+      }
+    ],
+    "barrelLengths": [
+      {
+        "id": "1.8",
+        "label": "1.8m",
+        "price": 5685,
+        "planningKg": 700,
+        "compact": true,
+        "note": "For a set-size small sauna, choose Compact barrel.",
+        "lengthDelta": 5250,
+        "cannotMobile": false
+      },
+      {
+        "id": "2.5",
+        "label": "2.5m",
+        "price": 8430,
+        "planningKg": 950,
+        "lengthDelta": 7995,
+        "cannotMobile": false
+      },
+      {
+        "id": "3.2",
+        "label": "3.2m",
+        "price": 9230,
+        "planningKg": 1200,
+        "lengthDelta": 8795,
+        "cannotMobile": false
+      },
+      {
+        "id": "3.6",
+        "label": "3.6m",
+        "price": 10685,
+        "planningKg": 1400,
+        "lengthDelta": 10250,
+        "cannotMobile": false
+      },
+      {
+        "id": "4.2",
+        "label": "4.2m",
+        "price": 11430,
+        "planningKg": 1700,
+        "lengthDelta": 10995,
+        "cannotMobile": false
+      },
+      {
+        "id": "4.6",
+        "label": "4.6m",
+        "price": 12230,
+        "planningKg": 1950,
+        "lengthDelta": 11795,
+        "cannotMobile": false
+      },
+      {
+        "id": "5",
+        "label": "5m",
+        "price": 13180,
+        "planningKg": 2100,
+        "lengthDelta": 12745,
+        "cannotMobile": false
+      },
+      {
+        "id": "6",
+        "label": "6m",
+        "price": 13930,
+        "planningKg": 3000,
+        "cannotMobile": true,
+        "lengthDelta": 13495
+      }
+    ],
+    "cubeLengths": [
+      {
+        "id": "mini",
+        "label": "Cube Mini 1.5 x 1.6 m",
+        "price": null,
+        "planningKg": 600,
+        "electricOnly": true,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": false,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "2.3",
+        "label": "Cube 2.3 x 2.3 m",
+        "price": null,
+        "planningKg": 1100,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": false,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "2.4",
+        "label": "Cube 2.4 x 2.4 m",
+        "price": null,
+        "planningKg": 1150,
+        "outsideFeed": true,
+        "changingRoom": false,
+        "assembledOnly": false,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "3.0",
+        "label": "Cube 3.0 x 2.3 m",
+        "price": null,
+        "planningKg": 1300,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": false,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "3.0-cr",
+        "label": "Cube 3.0 x 2.3 m with changing room",
+        "price": null,
+        "planningKg": 1450,
+        "outsideFeed": true,
+        "changingRoom": true,
+        "assembledOnly": false,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "3.3-terrace",
+        "label": "Cube 2.3 x 3.3 m with terrace",
+        "price": null,
+        "planningKg": 1600,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": true,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "3.4-cr",
+        "label": "Cube 2.3 x 3.4 m with changing room",
+        "price": null,
+        "planningKg": 1650,
+        "outsideFeed": false,
+        "changingRoom": true,
+        "assembledOnly": true,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "4.4",
+        "label": "Cube 2.3 x 4.4 m",
+        "price": null,
+        "planningKg": 2050,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": true,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "5.4-terrace",
+        "label": "Cube 2.3 x 5.4 m with terrace",
+        "price": null,
+        "planningKg": 2400,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": true,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "5.9",
+        "label": "Cube 2.3 x 5.9 m",
+        "price": null,
+        "planningKg": 2800,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": true,
+        "cannotMobile": true,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      }
+    ],
+    "optionGroups": [
+      {
+        "id": "buildType",
+        "label": "Build type",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "residential",
+            "label": "Residential",
+            "price": 0
+          },
+          {
+            "id": "commercial",
+            "label": "Commercial",
+            "price": 0
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "timber",
+        "label": "Timber",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "thermowood",
+            "label": "Treated Thermowood (heat dried at 200C)",
+            "price": 0
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "diameter",
+        "label": "Barrel height x width",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "2m",
+            "label": "2.0 m x 2.0 m (standard)",
+            "price": 0,
+            "width": "2.0"
+          },
+          {
+            "id": "2.3-seats",
+            "label": "2.3 m x 2.3 m + wider seats",
+            "price": 725,
+            "width": "2.3"
+          },
+          {
+            "id": "2.3-large",
+            "label": "Large sauna 2.3 m x 2.3 m + wider seats",
+            "price": 995,
+            "width": "2.3"
+          },
+          {
+            "id": "2.3-bench",
+            "label": "Large sauna 2.3 m x 2.3 m + wider bench design",
+            "price": 1100,
+            "width": "2.3"
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "rearWindow",
+        "label": "Back wall",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "half-moon",
+            "label": "Half-moon",
+            "price": 550,
+            "price23": 645,
+            "halfMoon": true,
+            "allowsExternalFeed": true
+          },
+          {
+            "id": "flat-glass",
+            "label": "Flat",
+            "price": 995,
+            "price23": 1200,
+            "flat": true,
+            "allowsExternalFeed": false
+          },
+          {
+            "id": "globe-clear",
+            "label": "Clear globe",
+            "price": null,
+            "globe": true,
+            "allowsExternalFeed": false,
+            "priceOnRequest": true
+          },
+          {
+            "id": "globe-tint",
+            "label": "Tinted globe",
+            "price": 2795,
+            "globe": true,
+            "allowsExternalFeed": false
+          },
+          {
+            "id": "globe-blackout",
+            "label": "Blackout globe",
+            "price": 2995,
+            "globe": true,
+            "allowsExternalFeed": false
+          },
+          {
+            "id": "sleek",
+            "label": "Two windows",
+            "price": 325,
+            "allowsExternalFeed": true
+          },
+          {
+            "id": "wood",
+            "label": "Full wood back wall (included)",
+            "price": 0,
+            "allowsExternalFeed": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "entranceWindows",
+        "label": "Front",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "none",
+            "label": "Full wood front (no windows)",
+            "price": 0
+          },
+          {
+            "id": "front-1",
+            "label": "1 vertical window in centre of door",
+            "price": 70
+          },
+          {
+            "id": "front-2",
+            "label": "2 vertical double-glazed windows (front sides)",
+            "price": 325
+          },
+          {
+            "id": "front-3",
+            "label": "3 vertical double-glazed windows (door + both sides)",
+            "price": 395
+          },
+          {
+            "id": "facade",
+            "label": "Full glass front (with glass door)",
+            "price": 1100,
+            "price23": 1300
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "frontDoor",
+        "label": "Front door",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "classic",
+            "label": "Standard wooden door (included)",
+            "price": 0,
+            "wooden": true
+          },
+          {
+            "id": "zenview",
+            "label": "Tempered tinted glass door",
+            "price": 195,
+            "glass": true
+          },
+          {
+            "id": "zenview-secure",
+            "label": "Wood-framed glass door with lock",
+            "price": 249,
+            "glass": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "entrance",
+        "label": "Entrance layout",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "porch",
+            "label": "Porch, covered, with a seat either side",
+            "price": 425,
+            "porch": true
+          },
+          {
+            "id": "flush",
+            "label": "Flush entrance, door in the end wall (included)",
+            "price": 0
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "internal",
+        "label": "Changing room extras and interior",
+        "type": "multi",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "storage",
+            "label": "Under-seat storage",
+            "price": 150,
+            "needsChangingRoom": true,
+            "barrelOnly": true
+          },
+          {
+            "id": "towel-4",
+            "label": "Towel hooks, 4",
+            "price": 20
+          },
+          {
+            "id": "towel-2x",
+            "label": "2 x towel hooks",
+            "price": 35
+          },
+          {
+            "id": "table",
+            "label": "Fold-up table",
+            "price": 195,
+            "needsChangingRoom": true,
+            "barrelOnly": true
+          }
+        ]
+      },
+      {
+        "id": "benches",
+        "label": "Bench layout",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "facing",
+            "label": "Facing benches (included)",
+            "price": 0,
+            "barrelOnly": true
+          },
+          {
+            "id": "u-shape",
+            "label": "U-shaped benches (side heater)",
+            "price": 0,
+            "barrelOnly": true
+          },
+          {
+            "id": "three-way-straight",
+            "label": "3-way straight benches with side heater (upgrade)",
+            "price": 425,
+            "barrelOnly": true
+          },
+          {
+            "id": "straight",
+            "label": "Straight bench (cube, included)",
+            "price": 0,
+            "cubeOnly": true
+          },
+          {
+            "id": "l-shape",
+            "label": "L-shaped bench (cube, included)",
+            "price": 0,
+            "cubeOnly": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "heater",
+        "label": "Heater",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "electric",
+            "label": "Electric heater, wall-mounted (included)",
+            "price": 0,
+            "electric": true
+          },
+          {
+            "id": "electric-wifi",
+            "label": "Electric heater with Wi-Fi app control",
+            "price": 795,
+            "electric": true,
+            "wifi": true
+          },
+          {
+            "id": "electric-wifi-standing",
+            "label": "Premium standing electric heater with Wi-Fi & digital panel",
+            "price": 900,
+            "electric": true,
+            "wifi": true
+          },
+          {
+            "id": "electric-highstone",
+            "label": "High-stone electric sauna heater (150 kg stones)",
+            "price": 2206,
+            "electric": true
+          },
+          {
+            "id": "wood-inside",
+            "label": "Wood-burning stove, 16.5 kW inside feed (chimney & shields included)",
+            "price": 1250,
+            "wood": true
+          },
+          {
+            "id": "wood-inside-24",
+            "label": "Wood-burning stove, 24 kW inside feed (chimney & shields included)",
+            "price": 1450,
+            "wood": true
+          },
+          {
+            "id": "wood-outside",
+            "label": "Wood-burning stove, outside feed (back wall only)",
+            "price": 1100,
+            "wood": true,
+            "externalFeed": true
+          },
+          {
+            "id": "wood-outside-alt",
+            "label": "Wood-burning stove, compact outside feed (back wall only)",
+            "price": 350,
+            "wood": true,
+            "externalFeed": true
+          },
+          {
+            "id": "wood-premium",
+            "label": "High-output wood-burning stove, inside feed (chimney & shields included)",
+            "price": 2189,
+            "wood": true
+          },
+          {
+            "id": "wood-eco",
+            "label": "Low-emission wood-burning stove, inside feed (chimney & shields included)",
+            "price": 3995,
+            "wood": true
+          },
+          {
+            "id": "infrared-hybrid",
+            "label": "Infrared & electric hybrid",
+            "price": null,
+            "priceOnRequest": true,
+            "electric": true
+          },
+          {
+            "id": "wood-electric-hybrid",
+            "label": "Wood & electric hybrid",
+            "price": null,
+            "priceOnRequest": true,
+            "wood": true,
+            "electric": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "heaterAddons",
+        "label": "Heater add-ons",
+        "type": "multi",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "timer",
+            "label": "Auto-run timer and safety switch",
+            "price": 500,
+            "wifiOnly": true
+          },
+          {
+            "id": "water-tank",
+            "label": "Hot water tank on the stove",
+            "price": 375,
+            "woodOnly": true
+          },
+          {
+            "id": "plug-socket",
+            "label": "Plug-in socket for the heater, caravan-style",
+            "price": 0,
+            "electricOnly": true
+          }
+        ]
+      },
+      {
+        "id": "roof",
+        "label": "Roof covering",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "red",
+            "label": "Red shingles",
+            "price": 0
+          },
+          {
+            "id": "grey",
+            "label": "Grey shingles",
+            "price": 0
+          },
+          {
+            "id": "green",
+            "label": "Green shingles",
+            "price": 0
+          },
+          {
+            "id": "black",
+            "label": "Black shingles (included)",
+            "price": 0
+          },
+          {
+            "id": "wood-slates",
+            "label": "Wooden shingles",
+            "price": 375,
+            "wooden": true
+          },
+          {
+            "id": "bespoke-roof",
+            "label": "Bespoke roof",
+            "price": null,
+            "bespokeRoof": true,
+            "priceOnRequest": true
+          },
+          {
+            "id": "none",
+            "label": "Without shingles",
+            "price": 0,
+            "cubeOnly": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "roofLip",
+        "label": "Roof lip edges",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "rounded",
+            "label": "Classic rounded (included)",
+            "price": 0
+          },
+          {
+            "id": "straight",
+            "label": "Straight roof edge",
+            "price": 50
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "label": "Outside finish",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "natural",
+            "label": "Natural timber (included)",
+            "price": 0
+          },
+          {
+            "id": "stain",
+            "label": "Wood stain",
+            "price": 395,
+            "stain": true
+          },
+          {
+            "id": "oil",
+            "label": "Paraffin oil",
+            "price": 275
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "base",
+        "label": "External base",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "decking",
+            "label": "Decking",
+            "price": 0
+          },
+          {
+            "id": "sleepers",
+            "label": "Railway sleepers",
+            "price": 450
+          },
+          {
+            "id": "concrete",
+            "label": "Concrete pad or slabs",
+            "price": 0
+          },
+          {
+            "id": "own",
+            "label": "I'll make my own base",
+            "price": 0
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "lighting",
+        "label": "Sauna lighting",
+        "type": "multi",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "under-warm",
+            "label": "LED under the benches, warm white",
+            "price": 295
+          },
+          {
+            "id": "backrest-warm",
+            "label": "LED behind the backrests, warm white",
+            "price": 350
+          },
+          {
+            "id": "under-sauna-colour",
+            "label": "LED under the benches, coloured",
+            "price": 325
+          },
+          {
+            "id": "backrest-colour",
+            "label": "LED behind the backrests, coloured",
+            "price": 350
+          },
+          {
+            "id": "wall-1",
+            "label": "Heat-proof lamp",
+            "price": 150
+          },
+          {
+            "id": "wall-2",
+            "label": "Heat-proof lamp x2",
+            "price": 300
+          },
+          {
+            "id": "wall-3",
+            "label": "Heat-proof lamp x3",
+            "price": 450
+          }
+        ]
+      },
+      {
+        "id": "changeLighting",
+        "label": "Changing room lighting",
+        "type": "multi",
+        "families": [
+          "barrel",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "cool",
+            "label": "Changing room LEDs, colour changing",
+            "price": 349
+          },
+          {
+            "id": "wall",
+            "label": "Changing room wall light",
+            "price": 149
+          },
+          {
+            "id": "under-change-warm",
+            "label": "Changing room LEDs, warm white",
+            "price": 295
+          }
+        ]
+      },
+      {
+        "id": "sideDoor",
+        "label": "Side door into the changing room",
+        "type": "single",
+        "families": [
+          "barrel",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "none",
+            "label": "No side door",
+            "price": 0
+          },
+          {
+            "id": "1m",
+            "label": "Side door with 1.0 m changing room",
+            "price": 1100
+          },
+          {
+            "id": "15m",
+            "label": "Side door with 1.5 m changing room",
+            "price": 1100
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "porchLight",
+        "label": "Outdoor / porch lighting",
+        "type": "multi",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "modern",
+            "label": "Modern wall light",
+            "price": 295
+          },
+          {
+            "id": "wall",
+            "label": "Wall light",
+            "price": 195
+          }
+        ]
+      },
+      {
+        "id": "middle",
+        "label": "Interchangeable middle plank",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "barrelOnly": true,
+        "options": [
+          {
+            "id": "none",
+            "label": "Not included",
+            "price": 0
+          },
+          {
+            "id": "2m",
+            "label": "Interchangeable middle section (2.0 m)",
+            "price": 450
+          },
+          {
+            "id": "23m",
+            "label": "Interchangeable middle section (2.3 m)",
+            "price": 550
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "accessories",
+        "label": "In-build accessories (optional extra)",
+        "type": "multi",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "thermo",
+            "label": "Thermometer / hygrometer",
+            "price": 30
+          },
+          {
+            "id": "bucket",
+            "label": "Bucket and ladle",
+            "price": 30
+          },
+          {
+            "id": "headrest",
+            "label": "Headrest",
+            "price": 25
+          },
+          {
+            "id": "headrest-2",
+            "label": "2 x headrest",
+            "price": 50
+          },
+          {
+            "id": "hooks",
+            "label": "Clothing hooks",
+            "price": 20
+          },
+          {
+            "id": "timer",
+            "label": "Sandglass timer",
+            "price": 15
+          }
+        ]
+      },
+      {
+        "id": "solar",
+        "label": "Solar",
+        "type": "multi",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "roof-solar",
+            "label": "Flexible solar panels, battery and light wiring",
+            "price": 1995
+          },
+          {
+            "id": "sockets",
+            "label": "Charging sockets on the solar",
+            "price": 200,
+            "needsSolarAndChangingRoom": true
+          },
+          {
+            "id": "full-solar",
+            "label": "Full solar system, battery and ice bath chiller",
+            "price": 4995
+          }
+        ]
+      },
+      {
+        "id": "extras",
+        "label": "Further extras",
+        "type": "multi",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile",
+          "plunge",
+          "hottub"
+        ],
+        "options": [
+          {
+            "id": "decking",
+            "label": "Raised decking around the trailer",
+            "price": 595,
+            "mobileOnly": true
+          },
+          {
+            "id": "steps",
+            "label": "Central double side steps for ice bath on mobile",
+            "price": 295,
+            "mobileOnly": true
+          }
+        ]
+      },
+      {
+        "id": "halfMoonCover",
+        "label": "Cover for the half-moon glass",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "none",
+            "label": "No cover",
+            "price": 0
+          },
+          {
+            "id": "cover",
+            "label": "Half-moon glass cover",
+            "price": 725,
+            "price23": 900
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "changingRoom",
+        "label": "Changing room",
+        "type": "single",
+        "families": [
+          "barrel",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "none",
+            "label": "None",
+            "price": 0
+          },
+          {
+            "id": "1.0",
+            "label": "1.0 m changing room",
+            "price": 725
+          },
+          {
+            "id": "1.5",
+            "label": "1.5 m changing room",
+            "price": 725
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "heaterPosition",
+        "label": "Heater position",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "back",
+            "label": "Back wall",
+            "price": 0
+          },
+          {
+            "id": "side",
+            "label": "Side-placed heater, fitted in-house",
+            "price": 0,
+            "sideHeater": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "porchArmrests",
+        "label": "Armrests on the porch seats",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "no",
+            "label": "No armrests",
+            "price": 0
+          },
+          {
+            "id": "yes",
+            "label": "Armrests on the porch seats",
+            "price": 70
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "decor",
+        "label": "Decor boards",
+        "type": "single",
+        "families": [
+          "barrel",
+          "compact",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "standard",
+            "label": "Standard (included)",
+            "price": 0
+          },
+          {
+            "id": "modern",
+            "label": "Modern (included)",
+            "price": 0
+          },
+          {
+            "id": "slim",
+            "label": "Slim (included)",
+            "price": 0,
+            "slim": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "tubColour",
+        "label": "Hot tub shell colour",
+        "type": "single",
+        "families": [
+          "hottub"
+        ],
+        "options": [
+          {
+            "id": "pearl-white",
+            "label": "Pearl white",
+            "price": 0,
+            "fibreglassColour": true
+          },
+          {
+            "id": "pearl-grey",
+            "label": "Pearl grey",
+            "price": 0,
+            "fibreglassColour": true
+          },
+          {
+            "id": "pearl-blue",
+            "label": "Pearl blue",
+            "price": 0,
+            "fibreglassColour": true
+          },
+          {
+            "id": "granite-white",
+            "label": "Granite white",
+            "price": 0,
+            "fibreglassColour": true
+          },
+          {
+            "id": "granite-grey",
+            "label": "Granite grey",
+            "price": 0,
+            "fibreglassColour": true
+          },
+          {
+            "id": "granite-blue",
+            "label": "Granite blue",
+            "price": 0,
+            "fibreglassColour": true
+          },
+          {
+            "id": "midnight",
+            "label": "Midnight",
+            "price": 0,
+            "acrylicColour": true
+          },
+          {
+            "id": "ocean",
+            "label": "Ocean",
+            "price": 0,
+            "acrylicColour": true
+          },
+          {
+            "id": "marble-grey",
+            "label": "Grey marble",
+            "price": 0,
+            "acrylicColour": true
+          },
+          {
+            "id": "marble-white",
+            "label": "White marble",
+            "price": 0,
+            "acrylicColour": true
+          },
+          {
+            "id": "espresso",
+            "label": "Espresso marble",
+            "price": 0,
+            "acrylicColour": true
+          },
+          {
+            "id": "sunset",
+            "label": "Sunset marble",
+            "price": 0,
+            "acrylicColour": true
+          },
+          {
+            "id": "beige",
+            "label": "Beige marble",
+            "price": 0,
+            "acrylicColour": true
+          },
+          {
+            "id": "metallic",
+            "label": "Metallic",
+            "price": 0,
+            "acrylicColour": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "tubStove",
+        "label": "Hot tub stove",
+        "type": "single",
+        "families": [
+          "hottub"
+        ],
+        "options": [
+          {
+            "id": "none",
+            "label": "No stove",
+            "price": 0
+          },
+          {
+            "id": "inside",
+            "label": "Stove inside",
+            "price": 0,
+            "insideStove": true
+          },
+          {
+            "id": "inside-slim",
+            "label": "Stove inside, slim",
+            "price": 0,
+            "insideStove": true
+          },
+          {
+            "id": "outside",
+            "label": "Stove outside",
+            "price": 0,
+            "outsideStove": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "tubHeater",
+        "label": "Hot tub electric heater",
+        "type": "single",
+        "families": [
+          "hottub"
+        ],
+        "options": [
+          {
+            "id": "none",
+            "label": "No electric heater",
+            "price": 0
+          },
+          {
+            "id": "3kw",
+            "label": "3 kW electric heater",
+            "price": 0,
+            "electric": true
+          },
+          {
+            "id": "6kw",
+            "label": "6 kW electric heater",
+            "price": 0,
+            "electric": true
+          },
+          {
+            "id": "9kw",
+            "label": "9 kW electric heater",
+            "price": 0,
+            "electric": true
+          },
+          {
+            "id": "12kw",
+            "label": "12 kW electric heater",
+            "price": 0,
+            "electric": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "tubExtras",
+        "label": "Hot tub extras",
+        "type": "multi",
+        "families": [
+          "hottub"
+        ],
+        "options": [
+          {
+            "id": "skimmer",
+            "label": "Skimmer",
+            "price": 0,
+            "twoLoungersOnly": true
+          },
+          {
+            "id": "fibreglass-cover",
+            "label": "Fibreglass cover",
+            "price": 0,
+            "coverModels": [
+              "round-18",
+              "double-dipper"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plungeFinish",
+        "label": "Cold plunge finish",
+        "type": "single",
+        "families": [
+          "plunge"
+        ],
+        "options": [
+          {
+            "id": "black",
+            "label": "Inside colour: Black",
+            "price": 0
+          },
+          {
+            "id": "dark-grey",
+            "label": "Inside colour: Dark grey",
+            "price": 0
+          },
+          {
+            "id": "blue",
+            "label": "Inside colour: Blue",
+            "price": 0
+          },
+          {
+            "id": "light-grey",
+            "label": "Inside colour: Light grey",
+            "price": 0
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "plungeWood",
+        "label": "Cold plunge wood",
+        "type": "single",
+        "families": [
+          "plunge"
+        ],
+        "options": [
+          {
+            "id": "thermowood",
+            "label": "Thermowood",
+            "price": 0
+          },
+          {
+            "id": "light-brown",
+            "label": "Light brown",
+            "price": 0
+          },
+          {
+            "id": "golden-brown",
+            "label": "Golden brown",
+            "price": 0
+          },
+          {
+            "id": "mahogany",
+            "label": "Mahogany tan",
+            "price": 0
+          },
+          {
+            "id": "red-cedar",
+            "label": "Red cedar",
+            "price": 0
+          },
+          {
+            "id": "dark-brown",
+            "label": "Dark brown",
+            "price": 0
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "plungeChiller",
+        "label": "Cold plunge chiller",
+        "type": "single",
+        "families": [
+          "plunge"
+        ],
+        "options": [
+          {
+            "id": "none",
+            "label": "No chiller",
+            "price": 0
+          },
+          {
+            "id": "chiller",
+            "label": "Chiller",
+            "price": 0
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "finishExtras",
+        "label": "Finish extras",
+        "type": "multi",
+        "families": [
+          "barrel",
+          "compact",
+          "cube",
+          "mobile"
+        ],
+        "options": [
+          {
+            "id": "black-feet",
+            "label": "Painted base feet in black",
+            "price": 100
+          }
+        ]
+      },
+      {
+        "id": "tubPackage",
+        "label": "Hot tub package",
+        "type": "single",
+        "families": [
+          "hottub"
+        ],
+        "options": [
+          {
+            "id": "byo",
+            "label": "Build your own",
+            "price": 0
+          },
+          {
+            "id": "tan",
+            "label": "Tân package",
+            "price": null,
+            "priceOnRequest": true
+          },
+          {
+            "id": "hafan",
+            "label": "Hafan package",
+            "price": null,
+            "priceOnRequest": true
+          },
+          {
+            "id": "seren",
+            "label": "Seren package",
+            "price": null,
+            "priceOnRequest": true
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "id": "showerRoof",
+        "label": "Barrel shower roof",
+        "type": "single",
+        "families": [
+          "shower"
+        ],
+        "options": [
+          {
+            "id": "closed",
+            "label": "Closed wooden roof (included)",
+            "price": 0
+          },
+          {
+            "id": "clear",
+            "label": "Clear roof (daylight)",
+            "price": 0
+          },
+          {
+            "id": "unsure",
+            "label": "Not sure yet",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "trailers": [
+      {
+        "id": "3",
+        "label": "3m trailer",
+        "price": 6995,
+        "planningKg": 700
+      },
+      {
+        "id": "3.5",
+        "label": "3.5m trailer",
+        "price": 7495,
+        "planningKg": 750
+      },
+      {
+        "id": "4.2",
+        "label": "4.2m trailer",
+        "price": 7995,
+        "planningKg": 850
+      },
+      {
+        "id": "4.5",
+        "label": "4.5m trailer",
+        "price": 8495,
+        "planningKg": 900
+      },
+      {
+        "id": "5",
+        "label": "5m trailer",
+        "price": 8995,
+        "planningKg": 980
+      },
+      {
+        "id": "6",
+        "label": "6m trailer",
+        "price": 10495,
+        "planningKg": 1150
+      }
+    ],
+    "fixedProducts": [
+      {
+        "id": "instock-wooden-roof",
+        "family": "instock",
+        "label": "The Wooden Roof",
+        "detail": "4.8 m × 2.3 m, timber roof, fully off grid, outside-feed wood burner, changing room, porch with armrest, solar lighting.",
+        "price": null,
+        "priceNote": "Price on request. Check availability with the office before promising."
+      },
+      {
+        "id": "instock-classic-globe",
+        "family": "instock",
+        "label": "The Classic Globe",
+        "detail": "4.5 m, blackout globe window (one-way privacy glass), changing room, rectangle door with two side windows, stainless chimney.",
+        "price": null,
+        "priceNote": "Price on request. Check availability with the office before promising."
+      },
+      {
+        "id": "instock-slate",
+        "family": "instock",
+        "label": "The Slate Barrel",
+        "detail": "4.8 m × 2.3 m thermowood barrel, porch, changing room, grey shingle roof, slim decor boards, full round panoramic glass back, wood burner.",
+        "price": null,
+        "priceNote": "Price on request. Check availability with the office before promising."
+      },
+      {
+        "id": "instock-nomad",
+        "family": "instock",
+        "label": "The Nomad (mobile, pre-owned)",
+        "detail": "3.2 m × 2.3 m pre-owned mobile sauna on galvanised decked trailer with brakes and anti-sway, wood burner, warm under-seat LEDs, thermowood finish.",
+        "price": null,
+        "priceNote": "Price on request. Check availability with the office before promising."
+      },
+      {
+        "id": "ht-instock-square-wood",
+        "family": "hottub-instock",
+        "label": "The Square Wood-Fired Tub",
+        "size": "2200 × 2200 mm",
+        "detail": "White marble insulated acrylic insert, seats 7–8, built-in lounger & bucket seats, integrated 304 stainless wood stove, 24 water jets (2 pumps), 12 air jets (700 W), 1 large + 10 mini LEDs, thermowood exterior & steps, black thermo cover, sand filter connections.",
+        "price": 10000,
+        "priceNote": "In stock at our unit. Check availability before promising."
+      },
+      {
+        "id": "ht-instock-round-wood",
+        "family": "hottub-instock",
+        "label": "The Round Wood-Fired Tub",
+        "size": "1950 × 870 mm",
+        "detail": "Beige marble insulated acrylic insert, integrated 304 stainless wood stove, 8 water jets (1 pump), 1 LED, thermowood exterior & steps, black thermo cover, sand filter connections.",
+        "price": 5250,
+        "priceNote": "In stock at our unit. Check availability before promising."
+      },
+      {
+        "id": "ht-instock-square-lounger",
+        "family": "hottub-instock",
+        "label": "The Square Lounger Tub",
+        "size": "204 × 204 cm",
+        "detail": "Espresso marble acrylic insert, built-in lounger, hybrid wood-burning stove + electric heating with digital control panel, 32 water jets (2 pumps), 12 air jets, 9 mini LEDs, thermowood exterior & steps, insulated cover & bottom.",
+        "price": 8500,
+        "priceNote": "In stock at our unit. Check availability before promising."
+      },
+      {
+        "id": "ht-instock-round-sunset",
+        "family": "hottub-instock",
+        "label": "The Round Tub (Sunset marble)",
+        "size": "Round",
+        "detail": "Sunset marble acrylic insert, integrated wood-burning stove, 24 water jets (2 systems), 12 air jets, LED lamp, thermowood exterior & steps, insulated cover & bottom.",
+        "price": 6250,
+        "priceNote": "In stock at our unit. Check availability before promising."
+      },
+      {
+        "id": "tub-round-18",
+        "family": "hottub",
+        "label": "Round 1.8 m",
+        "size": "1.8 m",
+        "model": "round-18",
+        "detail": "Exact size 1.8 m. Never rounded. Wood-fired or electric.",
+        "price": null,
+        "priceNote": "Price on request (range starts from £5,250 + VAT)."
+      },
+      {
+        "id": "tub-round-xl",
+        "family": "hottub",
+        "label": "Round XL 2 m",
+        "size": "2.0 m",
+        "model": "round-xl",
+        "fibreglass": true,
+        "detail": "Exact size Round XL 2 m. Fibreglass shell (pearl or granite colours). Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "tub-square-2",
+        "family": "hottub",
+        "label": "Square 2 × 2 m",
+        "size": "2 × 2 m",
+        "model": "square-2",
+        "acrylic": true,
+        "detail": "Exact size Square 2 × 2 m. Acrylic shell (8 acrylic colours). Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "tub-square-xl",
+        "family": "hottub",
+        "label": "Square XL 2.2 × 2.2 m",
+        "size": "2.2 × 2.2 m",
+        "model": "square-xl",
+        "fibreglass": true,
+        "detail": "Exact size Square XL 2.2 × 2.2 m. Fibreglass shell (pearl or granite colours). Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "tub-one-lounger",
+        "family": "hottub",
+        "label": "One lounger 2.04 × 2.04 m",
+        "size": "2.04 × 2.04 m",
+        "model": "one-lounger",
+        "acrylic": true,
+        "detail": "Exact size 2.04 × 2.04 m. Acrylic shell, 6 kW electric heater, air & water massage jets, thermowood cladding, insulated cover, LED lights, sand filter.",
+        "price": 8000
+      },
+      {
+        "id": "tub-two-loungers",
+        "family": "hottub",
+        "label": "Two loungers 2.04 × 2.04 m",
+        "size": "2.04 × 2.04 m",
+        "model": "two-loungers",
+        "acrylic": true,
+        "detail": "Exact size 2.04 × 2.04 m. Acrylic shell. Only model that fits a skimmer. Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "tub-double-dipper",
+        "family": "hottub",
+        "label": "Double Dipper 1.6 × 1.2 m",
+        "size": "1.6 × 1.2 m",
+        "model": "double-dipper",
+        "fibreglass": true,
+        "outsideStoveOnly": true,
+        "detail": "Exact size 1.6 × 1.2 m. Fibreglass shell, stove sits outside the tub. Never rounded.",
+        "price": 5995
+      },
+      {
+        "id": "tub-thermowood",
+        "family": "hottub",
+        "label": "Thermowood hot tub",
+        "size": "Standard",
+        "model": "thermowood",
+        "detail": "Thermowood hot tub with massage jets, LED lights, stairs and thermo cover (Ecwid spec).",
+        "price": 5995
+      },
+      {
+        "id": "tub-large-round-thermo",
+        "family": "hottub",
+        "label": "Large round thermowood tub",
+        "size": "Large round",
+        "model": "large-round-thermo",
+        "detail": "Large round thermowood hot tub for groups (live /hot-tubs range).",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-single",
+        "family": "plunge",
+        "label": "Single dipper Thermowood ice bath",
+        "size": "Single dipper",
+        "detail": "Thermowood ice bath / cold plunger with chiller & filter system.",
+        "price": 3995
+      },
+      {
+        "id": "plunge-double",
+        "family": "plunge",
+        "label": "Double dipper Thermowood ice bath",
+        "size": "Double dipper",
+        "detail": "Double dipper Thermowood ice bath with chiller & filter system.",
+        "price": 5995
+      },
+      {
+        "id": "plunge-barrel",
+        "family": "plunge",
+        "label": "Cold plunger barrel",
+        "size": "Barrel",
+        "detail": "Thermowood cold plunger barrel. Exact size never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-oval",
+        "family": "plunge",
+        "label": "Oval ice bath",
+        "size": "Oval",
+        "detail": "Oval ice bath. Exact size never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-round-fibre",
+        "family": "plunge",
+        "label": "Round fibre plunge",
+        "size": "Round fibre",
+        "detail": "Round fibreglass cold plunge. Exact size never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-square",
+        "family": "plunge",
+        "label": "Square fibre plunge",
+        "size": "Square",
+        "detail": "Square fibreglass cold plunge. Exact size never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-mini-oval",
+        "family": "plunge",
+        "label": "Mini oval cold tub",
+        "size": "Mini oval",
+        "detail": "Mini oval cold tub. Exact size never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-095",
+        "family": "plunge",
+        "label": "Mini cold tub, 0.95 m",
+        "size": "0.95 m",
+        "detail": "Exact size 0.95 m. Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-115",
+        "family": "plunge",
+        "label": "Mini cold tub, 1.15 m",
+        "size": "1.15 m",
+        "detail": "Exact size 1.15 m. Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-120",
+        "family": "plunge",
+        "label": "Thermowood mini, 1.2 m",
+        "size": "1.2 m",
+        "detail": "Exact size 1.2 m. Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-135",
+        "family": "plunge",
+        "label": "Cold tub, 1.35 m",
+        "size": "1.35 m",
+        "detail": "Exact size 1.35 m. Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-150",
+        "family": "plunge",
+        "label": "Cold tub, 1.5 m",
+        "size": "1.5 m",
+        "detail": "Exact size 1.5 m. Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-155",
+        "family": "plunge",
+        "label": "Cold tub, 1.55 m",
+        "size": "1.55 m",
+        "detail": "Exact size 1.55 m. Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-180",
+        "family": "plunge",
+        "label": "Cold tub, 1.8 m",
+        "size": "1.8 m",
+        "detail": "Exact size 1.8 m. Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-190",
+        "family": "plunge",
+        "label": "Group cold tub, 1.9 m",
+        "size": "1.9 m",
+        "detail": "Exact size 1.9 m. Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "plunge-220",
+        "family": "plunge",
+        "label": "Group cold tub, 2.2 m",
+        "size": "2.2 m",
+        "detail": "Exact size 2.2 m. Never rounded.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "shower-barrel",
+        "family": "shower",
+        "label": "Barrel shower",
+        "size": "1.3 m × 2.28 m",
+        "detail": "42 mm thermowood staves, stainless bands, shower set and slip-resistant mat included. Ready for plumber.",
+        "price": 2495
+      },
+      {
+        "id": "pod-classic",
+        "family": "pod",
+        "label": "The Classic pod (46 mm thermowood)",
+        "detail": "Width 2.4 m (delivered built) or 3.0 m (built on site). Lengths 3.0–5.9 m. Sleeps 2–4. Refer glamping projects to James.",
+        "price": 9995
+      },
+      {
+        "id": "pod-thermo",
+        "family": "pod",
+        "label": "Thermowood 48 mm pod",
+        "detail": "Upgraded 48 mm thermowood pod build. Refer glamping projects to James.",
+        "price": 11495
+      },
+      {
+        "id": "pod-allseason",
+        "family": "pod",
+        "label": "The All-Season pod (insulated)",
+        "detail": "100 mm stone wool insulation, width 2.4 m or 3.25 m, lengths 3.0–6.6 m, front or side French doors. Sleeps 2–6.",
+        "price": 11695
+      },
+      {
+        "id": "pod-lodge",
+        "family": "pod",
+        "label": "The Lodge (joined double pod)",
+        "detail": "Two pods joined into one fully insulated lodge. Made to order.",
+        "price": null,
+        "priceNote": "Price on request. Refer to James."
+      },
+      {
+        "id": "pod-shop",
+        "family": "pod",
+        "label": "Eco glamping pod (shop add-on figure)",
+        "detail": "Base shop add-on figure. Confirm full spec with James.",
+        "price": 7995
+      },
+      {
+        "id": "hut-willow",
+        "family": "hut",
+        "label": "The Willow",
+        "detail": "Shepherd hut, built to order. Static or mobile on wheels/trailer.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "hut-rowan",
+        "family": "hut",
+        "label": "The Rowan",
+        "detail": "Shepherd hut, built to order. Static or mobile on wheels/trailer.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "hut-sage",
+        "family": "hut",
+        "label": "The Sage",
+        "detail": "Shepherd hut, built to order. Static or mobile on wheels/trailer.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "hut-fern",
+        "family": "hut",
+        "label": "The Fern",
+        "detail": "Shepherd hut, built to order. Static or mobile on wheels/trailer.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "hut-canvas",
+        "family": "hut",
+        "label": "The Canvas",
+        "detail": "Shepherd hut, built to order. Static or mobile on wheels/trailer.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "camper-barrel",
+        "family": "camper",
+        "label": "The Barrel Camper",
+        "detail": "Sleeping barrel for glamping sites, holiday lets and garden guest rooms. Delivered built or built on site.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "garden-room",
+        "family": "garden",
+        "label": "Garden room",
+        "detail": "Insulated, weatherproof garden office, gym or studio made to size.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "garden-grill",
+        "family": "garden",
+        "label": "Fire pit grill cabin",
+        "detail": "Timber cabin built around a central fire pit and grill, open-sided or walled.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "garden-pavilion",
+        "family": "garden",
+        "label": "Pavilion",
+        "detail": "Timber garden pavilion, made to order.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "garden-house",
+        "family": "garden",
+        "label": "Wooden house",
+        "detail": "Bespoke wooden house build, made to order.",
+        "price": null,
+        "priceNote": "Price on request."
+      },
+      {
+        "id": "col-glan",
+        "family": "collections",
+        "label": "Glan (riverbank) — Sauna & Cold Plunge",
+        "detail": "Barrel sauna + cold plunge tub (iced or chilled to 5°C), planned and delivered together.",
+        "price": null,
+        "priceNote": "Price on request — or build individual items and add Additional Builds."
+      },
+      {
+        "id": "col-ager",
+        "family": "collections",
+        "label": "Ager (steam) — Sauna & Hot Tub",
+        "detail": "Barrel sauna + made-to-order hot tub (wood-fired or electric), planned and delivered together.",
+        "price": null,
+        "priceNote": "Price on request — or build individual items and add Additional Builds."
+      },
+      {
+        "id": "col-cawod",
+        "family": "collections",
+        "label": "Cawod (shower) — Sauna, Hot Tub & Barrel Shower",
+        "detail": "Barrel sauna + hot tub + 42 mm thermowood barrel shower, planned and delivered together.",
+        "price": null,
+        "priceNote": "Price on request — or build individual items and add Additional Builds."
+      },
+      {
+        "id": "col-copa",
+        "family": "collections",
+        "label": "Copa (summit) — Full Wellness Set",
+        "detail": "Sauna + hot tub + cold plunge + barrel shower, planned as one build.",
+        "price": null,
+        "priceNote": "Price on request — or build individual items and add Additional Builds."
+      },
+      {
+        "id": "col-lon",
+        "family": "collections",
+        "label": "Lôn (country lane) — Off-Grid Mobile Sauna",
+        "detail": "Mobile barrel sauna on galvanised IVA-tested trailer + wood-burning stove + flexible solar panel & battery lighting.",
+        "price": null,
+        "priceNote": "Price on request — or configure under Mobile Sauna."
+      }
+    ],
+    "podAddons": [
+      {
+        "id": "terrace",
+        "label": "1m terrace + 0.6m porch",
+        "price": 350
+      },
+      {
+        "id": "partition",
+        "label": "1.5m bedroom partition",
+        "price": 100
+      },
+      {
+        "id": "bed",
+        "label": "Fixed double bed",
+        "price": 250
+      },
+      {
+        "id": "half-glass",
+        "label": "Half glass rear window",
+        "price": 1500
+      },
+      {
+        "id": "stain-out",
+        "label": "Stain outside",
+        "price": 280
+      },
+      {
+        "id": "stain-both",
+        "label": "Stain inside and out",
+        "price": 350
+      }
+    ],
+    "additionalBuilds": [
+      {
+        "id": "add-single",
+        "label": "Single dipper Thermowood ice bath with chiller/filter",
+        "price": 3995
+      },
+      {
+        "id": "add-double",
+        "label": "Double dipper Thermowood ice bath with chiller/filter",
+        "price": 5995
+      },
+      {
+        "id": "add-tub",
+        "label": "Thermowood hot tub (jets, LED, stairs, thermo cover)",
+        "price": 5995
+      },
+      {
+        "id": "add-tub-2",
+        "label": "2 x Thermowood hot tub",
+        "price": 11395
+      },
+      {
+        "id": "add-shower",
+        "label": "Barrel shower",
+        "price": 2495
+      },
+      {
+        "id": "add-pod",
+        "label": "Eco glamping pod",
+        "price": 7995
+      },
+      {
+        "id": "add-square-tub",
+        "label": "2.04m square hot tub",
+        "price": 8000
+      }
+    ],
+    "delivery": {
+      "options": [
+        {
+          "id": "assembled",
+          "label": "Delivered fully assembled",
+          "price": 495,
+          "note": "Built and finished in our workshop, then delivered assembled. Crane lift-off is not included. The customer arranges a safe lift-off and clear access."
+        },
+        {
+          "id": "onsite",
+          "label": "Built on site",
+          "price": 1250,
+          "largePrice": 1500,
+          "note": "For tight access or no room for a crane, our own build crew puts your materials together where it will stand."
+        }
+      ],
+      "access": [
+        {
+          "id": "clear",
+          "label": "Clear access for a crane or lorry"
+        },
+        {
+          "id": "narrow",
+          "label": "Narrow or restricted access"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ]
+    },
+    "leadTime": {
+      "madeToOrder": "Estimated installation window is confirmed after the specification is agreed and the deposit is paid. Windows are estimates, never guaranteed dates. Delivery depends on site access and a ready, level base.",
+      "inStock": "In-stock timing is confirmed by the office after access is checked. Never promise a firm date, and never say whether a unit is sitting in the workshop."
+    },
+    "priceNotes": [
+      "Estimator baseline uses barrelsaunauk.shop prices. Seller Guide figures differ on some windows, doors, porch and Ireland delivery. Flag those differences to James if a customer has an older guide price.",
+      "Planning weights for the 2.7 tonne mobile trailer rule are internal estimates. Confirm with the workshop before promising a trailer build."
+    ],
+    "cubeModels": [
+      {
+        "id": "mini",
+        "label": "Cube Mini 1.5 x 1.6 m",
+        "price": null,
+        "planningKg": 600,
+        "electricOnly": true,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": false,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "2.3",
+        "label": "Cube 2.3 x 2.3 m",
+        "price": null,
+        "planningKg": 1100,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": false,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "2.4",
+        "label": "Cube 2.4 x 2.4 m",
+        "price": null,
+        "planningKg": 1150,
+        "outsideFeed": true,
+        "changingRoom": false,
+        "assembledOnly": false,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "3.0",
+        "label": "Cube 3.0 x 2.3 m",
+        "price": null,
+        "planningKg": 1300,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": false,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "3.0-cr",
+        "label": "Cube 3.0 x 2.3 m with changing room",
+        "price": null,
+        "planningKg": 1450,
+        "outsideFeed": true,
+        "changingRoom": true,
+        "assembledOnly": false,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "3.3-terrace",
+        "label": "Cube 2.3 x 3.3 m with terrace",
+        "price": null,
+        "planningKg": 1600,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": true,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "3.4-cr",
+        "label": "Cube 2.3 x 3.4 m with changing room",
+        "price": null,
+        "planningKg": 1650,
+        "outsideFeed": false,
+        "changingRoom": true,
+        "assembledOnly": true,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "4.4",
+        "label": "Cube 2.3 x 4.4 m",
+        "price": null,
+        "planningKg": 2050,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": true,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "5.4-terrace",
+        "label": "Cube 2.3 x 5.4 m with terrace",
+        "price": null,
+        "planningKg": 2400,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": true,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      },
+      {
+        "id": "5.9",
+        "label": "Cube 2.3 x 5.9 m",
+        "price": null,
+        "planningKg": 2800,
+        "outsideFeed": false,
+        "changingRoom": false,
+        "assembledOnly": true,
+        "cannotMobile": true,
+        "priceNote": "Price on request. Confirm exact cube build price with the office."
+      }
+    ],
+    "updatedAt": "2026-12-29",
+    "sourceUrl": "https://barrelsaunauk.github.io/team/pricing.json",
+    "barrelBaseGbp": 435
   }
- ]
 }
